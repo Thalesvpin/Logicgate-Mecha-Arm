@@ -1,5 +1,17 @@
 shader_type canvas_item;
 
+// ==========================================
+// COMPILE-TIME FEATURE STRIPPING (LOW-END SHIPPING BUILDS)
+// Set any unused module to 0 before exporting to strip its code and reduce GPU register usage.
+// ==========================================
+#define ENABLE_COLOR_GRADING 1
+#define ENABLE_GRADIENT_MAP 1
+#define ENABLE_BLURS_AND_OPTICS 1
+#define ENABLE_CHROMATIC_ABERRATION 1
+#define ENABLE_STYLIZATION 1
+#define ENABLE_OVERLAYS 1
+#define ENABLE_DEBUG_TOOLS 1
+
 // --- 1. GLOBAL SETTINGS & UV MANIPULATION ---
 group_uniforms Global_Settings;
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap, repeat_disable;
@@ -13,6 +25,13 @@ uniform float downscale_factor : hint_range(1.0, 16.0, 1.0) = 4.0;
 uniform bool use_frosted_glass = false;
 uniform float frosted_glass_intensity : hint_range(0.0, 0.1) = 0.01;
 uniform bool lock_spatial_aspect_ratio = false;
+
+group_uniforms Global_Settings.Packed_Spatial_Masks;
+uniform bool use_packed_spatial_masks = false;
+// R: Blur | G: Chromatic Aberration | B: Exposure | A: Saturation
+uniform sampler2D packed_spatial_mask_1 : hint_default_white, filter_linear, repeat_enable;
+// R: Hue | G: Brightness | B: Contrast | A: Color Temp
+uniform sampler2D packed_spatial_mask_2 : hint_default_white, filter_linear, repeat_enable;
 
 // --- 2. ADVANCED COLOR GRADING ---
 group_uniforms Advanced_Color_Grading;
@@ -119,7 +138,6 @@ uniform float grad_min_lum : hint_range(0.0, 1.0) = 0.0;
 uniform float grad_max_lum : hint_range(0.0, 1.0) = 1.0;
 uniform bool grad_invert = false;
 
-// Spatial Gradient Mix Controls
 group_uniforms Gradient_Map.Spatial_Controls;
 uniform bool use_spatial_grad_mix = false;
 uniform int spatial_grad_type : hint_enum("Linear,Radial,Reflected") = 0;
@@ -183,16 +201,16 @@ uniform vec2 ca_center = vec2(0.5, 0.5);
 
 uniform bool use_5tap_ca = false;
 uniform vec3 ca_color_1 : source_color = vec3(1.0, 0.0, 0.0);
-uniform vec3 ca_color_inter_1 : source_color = vec3(1.0, 0.5, 0.0);
+uniform vec3 ca_color_inter_1 : source_color = vec3(0.5, 0.5, 0.0);
 uniform vec3 ca_color_2 : source_color = vec3(0.0, 1.0, 0.0);
-uniform vec3 ca_color_inter_2 : source_color = vec3(0.0, 0.5, 1.0);
+uniform vec3 ca_color_inter_2 : source_color = vec3(0.0, 0.5, 0.5);
 uniform vec3 ca_color_3 : source_color = vec3(0.0, 0.0, 1.0);
 
 // --- 8. VIGNETTE ---
 group_uniforms Vignette;
 uniform bool use_vignette = false;
+// RGB controls vignette tint; Alpha channel controls spatial opacity mask
 uniform sampler2D vignette_gradient : hint_default_white, source_color, filter_linear, repeat_disable;
-uniform sampler2D vignette_opacity_mask : hint_default_white, filter_linear, repeat_disable;
 uniform int vignette_blend_mode : hint_enum("Normal,Multiply,Screen,Overlay,Add,Subtract,Difference,Lighten,Darken,Hard Light") = 0;
 uniform float vignette_scale : hint_range(0.1, 3.0) = 1.0;
 uniform float vignette_master_opacity : hint_range(0.0, 1.0) = 1.0;
@@ -239,6 +257,20 @@ uniform bool show_luminance_heatmap = false;
 uniform int channel_isolation : hint_enum("Full RGB,Red Only,Green Only,Blue Only") = 0;
 
 // ==========================================
+// FLAT VERTEX-TO-FRAGMENT VARYINGS
+// ==========================================
+varying flat vec4 v_rot_1; // xy: hue cos/sin | zw: sat cos/sin
+varying flat vec4 v_rot_2; // xy: bri cos/sin | zw: con cos/sin
+varying flat vec4 v_rot_3; // xy: exp cos/sin | zw: temp cos/sin
+varying flat vec4 v_rot_4; // xy: grad_mix cos/sin | zw: ca_mask cos/sin
+varying flat vec4 v_rot_5; // xy: blur_mask cos/sin | zw: ca_angle cos/sin
+varying flat vec4 v_rot_6; // xy: dir_blur cos/sin | zw: halftone cos/sin
+varying flat vec4 v_scalars; // x: exp2(exposure) | y: grain_tick | z: inv_blur_samples | w: inv_half_anamorphic
+varying flat vec3 v_temp_tint;
+varying flat vec3 v_ca_norm_3tap;
+varying flat vec3 v_ca_norm_5tap;
+
+// ==========================================
 // CONSTANTS & HELPER FUNCTIONS
 // ==========================================
 
@@ -255,8 +287,17 @@ const mat3 CB_PROTANOPIA = mat3(vec3(0.56667, 0.55833, 0.0), vec3(0.43333, 0.441
 const mat3 CB_DEUTERANOPIA = mat3(vec3(0.625, 0.7, 0.0), vec3(0.375, 0.3, 0.3), vec3(0.0, 0.0, 0.7));
 const mat3 CB_TRITANOPIA = mat3(vec3(0.95, 0.0, 0.0), vec3(0.05, 0.43333, 0.475), vec3(0.0, 0.56667, 0.525));
 
-float hash(vec2 seed) {
-	return fract(sin(dot(seed, vec2(12.9898, 78.233))) * 43758.5453);
+// Sine-free arithmetic hash: faster on mobile GPUs & immune to TIME precision loss
+float hash12(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+
+vec2 hash22(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.xx + p3.yz) * p3.zy);
 }
 
 vec3 rgb_to_hsv(vec3 c) {
@@ -289,22 +330,72 @@ vec3 apply_blend_mode(vec3 base, vec3 blend, int mode) {
 	}
 }
 
-float get_spatial_mask(sampler2D tex, vec2 uv, float scroll_speed, float rot_degrees, bool invert, float aspect, bool lock) {
+vec2 transform_mask_uv(vec2 uv, float scroll_speed, float rot_degrees, vec2 rot_cs, float aspect, bool lock) {
 	vec2 transformed_uv = uv - 0.5;
-
 	if (rot_degrees != 0.0) {
 		if (lock) transformed_uv.x *= aspect;
-		float rot_rad = radians(rot_degrees);
-		vec2 sincos = vec2(sin(rot_rad), cos(rot_rad));
-		transformed_uv = mat2(vec2(sincos.y, -sincos.x), vec2(sincos.x, sincos.y)) * transformed_uv;
+		transformed_uv = mat2(vec2(rot_cs.x, -rot_cs.y), vec2(rot_cs.y, rot_cs.x)) * transformed_uv;
 		if (lock) transformed_uv.x /= aspect;
 	}
-
 	transformed_uv += 0.5;
 	transformed_uv.x -= TIME * scroll_speed;
+	return transformed_uv;
+}
 
-	float m = texture(tex, transformed_uv).r;
+float get_spatial_mask(sampler2D individual_tex, int packed_bank, int packed_channel, vec2 uv, float scroll_speed, float rot_degrees, vec2 rot_cs, bool invert, float aspect, bool lock) {
+	vec2 m_uv = transform_mask_uv(uv, scroll_speed, rot_degrees, rot_cs, aspect, lock);
+	float m = 0.0;
+	if (use_packed_spatial_masks) {
+		vec4 s = (packed_bank == 0) ? texture(packed_spatial_mask_1, m_uv) : texture(packed_spatial_mask_2, m_uv);
+		switch (packed_channel) {
+			case 0: m = s.r; break;
+			case 1: m = s.g; break;
+			case 2: m = s.b; break;
+			case 3: m = s.a; break;
+		}
+	} else {
+		m = texture(individual_tex, m_uv).r;
+	}
 	return invert ? 1.0 - m : m;
+}
+
+// ==========================================
+// VERTEX STAGE (SCREEN-CONSTANT PRECOMPUTATION)
+// ==========================================
+void vertex() {
+	float r_hue = radians(hue_spatial_rotation);
+	float r_sat = radians(saturation_spatial_rotation);
+	float r_bri = radians(brightness_spatial_rotation);
+	float r_con = radians(contrast_spatial_rotation);
+	float r_exp = radians(exposure_spatial_rotation);
+	float r_tmp = radians(color_temp_spatial_rotation);
+	float r_grd = radians(grad_mix_rotation);
+	float r_cam = radians(ca_mask_rotation);
+	float r_blm = radians(blur_mask_rotation);
+	float r_ca = radians(ca_angle);
+	float r_dir = radians(dir_blur_angle);
+	float r_hal = radians(halftone_angle);
+
+	v_rot_1 = vec4(cos(r_hue), sin(r_hue), cos(r_sat), sin(r_sat));
+	v_rot_2 = vec4(cos(r_bri), sin(r_bri), cos(r_con), sin(r_con));
+	v_rot_3 = vec4(cos(r_exp), sin(r_exp), cos(r_tmp), sin(r_tmp));
+	v_rot_4 = vec4(cos(r_grd), sin(r_grd), cos(r_cam), sin(r_cam));
+	v_rot_5 = vec4(cos(r_blm), sin(r_blm), cos(r_ca), sin(r_ca));
+	v_rot_6 = vec4(cos(r_dir), sin(r_dir), cos(r_hal), sin(r_hal));
+
+	int half_anamorphic = max(1, anamorphic_samples / 2);
+	v_scalars = vec4(
+		exp2(exposure),
+		floor(TIME * film_grain_speed),
+		1.0 / float(blur_samples),
+		1.0 / float(half_anamorphic)
+	);
+
+	vec3 temp_col = mix(vec3(0.2, 0.6, 1.0), vec3(1.0, 0.6, 0.2), step(0.0, color_temp));
+	v_temp_tint = mix(vec3(1.0), temp_col, abs(color_temp));
+
+	v_ca_norm_3tap = 1.0 / max(ca_color_1 + ca_color_2 + ca_color_3, vec3(0.0001));
+	v_ca_norm_5tap = 1.0 / max(ca_color_1 + ca_color_inter_1 + ca_color_2 + ca_color_inter_2 + ca_color_3, vec3(0.0001));
 }
 
 // ==========================================
@@ -312,7 +403,8 @@ float get_spatial_mask(sampler2D tex, vec2 uv, float scroll_speed, float rot_deg
 // ==========================================
 
 vec3 apply_gradient_map(vec3 col, vec2 uv, float aspect) {
-	float lum = clamp(dot(col, LUM_COEFF) + (hash(uv) - 0.5) * 0.015, 0.0, 1.0);
+#if ENABLE_GRADIENT_MAP
+	float lum = clamp(dot(col, LUM_COEFF) + (hash12(uv * 512.0) - 0.5) * 0.015, 0.0, 1.0);
 	if (grad_gamma != 1.0) lum = pow(lum, grad_gamma);
 	if (grad_invert) lum = 1.0 - lum;
 
@@ -326,9 +418,7 @@ vec3 apply_gradient_map(vec3 col, vec2 uv, float aspect) {
 
 		vec2 rot_uv = centered_uv * grad_mix_scale;
 		if (grad_mix_rotation != 0.0) {
-			float rot = radians(grad_mix_rotation);
-			vec2 sincos = vec2(sin(rot), cos(rot));
-			rot_uv = mat2(vec2(sincos.y, -sincos.x), vec2(sincos.x, sincos.y)) * rot_uv;
+			rot_uv = mat2(vec2(v_rot_4.x, -v_rot_4.y), vec2(v_rot_4.y, v_rot_4.x)) * rot_uv;
 		}
 
 		if (lock_spatial_aspect_ratio) rot_uv.x /= aspect;
@@ -349,13 +439,17 @@ vec3 apply_gradient_map(vec3 col, vec2 uv, float aspect) {
 	}
 
 	return mix(col, apply_blend_mode(col, grad_color, grad_blend_mode), current_mix * threshold_mask);
+#else
+	return col;
+#endif
 }
 
 vec3 apply_tonemapping(vec3 col, vec2 uv, float aspect) {
 	if (invert_colors && invert_before_grading) col = 1.0 - col;
 
+#if ENABLE_COLOR_GRADING
 	if (use_levels_and_cdl) {
-		col = smoothstep(vec3(black_point), vec3(white_point), col);
+		col = max((col - black_point) / max(white_point - black_point, 0.0001), vec3(0.0));
 		col = max(col * gain + lift, vec3(0.0));
 		if (gamma != vec3(1.0)) col = pow(col, gamma);
 	}
@@ -365,132 +459,148 @@ vec3 apply_tonemapping(vec3 col, vec2 uv, float aspect) {
 	}
 
 	if (use_dual_tone) {
-		float lum = dot(col, LUM_COEFF);
+		float lum = clamp(dot(col, LUM_COEFF), 0.0, 1.0);
 		vec3 dual_mapped = mix(dual_tone_shadows, dual_tone_highlights, lum);
 		col = mix(col, dual_mapped, dual_tone_intensity);
 	}
+#endif
 
 	if (hue != 0.0 || saturation != 1.0 || use_sin_city_isolation) {
 		vec3 hsv = rgb_to_hsv(col);
 
 		if (hue != 0.0) {
 			float target_hue = fract(hsv.x + hue);
-			float m = hue_spatial_enable ? get_spatial_mask(hue_spatial_mask, uv, hue_spatial_scroll_speed, hue_spatial_rotation, hue_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
+			float m = hue_spatial_enable ? get_spatial_mask(hue_spatial_mask, 1, 0, uv, hue_spatial_scroll_speed, hue_spatial_rotation, v_rot_1.xy, hue_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
 			hsv.x = mix(hsv.x, target_hue, m);
 		}
 
+#if ENABLE_COLOR_GRADING
 		if (use_sin_city_isolation) {
 			float h_diff = abs(hsv.x - sin_city_target_hue);
 			h_diff = min(h_diff, 1.0 - h_diff);
 			float iso = smoothstep(sin_city_tolerance, sin_city_tolerance + 0.05, h_diff);
 			hsv.y = mix(hsv.y, 0.0, iso);
 		}
+#endif
 
 		if (saturation != 1.0) {
 			float target_sat = hsv.y * saturation;
-			float m = saturation_spatial_enable ? get_spatial_mask(saturation_spatial_mask, uv, saturation_spatial_scroll_speed, saturation_spatial_rotation, saturation_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
+			float m = saturation_spatial_enable ? get_spatial_mask(saturation_spatial_mask, 0, 3, uv, saturation_spatial_scroll_speed, saturation_spatial_rotation, v_rot_1.zw, saturation_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
 			hsv.y = mix(hsv.y, target_sat, m);
 		}
 
 		col = hsv_to_rgb(hsv);
 	}
 
+#if ENABLE_COLOR_GRADING
 	if (use_vibrance) {
 		float max_c = max(max(col.r, col.g), col.b);
 		float min_c = min(min(col.r, col.g), col.b);
 		float current_lum = dot(col, LUM_COEFF);
 		col = mix(vec3(current_lum), col, 1.0 + (vibrance * (1.0 - (max_c - min_c))));
 	}
+#endif
 
 	if (brightness != 1.0) {
-		float m = brightness_spatial_enable ? get_spatial_mask(brightness_spatial_mask, uv, brightness_spatial_scroll_speed, brightness_spatial_rotation, brightness_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
+		float m = brightness_spatial_enable ? get_spatial_mask(brightness_spatial_mask, 1, 1, uv, brightness_spatial_scroll_speed, brightness_spatial_rotation, v_rot_2.xy, brightness_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
 		col = mix(col, col * brightness, m);
 	}
 
 	if (contrast != 1.0) {
 		vec3 target_col = (col - 0.5) * contrast + 0.5;
-		float m = contrast_spatial_enable ? get_spatial_mask(contrast_spatial_mask, uv, contrast_spatial_scroll_speed, contrast_spatial_rotation, contrast_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
+		float m = contrast_spatial_enable ? get_spatial_mask(contrast_spatial_mask, 1, 2, uv, contrast_spatial_scroll_speed, contrast_spatial_rotation, v_rot_2.zw, contrast_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
 		col = mix(col, target_col, m);
 	}
 
 	if (exposure != 0.0) {
-		float m = exposure_spatial_enable ? get_spatial_mask(exposure_spatial_mask, uv, exposure_spatial_scroll_speed, exposure_spatial_rotation, exposure_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
-		col *= mix(1.0, exp2(exposure), m);
+		float m = exposure_spatial_enable ? get_spatial_mask(exposure_spatial_mask, 0, 2, uv, exposure_spatial_scroll_speed, exposure_spatial_rotation, v_rot_3.xy, exposure_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
+		col *= mix(1.0, v_scalars.x, m);
 	}
 
 	if (color_temp != 0.0) {
-		vec3 temp_col = mix(vec3(0.2, 0.6, 1.0), vec3(1.0, 0.6, 0.2), step(0.0, color_temp));
-		vec3 target_col = col * mix(vec3(1.0), temp_col, abs(color_temp));
-		float m = color_temp_spatial_enable ? get_spatial_mask(color_temp_spatial_mask, uv, color_temp_spatial_scroll_speed, color_temp_spatial_rotation, color_temp_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
+		vec3 target_col = col * v_temp_tint;
+		float m = color_temp_spatial_enable ? get_spatial_mask(color_temp_spatial_mask, 1, 3, uv, color_temp_spatial_scroll_speed, color_temp_spatial_rotation, v_rot_3.zw, color_temp_spatial_invert, aspect, lock_spatial_aspect_ratio) : 1.0;
 		col = mix(col, target_col, m);
 	}
 
 	return col;
 }
 
-vec3 get_blurred_raw_screen(vec2 uv, float mipmap_blur, float blur_mask_val) {
-	vec3 out_col = vec3(0.0);
+vec3 sample_blurred_screen(vec2 uv, float mipmap_blur, float blur_mask_val, vec2 screen_pixel_size) {
+#if ENABLE_BLURS_AND_OPTICS
 	float r_int = use_radial_blur ? (radial_blur_intensity * blur_mask_val) : 0.0;
 	float d_int = use_directional_blur ? (dir_blur_intensity * blur_mask_val) : 0.0;
 
 	if (r_int > 0.0 || d_int > 0.0) {
-		vec2 d_vec = vec2(0.0);
-		if (d_int > 0.0) {
-			float d_angle = radians(dir_blur_angle);
-			d_vec = vec2(cos(d_angle), sin(d_angle)) * d_int;
-		}
+		vec3 out_col = vec3(0.0);
+		vec2 d_vec = (d_int > 0.0) ? (v_rot_6.xy * d_int) : vec2(0.0);
 		vec2 r_offset = (uv - radial_blur_center) * r_int;
 
 		float actual_mip = mipmap_blur;
 		float jitter = 0.0;
 		if (use_blur_smoothing) {
-			jitter = hash(uv) * blur_smoothing_intensity;
+			jitter = hash12(uv * 512.0) * blur_smoothing_intensity;
 			if (blur_smoothing_mode == 1) actual_mip += 1.5;
 		}
 
-		float inv_samples = 1.0 / float(blur_samples);
-		vec2 step_suv = (r_offset + d_vec) * inv_samples;
+		vec2 step_suv = (r_offset + d_vec) * v_scalars.z;
 		vec2 suv = (uv - d_vec * 0.5) + step_suv * jitter;
 
 		for (int i = 0; i < blur_samples; i++) {
 			out_col += textureLod(screen_texture, suv, actual_mip).rgb;
 			suv += step_suv;
 		}
-		out_col *= inv_samples;
-	} else {
-		out_col = textureLod(screen_texture, uv, mipmap_blur).rgb;
+		return out_col * v_scalars.z;
 	}
 
+	// Renderer-safe Gaussian blur: uses mipmap LOD plus a lightweight 4-tap tent fallback
+	// so it still blurs cleanly on low-end Compatibility renderers without mipmaps.
+	if (mipmap_blur > 0.0) {
+		vec2 tent = screen_pixel_size * (mipmap_blur * 1.25);
+		vec3 g = textureLod(screen_texture, uv + vec2(-tent.x, -tent.y), mipmap_blur).rgb;
+		g += textureLod(screen_texture, uv + vec2(tent.x, -tent.y), mipmap_blur).rgb;
+		g += textureLod(screen_texture, uv + vec2(-tent.x, tent.y), mipmap_blur).rgb;
+		g += textureLod(screen_texture, uv + vec2(tent.x, tent.y), mipmap_blur).rgb;
+		return g * 0.25;
+	}
+#endif
+	return textureLod(screen_texture, uv, 0.0).rgb;
+}
+
+vec3 apply_anamorphic_flare(vec3 col, vec2 uv, float mipmap_blur) {
+#if ENABLE_BLURS_AND_OPTICS
 	if (use_anamorphic_flare && anamorphic_intensity > 0.0) {
 		vec3 flare_col = vec3(0.0);
-		float inv_a = 1.0 / float(anamorphic_samples);
-		vec2 step_a = vec2(anamorphic_spread * inv_a, 0.0);
-		vec2 suv = uv - step_a * float(anamorphic_samples);
+		int half_samples = max(1, anamorphic_samples / 2);
+		vec2 step_a = vec2(anamorphic_spread * v_scalars.w, 0.0);
+		vec2 suv = uv + step_a * (float(-half_samples) + 0.5);
 
-		for (int i = -anamorphic_samples; i <= anamorphic_samples; i++) {
+		// Bilinear half-tap sampling halves texture reads while keeping smooth streak falloff
+		for (int i = -half_samples; i < half_samples; i++) {
 			vec3 s = textureLod(screen_texture, suv, mipmap_blur).rgb;
 			flare_col += s * step(anamorphic_threshold, dot(s, LUM_COEFF));
 			suv += step_a;
 		}
-		out_col += flare_col * (inv_a * anamorphic_intensity) * anamorphic_color;
+		col += flare_col * (v_scalars.w * anamorphic_intensity) * anamorphic_color;
 	}
-
-	return out_col;
+#endif
+	return col;
 }
 
 vec3 apply_overlays(vec3 col, vec2 uv, vec2 screen_pixel_size) {
+#if ENABLE_STYLIZATION
 	if (use_color_quantization) {
 		col = floor(col * color_quantization_steps) / color_quantization_steps;
 	}
 
-	float current_lum = (use_halftone || use_dithering) ? dot(col, LUM_COEFF) : 0.0;
+	bool need_halftone = use_halftone && halftone_opacity > 0.0;
+	bool need_dither = use_dithering && dither_opacity > 0.0;
+	float current_lum = (need_halftone || need_dither) ? dot(col, LUM_COEFF) : 0.0;
 
-	if (use_halftone) {
+	if (need_halftone) {
 		vec2 grid_uv = uv / (screen_pixel_size * halftone_size);
 		if (halftone_angle != 0.0) {
-			float rot = radians(halftone_angle);
-			vec2 sincos = vec2(sin(rot), cos(rot));
-			grid_uv = mat2(vec2(sincos.y, -sincos.x), vec2(sincos.x, sincos.y)) * grid_uv;
+			grid_uv = mat2(vec2(v_rot_6.z, -v_rot_6.w), vec2(v_rot_6.w, v_rot_6.z)) * grid_uv;
 		}
 
 		float dist = length(fract(grid_uv) - 0.5);
@@ -498,23 +608,25 @@ vec3 apply_overlays(vec3 col, vec2 uv, vec2 screen_pixel_size) {
 		float circle = smoothstep(radius - halftone_smoothness, radius + halftone_smoothness, dist);
 
 		col = mix(col, mix(halftone_dot_color, halftone_bg_color, circle), halftone_opacity);
-		if (use_dithering) current_lum = dot(col, LUM_COEFF);
+		if (need_dither) current_lum = dot(col, LUM_COEFF);
 	}
 
-	if (use_dithering) {
+	if (need_dither) {
 		vec2 dith_pos = uv / (screen_pixel_size * dither_size);
 		ivec2 b = ivec2(floor(dith_pos)) & ivec2(3);
 		col = mix(col, mix(dither_color_1, dither_color_2, step(BAYER_MATRIX[b.x][b.y], current_lum)), dither_opacity);
 	}
+#endif
 
 	if (use_vignette && vignette_master_opacity > 0.0) {
 		vec2 centered_uv = uv - 0.5;
 		float vig_uv = clamp(dot(centered_uv, centered_uv) * vignette_scale, 0.0, 1.0);
-		vec3 vig_color = texture(vignette_gradient, vec2(vig_uv, 0.0)).rgb;
-		float vig_alpha = texture(vignette_opacity_mask, vec2(vig_uv, 0.0)).r * vignette_master_opacity;
-		col = mix(col, apply_blend_mode(col, vig_color, vignette_blend_mode), vig_alpha);
+		vec4 vig_sample = texture(vignette_gradient, vec2(vig_uv, 0.0));
+		float vig_alpha = vig_sample.a * vignette_master_opacity;
+		col = mix(col, apply_blend_mode(col, vig_sample.rgb, vignette_blend_mode), vig_alpha);
 	}
 
+#if ENABLE_OVERLAYS
 	if (use_lens_dirt && lens_dirt_intensity > 0.0) {
 		float dirt_lum = dot(col, LUM_COEFF);
 		vec3 dirt = texture(lens_dirt_texture, uv).rgb;
@@ -523,15 +635,16 @@ vec3 apply_overlays(vec3 col, vec2 uv, vec2 screen_pixel_size) {
 
 	if (use_film_grain && film_grain_intensity > 0.0) {
 		vec2 grain_uv = uv / (screen_pixel_size * (film_grain_size * 10.0));
-		float t = floor(TIME * film_grain_speed);
+		float t = v_scalars.y;
 
-		vec3 grain = vec3(hash(grain_uv + vec2(t, t * 0.7)));
+		vec3 grain = vec3(hash12(grain_uv + vec2(t, t * 0.7)));
 		if (film_grain_colored) {
-			grain.g = hash(grain_uv + vec2(t + 1.5, t * 1.3));
-			grain.b = hash(grain_uv + vec2(t + 2.7, t * 0.4));
+			vec2 g_gb = hash22(grain_uv + vec2(t + 1.5, t * 1.3));
+			grain.gb = g_gb;
 		}
 		col += (grain - 0.5) * film_grain_intensity * 0.4;
 	}
+#endif
 
 	if (invert_colors && !invert_before_grading) col = 1.0 - col;
 
@@ -545,6 +658,7 @@ vec3 apply_overlays(vec3 col, vec2 uv, vec2 screen_pixel_size) {
 }
 
 vec3 apply_final_diagnostics(vec3 col) {
+#if ENABLE_DEBUG_TOOLS
 	if (show_luminance_heatmap) {
 		float final_lum = dot(col, LUM_COEFF);
 		col = vec3(
@@ -559,7 +673,7 @@ vec3 apply_final_diagnostics(vec3 col) {
 		case 2: col = vec3(0.0, col.g, 0.0); break;
 		case 3: col = vec3(0.0, 0.0, col.b); break;
 	}
-
+#endif
 	return col;
 }
 
@@ -567,9 +681,11 @@ vec3 apply_final_diagnostics(vec3 col) {
 // MAIN FRAGMENT ROOT
 // ==========================================
 void fragment() {
+#if ENABLE_DEBUG_TOOLS
 	if (split_screen_preview && SCREEN_UV.x > split_screen_x) {
 		COLOR = vec4(texture(screen_texture, SCREEN_UV).rgb, 1.0);
 	} else {
+#endif
 		vec2 uv = SCREEN_UV;
 		float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
 
@@ -581,79 +697,65 @@ void fragment() {
 		}
 
 		if (use_frosted_glass && frosted_glass_intensity > 0.0) {
-			vec2 frost_seed = uv * 100.0 + TIME;
-			uv += (vec2(hash(frost_seed), hash(frost_seed + vec2(1.0, 0.0))) - 0.5) * frosted_glass_intensity;
+			vec2 frost_noise = hash22(uv * 100.0 + TIME);
+			uv += (frost_noise - 0.5) * frosted_glass_intensity;
 		}
 
+#if ENABLE_DEBUG_TOOLS
 		if (mask_debug_mode != 0) {
 			float m = 0.0;
 			switch (mask_debug_mode) {
-				case 1: m = get_spatial_mask(blur_mask, uv, blur_mask_scroll_speed, blur_mask_rotation, blur_mask_invert, aspect, lock_spatial_aspect_ratio); break;
-				case 2: m = get_spatial_mask(hue_spatial_mask, uv, hue_spatial_scroll_speed, hue_spatial_rotation, hue_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
-				case 3: m = get_spatial_mask(saturation_spatial_mask, uv, saturation_spatial_scroll_speed, saturation_spatial_rotation, saturation_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
-				case 4: m = get_spatial_mask(brightness_spatial_mask, uv, brightness_spatial_scroll_speed, brightness_spatial_rotation, brightness_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
-				case 5: m = get_spatial_mask(contrast_spatial_mask, uv, contrast_spatial_scroll_speed, contrast_spatial_rotation, contrast_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
-				case 6: m = get_spatial_mask(exposure_spatial_mask, uv, exposure_spatial_scroll_speed, exposure_spatial_rotation, exposure_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
-				case 7: m = get_spatial_mask(color_temp_spatial_mask, uv, color_temp_spatial_scroll_speed, color_temp_spatial_rotation, color_temp_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
-				case 8: m = get_spatial_mask(grad_mix_mask, uv, grad_mix_scroll_speed, grad_mix_rotation, grad_mix_invert, aspect, lock_spatial_aspect_ratio); break;
-				case 9: m = get_spatial_mask(ca_mask, uv, ca_mask_scroll_speed, ca_mask_rotation, ca_mask_invert, aspect, lock_spatial_aspect_ratio); break;
+				case 1: m = get_spatial_mask(blur_mask, 0, 0, uv, blur_mask_scroll_speed, blur_mask_rotation, v_rot_5.xy, blur_mask_invert, aspect, lock_spatial_aspect_ratio); break;
+				case 2: m = get_spatial_mask(hue_spatial_mask, 1, 0, uv, hue_spatial_scroll_speed, hue_spatial_rotation, v_rot_1.xy, hue_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
+				case 3: m = get_spatial_mask(saturation_spatial_mask, 0, 3, uv, saturation_spatial_scroll_speed, saturation_spatial_rotation, v_rot_1.zw, saturation_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
+				case 4: m = get_spatial_mask(brightness_spatial_mask, 1, 1, uv, brightness_spatial_scroll_speed, brightness_spatial_rotation, v_rot_2.xy, brightness_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
+				case 5: m = get_spatial_mask(contrast_spatial_mask, 1, 2, uv, contrast_spatial_scroll_speed, contrast_spatial_rotation, v_rot_2.zw, contrast_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
+				case 6: m = get_spatial_mask(exposure_spatial_mask, 0, 2, uv, exposure_spatial_scroll_speed, exposure_spatial_rotation, v_rot_3.xy, exposure_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
+				case 7: m = get_spatial_mask(color_temp_spatial_mask, 1, 3, uv, color_temp_spatial_scroll_speed, color_temp_spatial_rotation, v_rot_3.zw, color_temp_spatial_invert, aspect, lock_spatial_aspect_ratio); break;
+				case 8: m = get_spatial_mask(grad_mix_mask, 0, 0, uv, grad_mix_scroll_speed, grad_mix_rotation, v_rot_4.xy, grad_mix_invert, aspect, lock_spatial_aspect_ratio); break;
+				case 9: m = get_spatial_mask(ca_mask, 0, 1, uv, ca_mask_scroll_speed, ca_mask_rotation, v_rot_4.zw, ca_mask_invert, aspect, lock_spatial_aspect_ratio); break;
 			}
 			COLOR = vec4(apply_final_diagnostics(vec3(m)), 1.0);
 		} else {
+#endif
 			float blur_mask_val = 1.0;
+			float actual_blur = 0.0;
+#if ENABLE_BLURS_AND_OPTICS
 			if (use_gaussian_blur || use_radial_blur || use_directional_blur) {
-				blur_mask_val = get_spatial_mask(blur_mask, uv, blur_mask_scroll_speed, blur_mask_rotation, blur_mask_invert, aspect, lock_spatial_aspect_ratio);
+				blur_mask_val = get_spatial_mask(blur_mask, 0, 0, uv, blur_mask_scroll_speed, blur_mask_rotation, v_rot_5.xy, blur_mask_invert, aspect, lock_spatial_aspect_ratio);
 			}
+			actual_blur = use_gaussian_blur ? (gaussian_blur_intensity * blur_mask_val) : 0.0;
+#endif
+			vec3 base_col = sample_blurred_screen(uv, actual_blur, blur_mask_val, SCREEN_PIXEL_SIZE);
 
-			float actual_blur = use_gaussian_blur ? (gaussian_blur_intensity * blur_mask_val) : 0.0;
-			vec3 base_col = get_blurred_raw_screen(uv, actual_blur, blur_mask_val);
-
+#if ENABLE_CHROMATIC_ABERRATION
 			if (use_chromatic_aberration) {
-				float ca_m = get_spatial_mask(ca_mask, uv, ca_mask_scroll_speed, ca_mask_rotation, ca_mask_invert, aspect, lock_spatial_aspect_ratio);
+				float ca_m = get_spatial_mask(ca_mask, 0, 1, uv, ca_mask_scroll_speed, ca_mask_rotation, v_rot_4.zw, ca_mask_invert, aspect, lock_spatial_aspect_ratio);
 				vec2 ca_offset = vec2(0.0);
 
 				switch (ca_type) {
-					case 0: {
-						vec2 dir = vec2(0.0, 1.0);
-						if (ca_angle != 0.0) {
-							float ca_rad = radians(ca_angle);
-							dir = vec2(cos(ca_rad), sin(ca_rad));
-						}
-						ca_offset = dir * (chromatic_aberration * ca_m);
-						break;
-					}
-					case 1: {
-						ca_offset = (uv - ca_center) * (chromatic_aberration * ca_m);
-						break;
-					}
-					case 2: {
-						vec2 norm = vec2(0.0, 1.0);
-						if (ca_angle != 0.0) {
-							float ca_rad = radians(ca_angle);
-							norm = vec2(cos(ca_rad), sin(ca_rad));
-						}
-						ca_offset = reflect(uv - ca_center, norm) * (chromatic_aberration * ca_m);
-						break;
-					}
+					case 0: ca_offset = v_rot_5.zw * (chromatic_aberration * ca_m); break;
+					case 1: ca_offset = (uv - ca_center) * (chromatic_aberration * ca_m); break;
+					case 2: ca_offset = reflect(uv - ca_center, v_rot_5.zw) * (chromatic_aberration * ca_m); break;
 				}
 
 				if (dot(ca_offset, ca_offset) > 1e-10) {
-					vec3 c1 = get_blurred_raw_screen(uv + ca_offset, actual_blur, blur_mask_val);
-					vec3 c2 = get_blurred_raw_screen(uv - ca_offset, actual_blur, blur_mask_val);
+					vec3 c1 = sample_blurred_screen(uv + ca_offset, actual_blur, blur_mask_val, SCREEN_PIXEL_SIZE);
+					vec3 c2 = sample_blurred_screen(uv - ca_offset, actual_blur, blur_mask_val, SCREEN_PIXEL_SIZE);
 
 					if (use_5tap_ca) {
-						vec3 c1_half = get_blurred_raw_screen(uv + ca_offset * 0.5, actual_blur, blur_mask_val);
-						vec3 c2_half = get_blurred_raw_screen(uv - ca_offset * 0.5, actual_blur, blur_mask_val);
-						base_col = (c1 * ca_color_1) + (c1_half * ca_color_inter_1) + (base_col * ca_color_2) + (c2_half * ca_color_inter_2) + (c2 * ca_color_3);
+						vec3 c1_half = sample_blurred_screen(uv + ca_offset * 0.5, actual_blur, blur_mask_val, SCREEN_PIXEL_SIZE);
+						vec3 c2_half = sample_blurred_screen(uv - ca_offset * 0.5, actual_blur, blur_mask_val, SCREEN_PIXEL_SIZE);
+						base_col = ((c1 * ca_color_1) + (c1_half * ca_color_inter_1) + (base_col * ca_color_2) + (c2_half * ca_color_inter_2) + (c2 * ca_color_3)) * v_ca_norm_5tap;
 					} else {
-						base_col = (c1 * ca_color_1) + (base_col * ca_color_2) + (c2 * ca_color_3);
+						base_col = ((c1 * ca_color_1) + (base_col * ca_color_2) + (c2 * ca_color_3)) * v_ca_norm_3tap;
 					}
-				} else if (use_5tap_ca) {
-					base_col *= (ca_color_1 + ca_color_inter_1 + ca_color_2 + ca_color_inter_2 + ca_color_3);
-				} else {
-					base_col *= (ca_color_1 + ca_color_2 + ca_color_3);
 				}
 			}
+#endif
+
+			// Decoupled Anamorphic Flare runs once per pixel after CA instead of 3-5x inside CA
+			base_col = apply_anamorphic_flare(base_col, uv, actual_blur);
 
 			if (use_gradient_map && grad_before_tonemapping) base_col = apply_gradient_map(base_col, uv, aspect);
 			base_col = apply_tonemapping(base_col, uv, aspect);
@@ -663,6 +765,8 @@ void fragment() {
 			col = apply_final_diagnostics(col);
 
 			COLOR = vec4(col, 1.0);
+#if ENABLE_DEBUG_TOOLS
 		}
 	}
+#endif
 }
