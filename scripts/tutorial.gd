@@ -15,18 +15,17 @@ const XNOR_GATE = preload("uid://d2v4gydixspon")
 const XOR_GATE = preload("uid://b44ep74kw45m4")
 
 @export var wall_anim_duration: float = 0.8
-var current_step: int = -1
+var current_step: int = 0
 var tween
-var steps_explanation: Dictionary[int, String] = {
-	0: 'Esta é uma porta do tipo AND. Ela entrega saída 1 somente quando todas as suas entradas são 1. Se qualquer entrada for 0, a saída será 0.',
-	1: 'Esta é uma porta do tipo OR. Ela entrega saída 1 quando pelo menos uma de suas entradas é 1. Ela só produz 0 quando todas as entradas são 0.',
-	2: 'Esta é uma porta do tipo XOR. Ela entrega saída 1 apenas quando somente uma de suas entradas é 1. Se nenhuma ou mais de uma entrada forem 1, a saída será 0',
-	3: 'Esta é uma porta do tipo NOT. Ela possui uma única entrada e simplesmente inverte seu valor: 0 vira 1 e 1 vira 0. É a porta mais simples e serve para negar um sinal lógico.',
+var top_explanation: Dictionary[int, String] = {
+	0: 'Vamos começar com o básico! Essa é sua bancada para montar circuitos. Nela, podemos ver a Barra de Inputs à esquerda e a Barra de Outputs à direita.[br]',
+	1: 'Uma porta lógica possui terminais de input (entradas) à esquerda e um terminal de output (saída) à direita.[br]Conecte os terminais da Barra de Inputs (bloco da esquerda) nos inputs da porta lógica e o output no terminal da Barra de Output (bloco da direita) para criar um circuito.',
+	2: '',
+	3: '',
 	4: '',
 	5: '',
 	6: '',
 	7: '',
-	
 }
 var objective_texts: Dictionary[int, String] = {
 	0: 'Faça o output ser 1 para seguir',
@@ -37,6 +36,17 @@ var objective_texts: Dictionary[int, String] = {
 	5: 'Faça o output ser 11 para seguir',
 	6: 'Faça o output ser 1 para seguir',
 	7: 'Faça o output ser 101 para seguir',
+	-1: 'Concecte os terminais para seguir',
+}
+var bottom_explanation: Dictionary[int, String] = {
+	0: 'Esta é uma porta do tipo AND. Ela entrega saída 1 somente quando todas as suas entradas são 1. Se qualquer entrada for 0, a saída será 0.',
+	1: 'Esta é uma porta do tipo OR. Ela entrega saída 1 quando pelo menos uma de suas entradas é 1. Ela só produz 0 quando todas as entradas são 0.',
+	2: 'Esta é uma porta do tipo XOR. Ela entrega saída 1 apenas quando somente uma de suas entradas é 1. Se nenhuma ou mais de uma entrada forem 1, a saída será 0',
+	3: 'Esta é uma porta do tipo NOT. Ela possui uma única entrada e simplesmente inverte seu valor: 0 vira 1 e 1 vira 0. É a porta mais simples e serve para negar um sinal lógico.',
+	4: '',
+	5: '',
+	6: '',
+	7: '',
 }
 var expected_output: Dictionary[int, int] = {
 	0: 1,
@@ -50,14 +60,14 @@ var expected_output: Dictionary[int, int] = {
 }
 
 func _ready() -> void:
-	next_step()
 	circuit_editor.lock_zoom(true)
-	gate_logic_label.text = steps_explanation[current_step]
+	next_step()
+	gate_logic_label.text = bottom_explanation[current_step]
 	objective_label.text = objective_texts[current_step]
 
 func next_step() -> void:
 	current_step += 1
-	gate_logic_label.text = steps_explanation[current_step]
+	gate_logic_label.text = bottom_explanation[current_step]
 	objective_label.text = objective_texts[current_step]
 	circuit_editor.clear_sandbox()
 	
@@ -71,13 +81,19 @@ func next_step() -> void:
 		3:
 			circuit_editor.gate_layer.add_child(NOT_GATE.instantiate())
 		4:
-			pass
+			circuit_editor.gate_layer.add_child(OR_GATE.instantiate())
+			circuit_editor.gate_layer.add_child(AND_GATE.instantiate())
 		5:
-			pass
+			circuit_editor.gate_layer.add_child(OR_GATE.instantiate())
+			circuit_editor.gate_layer.add_child(AND_GATE.instantiate())
+			circuit_editor.gate_layer.add_child(XOR_GATE.instantiate())
+			circuit_editor.gate_layer.add_child(NOT_GATE.instantiate())
 		6:
-			pass
+			circuit_editor.gate_layer.add_child(NAND_GATE.instantiate())
 		7:
-			pass
+			circuit_editor.gate_layer.add_child(NAND_GATE.instantiate())
+			circuit_editor.gate_layer.add_child(NOR_GATE.instantiate())
+			circuit_editor.gate_layer.add_child(XNOR_GATE.instantiate())
 
 func enable_wall(value: bool = true):
 	var target

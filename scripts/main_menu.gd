@@ -14,6 +14,7 @@ func _ready() -> void:
 func _on_button_pressed() -> void:
 	#get_tree().change_scene_to_packed(GAME_BOARD)
 	var game: PackedScene = ResourceLoader.load_threaded_get(GAME_BOARD2)
+	Global.is_main_menu = false
 	get_tree().change_scene_to_packed(game)
 
 func _on_add_seed_pressed() -> void:
@@ -34,4 +35,5 @@ func is_only_numbers(text: String) -> bool:
 
 func _on_tutorial_button_up() -> void:
 	Global.is_tutorial = true
+	Global.is_main_menu = false
 	get_tree().change_scene_to_packed(TUTORIAL)

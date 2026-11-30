@@ -33,6 +33,7 @@ var turn_manager
 var shop
 var actions_panel_sandbox
 var telemetry_bar
+var pause_menu
 #endregion
 
 #control variables
@@ -47,6 +48,7 @@ var ultra_rare_rarity: int = 20
 var legendary_rarity: int = 10
 var action_duration: float = 1.0
 var is_tutorial: bool = false
+var is_main_menu: bool = true
 #signal _null
 
 #region IMPLANT LISTS
@@ -198,11 +200,21 @@ func _ready() -> void:
 	load_enemies()
 	pass
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed('esc'):
+		open_pause_menu()
+
 func pause_game(value: bool = true) -> void:
-	game_board.pause_game(value)
+	if !Global.is_tutorial && !is_main_menu:
+		if value:
+			Global.game_board.v_split.process_mode = Node.PROCESS_MODE_DISABLED
+		else:
+			Global.game_board.v_split.process_mode = Node.PROCESS_MODE_INHERIT
 
 func open_pause_menu(value: bool = true) -> void:
-	game_board.open_pause_menu(value)
+	pause_game()
+	if !is_main_menu && value:
+		pause_menu.open()
 
 func open_info_screen(value: bool = true) -> void:
 	game_board.open_info_screen(value)

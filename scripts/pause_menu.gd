@@ -2,6 +2,9 @@ extends PanelContainer
 
 const MAIN_MENU = preload("uid://gjnsre4vgni8")
 
+func _ready() -> void:
+	Global.pause_menu = self
+
 func open() -> void:
 	show()
 
@@ -16,4 +19,5 @@ func _on_copy_seed_button_up() -> void:
 	DisplayServer.clipboard_set(str(Global._seed))
 
 func _on_main_menu_button_up() -> void:
+	Global.is_main_menu = true
 	get_tree().change_scene_to_packed(MAIN_MENU)
