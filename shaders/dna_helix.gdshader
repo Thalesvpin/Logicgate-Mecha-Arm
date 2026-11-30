@@ -107,16 +107,15 @@ uniform float outline_gradient_offset : hint_range(-2.0, 2.0) = 0.0;
 uniform bool outline_repeat_gradient = false;
 group_uniforms;
 
-// Tightly packed interpolators (30 scalar floats total, safely under the 32-float mobile/GLES3 hardware limit)
+// Packed into 8 varying slots (30 scalar floats total) to stay strictly within mobile/GLES3 hardware limits
 varying vec2 v_local_pos;
 varying flat vec4 v_helix_xform;    // xy = cos/sin(angle), zw = TIME * (scroll_speed, rotation_speed)
 varying flat vec4 v_twist_and_base; // xy = cos/sin(twist_density), z = max_node_ext, w = 1.0 - depth_contrast
 varying flat vec4 v_node_spins;     // xy = spin1 (cos, sin), zw = spin2 (cos, sin)
 varying flat vec4 v_shine_params;   // x = s1_signed_t [-1..1], y = s2_signed_t [-1..1], z = s1_gain, w = s2_gain
-varying flat vec4 v_shine_precomp;  // x = s1_inner, y = s2_inner, z = s1_base_pad, w = s2_base_pad
 varying flat vec4 v_out_grad;       // xy = sin/cos(outline_grad_rot), z = inv_out_scale, w = exp_double
-varying flat vec4 v_bg_xform;       // xy = sin/cos(bg_rot), zw = active_bg_offset
-varying flat vec2 v_bg_inv_scale;   // xy = inv_bg_scale
+varying flat vec4 v_bg_mat;         // xy = pre-scaled bg_rot row0, zw = pre-scaled bg_rot row1
+varying flat vec4 v_bg_off_and_pad; // xy = active_bg_offset, zw = vec2(s1_base_pad, s2_base_pad)
 
 // Returns circumradius bounding multiplier for Circle (0), Square (1), Hexagon (2), or Triangle (3)
 float get_shape_extent_mult(int shape, bool is_spinning) {
@@ -128,47 +127,40 @@ float get_shape_extent_mult(int shape, bool is_spinning) {
 
 // Returns anti-aliased coverage for Circle (0), Square (1), Hexagon (2), or Triangle (3)
 float eval_shape_alpha(vec2 p, float radius, float pixel_size, int shape, bool do_spin, vec2 spin_trig) {
+	float extent_mult = 1.0;
+	if (shape == 1) {
+		extent_mult = do_spin ? 1.42 : 1.0;
+	} else if (shape == 2) {
+		extent_mult = 1.16;
+	} else if (shape == 3) {
+		extent_mult = 1.62;
+	}
+
+	float max_ext = radius * extent_mult + pixel_size;
+	if (abs(p.x) >= max_ext || abs(p.y) >= max_ext) {
+		return 0.0;
+	}
+
 	if (shape == 0) {
-		float max_ext = radius + pixel_size;
-		if (abs(p.x) >= max_ext || abs(p.y) >= max_ext) {
-			return 0.0;
-		}
 		float r_min = max(radius - pixel_size, 0.0);
 		return smoothstep(max_ext * max_ext, r_min * r_min, dot(p, p));
 	}
 
+	if (do_spin) {
+		p = vec2(p.x * spin_trig.x - p.y * spin_trig.y, p.x * spin_trig.y + p.y * spin_trig.x);
+	}
+
 	if (shape == 1) {
-		float max_ext = (do_spin ? radius * 1.42 : radius) + pixel_size;
-		if (abs(p.x) >= max_ext || abs(p.y) >= max_ext) {
-			return 0.0;
-		}
-		if (do_spin) {
-			p = vec2(p.x * spin_trig.x - p.y * spin_trig.y, p.x * spin_trig.y + p.y * spin_trig.x);
-		}
 		vec2 ap = abs(p);
 		return smoothstep(radius + pixel_size, radius - pixel_size, max(ap.x, ap.y));
 	}
 
 	if (shape == 2) {
-		float max_ext = radius * 1.16 + pixel_size;
-		if (abs(p.x) >= max_ext || abs(p.y) >= max_ext) {
-			return 0.0;
-		}
-		if (do_spin) {
-			p = vec2(p.x * spin_trig.x - p.y * spin_trig.y, p.x * spin_trig.y + p.y * spin_trig.x);
-		}
 		vec2 ap = abs(p);
 		return smoothstep(radius + pixel_size, radius - pixel_size, max(ap.x * 0.8660254 + ap.y * 0.5, ap.y));
 	}
 
 	// Triangle (shape == 3)
-	float max_ext = radius * 1.62 + pixel_size;
-	if (abs(p.x) >= max_ext || abs(p.y) >= max_ext) {
-		return 0.0;
-	}
-	if (do_spin) {
-		p = vec2(p.x * spin_trig.x - p.y * spin_trig.y, p.x * spin_trig.y + p.y * spin_trig.x);
-	}
 	const float k = 1.7320508;
 	const float inv_k = 0.57735027;
 	float tri_scale = max(radius * 1.4, 1e-5);
@@ -224,6 +216,18 @@ vec3 apply_shine_blend(vec3 base, vec3 blend_col, float strength, int mode) {
 	return mix(base, res, t);
 }
 
+// Applies depth shading and active shine passes to a single element (rung or node)
+vec3 shade_helix_element(vec3 base_rgb, float shade, float s1, float s2) {
+	vec3 out_rgb = base_rgb * shade;
+	if (s1 > 0.0) {
+		out_rgb = apply_shine_blend(out_rgb, shine_1_color.rgb, s1, shine_1_blend_mode);
+	}
+	if (s2 > 0.0) {
+		out_rgb = apply_shine_blend(out_rgb, shine_2_color.rgb, s2, shine_2_blend_mode);
+	}
+	return out_rgb;
+}
+
 // Evaluates a single helix column using precomputed sin_raw / cos_raw and composites into accum_rgb / accum_a
 void eval_helix_cell(
 	float sin_raw, float cos_raw, float dx, float uv_y, float safe_amp,
@@ -253,83 +257,67 @@ void eval_helix_cell(
 	float node1_a = eval_shape_alpha(vec2(dx, uv_y - sin_dna), radius1, pixel_size, row1_shape, spin1_active, v_node_spins.xy);
 	float node2_a = eval_shape_alpha(vec2(dx, uv_y + sin_dna), radius2, pixel_size, row2_shape, spin2_active, v_node_spins.zw);
 
-	// Rung line SDF with single symmetric vertical cap mask
-	float abs_dx = abs(dx);
-	if (abs_dx < half_rung_w && abs_uv_y < cut_up + pixel_size) {
-		float line = smoothstep(half_rung_w, inner_rung_w, abs_dx);
-		float cap_mask = smoothstep(cut_up + pixel_size, cut_up - pixel_size, abs_uv_y);
-		float line_cov = line * cap_mask;
+	// Depth-sort front vs. back node before computing shading/shine so hidden layers can be culled
+	bool n1_in_front = shade1 > shade2;
+	float front_cov = n1_in_front ? node1_a : node2_a;
+	vec4 front_col = n1_in_front ? col1 : col2;
+	float front_a = front_cov * front_col.a;
 
-		if (line_cov > 0.0) {
-			float grad_t = clamp(uv_y / max(2.0 * cut_up, 1e-5) + 0.5, 0.0, 1.0);
-			grad_t = sin_raw > 0.0 ? (1.0 - grad_t) : grad_t;
-			float line_shade = mix(shade1, shade2, grad_t);
-
-			vec4 col_rung = use_individual_colors
-				? textureLod(rung_gradient, vec2(grad_t, 0.5), 0.0)
-				: helix_color;
-
-			vec3 rung_rgb = col_rung.rgb * line_shade;
-			if (s1_rg > 0.0) {
-				rung_rgb = apply_shine_blend(rung_rgb, shine_1_color.rgb, s1_rg, shine_1_blend_mode);
-			}
-			if (s2_rg > 0.0) {
-				rung_rgb = apply_shine_blend(rung_rgb, shine_2_color.rgb, s2_rg, shine_2_blend_mode);
-			}
-
-			float rung_a = line_cov * col_rung.a;
-			float rem_a = 1.0 - rung_a;
-			accum_rgb = accum_rgb * rem_a + rung_rgb * rung_a;
-			accum_a = accum_a * rem_a + rung_a;
-		}
-	}
-
-	// Skip node color & shine math completely if neither node covers this pixel
-	if (node1_a <= 0.0 && node2_a <= 0.0) {
+	// If the front node is 100% opaque here, both the rung and back node are completely occluded
+	if (front_a >= 1.0) {
+		float front_shade = n1_in_front ? shade1 : shade2;
+		float s1_f = n1_in_front ? s1_r1 : s1_r2;
+		float s2_f = n1_in_front ? s2_r1 : s2_r2;
+		accum_rgb = shade_helix_element(front_col.rgb, front_shade, s1_f, s2_f);
+		accum_a = 1.0;
 		return;
 	}
 
-	vec3 row1_rgb = vec3(0.0);
-	if (node1_a > 0.0) {
-		row1_rgb = col1.rgb * shade1;
-		if (s1_r1 > 0.0) {
-			row1_rgb = apply_shine_blend(row1_rgb, shine_1_color.rgb, s1_r1, shine_1_blend_mode);
-		}
-		if (s2_r1 > 0.0) {
-			row1_rgb = apply_shine_blend(row1_rgb, shine_2_color.rgb, s2_r1, shine_2_blend_mode);
-		}
-	}
-
-	vec3 row2_rgb = vec3(0.0);
-	if (node2_a > 0.0) {
-		row2_rgb = col2.rgb * shade2;
-		if (s1_r2 > 0.0) {
-			row2_rgb = apply_shine_blend(row2_rgb, shine_1_color.rgb, s1_r2, shine_1_blend_mode);
-		}
-		if (s2_r2 > 0.0) {
-			row2_rgb = apply_shine_blend(row2_rgb, shine_2_color.rgb, s2_r2, shine_2_blend_mode);
-		}
-	}
-
-	// Branchless back-to-front depth sorting: rung sits behind both node faces
-	bool n1_in_front = shade1 > shade2;
 	float back_cov = n1_in_front ? node2_a : node1_a;
-	vec3 back_rgb = n1_in_front ? row2_rgb : row1_rgb;
-	float back_col_a = n1_in_front ? col2.a : col1.a;
+	vec4 back_col = n1_in_front ? col2 : col1;
+	float back_a = back_cov * back_col.a;
 
-	float front_cov = n1_in_front ? node1_a : node2_a;
-	vec3 front_rgb = n1_in_front ? row1_rgb : row2_rgb;
-	float front_col_a = n1_in_front ? col1.a : col2.a;
+	// Rung line SDF (skip completely if the back node already occludes the rung at this pixel)
+	if (back_a < 1.0) {
+		float abs_dx = abs(dx);
+		if (abs_dx < half_rung_w && abs_uv_y < cut_up + pixel_size) {
+			float line = smoothstep(half_rung_w, inner_rung_w, abs_dx);
+			float cap_mask = smoothstep(cut_up + pixel_size, cut_up - pixel_size, abs_uv_y);
+			float line_cov = line * cap_mask;
 
-	float back_a = back_cov * back_col_a;
+			if (line_cov > 0.0) {
+				float grad_t = clamp(uv_y / max(2.0 * cut_up, 1e-5) + 0.5, 0.0, 1.0);
+				grad_t = sin_raw > 0.0 ? (1.0 - grad_t) : grad_t;
+				float line_shade = mix(shade1, shade2, grad_t);
+
+				vec4 col_rung = use_individual_colors
+					? textureLod(rung_gradient, vec2(grad_t, 0.5), 0.0)
+					: helix_color;
+
+				vec3 rung_rgb = shade_helix_element(col_rung.rgb, line_shade, s1_rg, s2_rg);
+				float rung_a = line_cov * col_rung.a;
+				float rem_a = 1.0 - rung_a;
+				accum_rgb = accum_rgb * rem_a + rung_rgb * rung_a;
+				accum_a = accum_a * rem_a + rung_a;
+			}
+		}
+	}
+
 	if (back_a > 0.0) {
+		float back_shade = n1_in_front ? shade2 : shade1;
+		float s1_b = n1_in_front ? s1_r2 : s1_r1;
+		float s2_b = n1_in_front ? s2_r2 : s2_r1;
+		vec3 back_rgb = shade_helix_element(back_col.rgb, back_shade, s1_b, s2_b);
 		float rem_a = 1.0 - back_a;
 		accum_rgb = accum_rgb * rem_a + back_rgb * back_a;
 		accum_a = accum_a * rem_a + back_a;
 	}
 
-	float front_a = front_cov * front_col_a;
 	if (front_a > 0.0) {
+		float front_shade = n1_in_front ? shade1 : shade2;
+		float s1_f = n1_in_front ? s1_r1 : s1_r2;
+		float s2_f = n1_in_front ? s2_r1 : s2_r2;
+		vec3 front_rgb = shade_helix_element(front_col.rgb, front_shade, s1_f, s2_f);
 		float rem_a = 1.0 - front_a;
 		accum_rgb = accum_rgb * rem_a + front_rgb * front_a;
 		accum_a = accum_a * rem_a + front_a;
@@ -374,8 +362,8 @@ float smooth_bg_gradient(float t, float smoothing) {
 	}
 	float half_w = max(smoothing, 1e-4);
 	float step_curve = smoothstep(0.5 - half_w, 0.5 + half_w, t);
-	float blend_to_linear = smoothing * 2.0;
-	return mix(step_curve, t, blend_to_linear * blend_to_linear);
+	float u = smoothing * 2.0;
+	return mix(step_curve, t, u * u * (3.0 - 2.0 * u));
 }
 
 // Evaluates Solid Color (0), Gradient (1), or Texture (2) background centered at (0.5, 0.5)
@@ -384,22 +372,21 @@ vec4 eval_background(vec2 rect_uv, vec2 bg_uv_dx, vec2 bg_uv_dy) {
 		return background_color;
 	}
 
-	vec2 trig = v_bg_xform.xy;
-	vec2 scroll_off = v_bg_xform.zw;
-	vec2 rot_x = vec2(trig.y, -trig.x);
+	vec2 row0 = v_bg_mat.xy;
+	vec2 row1 = v_bg_mat.zw;
+	vec2 scroll_off = v_bg_off_and_pad.xy;
 	vec2 centered = rect_uv - 0.5;
 
 	if (background_mode == 1) {
 		float factor = 0.0;
 		if (bg_gradient_type == 0) {
-			factor = dot(centered, rot_x) * v_bg_inv_scale.x + 0.5;
+			factor = dot(centered, row0) + 0.5;
 		} else if (bg_gradient_type == 1) {
-			factor = dot(centered, trig) * v_bg_inv_scale.x + 0.5;
+			factor = dot(centered, vec2(-row0.y, row0.x)) + 0.5;
 		} else if (bg_gradient_type == 2) {
-			vec2 rot_uv = vec2(dot(centered, rot_x), dot(centered, trig));
-			factor = length(rot_uv * v_bg_inv_scale) * 2.0;
+			factor = length(vec2(dot(centered, row0), dot(centered, row1))) * 2.0;
 		} else {
-			factor = abs(dot(centered, trig) * v_bg_inv_scale.x) * 2.0;
+			factor = abs(dot(centered, vec2(-row0.y, row0.x))) * 2.0;
 		}
 
 		factor -= scroll_off.x;
@@ -408,12 +395,11 @@ vec4 eval_background(vec2 rect_uv, vec2 bg_uv_dx, vec2 bg_uv_dy) {
 		return textureLod(background_gradient, vec2(factor, 0.5), 0.0) * background_tint;
 	}
 
-	// Texture mode (2): centered rotation, 2D scale, offset, optional smooth 2D scroll, and seam-free mip derivatives
-	vec2 rot_uv = vec2(dot(centered, rot_x), dot(centered, trig));
-	vec2 tex_uv = rot_uv * v_bg_inv_scale + 0.5 - scroll_off;
+	// Texture mode (2): pre-scaled centered rotation, offset, optional smooth 2D scroll, and seam-free mip derivatives
+	vec2 tex_uv = vec2(dot(centered, row0), dot(centered, row1)) + 0.5 - scroll_off;
 	tex_uv = bg_repeat ? fract(tex_uv) : clamp(tex_uv, 0.0, 1.0);
-	vec2 grad_x = vec2(dot(bg_uv_dx, rot_x), dot(bg_uv_dx, trig)) * v_bg_inv_scale;
-	vec2 grad_y = vec2(dot(bg_uv_dy, rot_x), dot(bg_uv_dy, trig)) * v_bg_inv_scale;
+	vec2 grad_x = vec2(dot(bg_uv_dx, row0), dot(bg_uv_dx, row1));
+	vec2 grad_y = vec2(dot(bg_uv_dy, row0), dot(bg_uv_dy, row1));
 	return textureGrad(background_texture, tex_uv, grad_x, grad_y) * background_tint;
 }
 
@@ -421,7 +407,7 @@ void vertex() {
 	// Expand mesh bounds only when an active outline or rounded/beveled corners need feathering
 	bool outline_active = enable_outline && outline_width > 0.0;
 	bool has_corners = dot(corner_radii, corner_radii) > 0.0;
-	float exp_pad = outline_active ? (2.0 + outline_width + outline_blur) : (has_corners ? 1.0 : 0.0);
+	float exp_pad = outline_active ? (2.0 + outline_width + outline_blur) : (has_corners ? 0.75 : 0.0);
 	float exp_double = exp_pad * 2.0;
 	if (exp_double > 0.0) {
 		VERTEX += (UV - 0.5) * exp_double;
@@ -435,13 +421,16 @@ void vertex() {
 		v_out_grad = vec4(0.0, 1.0, 1.0, exp_double);
 	}
 
+	vec2 active_bg_offset = vec2(0.0);
 	if (background_mode != 0) {
 		float bg_rad = radians(bg_rotation_degrees);
-		v_bg_xform = vec4(sin(bg_rad), cos(bg_rad), bg_enable_scroll ? (bg_offset + TIME * bg_scroll_speed) : bg_offset);
-		v_bg_inv_scale = 1.0 / max(abs(bg_scale), vec2(1e-4)) * sign(bg_scale + vec2(1e-7));
+		float s_bg = sin(bg_rad);
+		float c_bg = cos(bg_rad);
+		vec2 inv_s = 1.0 / max(abs(bg_scale), vec2(1e-4)) * sign(bg_scale + vec2(1e-7));
+		v_bg_mat = vec4(vec2(c_bg, -s_bg) * inv_s.x, vec2(s_bg, c_bg) * inv_s.y);
+		active_bg_offset = bg_enable_scroll ? (bg_offset + TIME * bg_scroll_speed) : bg_offset;
 	} else {
-		v_bg_xform = vec4(0.0, 1.0, 0.0, 0.0);
-		v_bg_inv_scale = vec2(1.0);
+		v_bg_mat = vec4(1.0, 0.0, 0.0, 1.0);
 	}
 
 	// Precompute helix trig, twist step trig (for neighbor angle-addition), and time products once per vertex
@@ -492,14 +481,11 @@ void vertex() {
 	}
 	v_shine_params = vec4(s1_signed_t, s2_signed_t, s1_gain, s2_gain);
 
-	// Precompute frame-constant shine soft edges and base vertical slant padding
-	float safe_amp = abs(amplitude);
-	float base_height = safe_amp + max_node_ext;
-	float s1_inner = max(shine_1_width * (1.0 - shine_1_softness) - 1e-5, 0.0);
-	float s2_inner = max(shine_2_width * (1.0 - shine_2_softness) - 1e-5, 0.0);
+	// Precompute frame-constant shine vertical slant padding and pack with background offset
+	float base_height = abs(amplitude) + max_node_ext;
 	float s1_base_pad = shine_1_width + abs(shine_1_slant) * base_height;
 	float s2_base_pad = shine_2_width + abs(shine_2_slant) * base_height;
-	v_shine_precomp = vec4(s1_inner, s2_inner, s1_base_pad, s2_base_pad);
+	v_bg_off_and_pad = vec4(active_bg_offset, s1_base_pad, s2_base_pad);
 }
 
 void fragment() {
@@ -512,15 +498,6 @@ void fragment() {
 	vec2 rect_size = max(expanded_size - v_out_grad.w, vec2(0.001));
 	vec2 inv_rect_size = 1.0 / rect_size;
 	vec2 pixel_pos = uv_cen * expanded_size;
-
-	// Compute background texture derivatives in uniform control flow only when Texture mode is active
-	vec2 bg_uv_dx = vec2(0.0);
-	vec2 bg_uv_dy = vec2(0.0);
-	if (background_mode == 2) {
-		vec2 uv_to_rect = expanded_size * inv_rect_size;
-		bg_uv_dx = dFdx(UV) * uv_to_rect;
-		bg_uv_dy = dFdy(UV) * uv_to_rect;
-	}
 
 	bool outline_active = enable_outline && outline_width > 0.0;
 	bool has_corners = dot(corner_radii, corner_radii) > 0.0;
@@ -561,6 +538,15 @@ void fragment() {
 		}
 	}
 
+	// Compute background texture derivatives in uniform control flow only when Texture mode is active
+	vec2 bg_uv_dx = vec2(0.0);
+	vec2 bg_uv_dy = vec2(0.0);
+	if (background_mode == 2) {
+		vec2 uv_to_rect = expanded_size * inv_rect_size;
+		bg_uv_dx = dFdx(UV) * uv_to_rect;
+		bg_uv_dy = dFdy(UV) * uv_to_rect;
+	}
+
 	if (is_outside) {
 		COLOR = vec4(0.0);
 	} else {
@@ -591,26 +577,27 @@ void fragment() {
 
 				// Skip all helix math for pixels outside the diagonal band
 				if (abs(uv.y) <= max_bound) {
-					// Hoist rect-constant shine centers, rung dimensions, and element flags out of cell evaluation
 					float base_span = 0.5 * (rect_size.x * abs(rot.x) + rect_size.y * abs(rot.y)) * uv_scale;
 
 					float s1_str = 0.0;
 					if (abs(v_shine_params.x) <= 1.0) {
-						float s1_half_span = base_span + v_shine_precomp.z + abs(shine_1_slant) * pixel_size;
+						float s1_half_span = base_span + v_bg_off_and_pad.z + abs(shine_1_slant) * pixel_size;
 						float s1_center = s1_half_span * v_shine_params.x;
 						float s1_dist = abs((helix_uv.x + helix_uv.y * shine_1_slant) - s1_center);
 						if (s1_dist < shine_1_width) {
-							s1_str = smoothstep(shine_1_width, v_shine_precomp.x, s1_dist) * v_shine_params.z;
+							float s1_inner = max(shine_1_width * (1.0 - shine_1_softness) - 1e-5, 0.0);
+							s1_str = smoothstep(shine_1_width, s1_inner, s1_dist) * v_shine_params.z;
 						}
 					}
 
 					float s2_str = 0.0;
 					if (abs(v_shine_params.y) <= 1.0) {
-						float s2_half_span = base_span + v_shine_precomp.w + abs(shine_2_slant) * pixel_size;
+						float s2_half_span = base_span + v_bg_off_and_pad.w + abs(shine_2_slant) * pixel_size;
 						float s2_center = s2_half_span * v_shine_params.y;
 						float s2_dist = abs((helix_uv.x + helix_uv.y * shine_2_slant) - s2_center);
 						if (s2_dist < shine_2_width) {
-							s2_str = smoothstep(shine_2_width, v_shine_precomp.y, s2_dist) * v_shine_params.w;
+							float s2_inner = max(shine_2_width * (1.0 - shine_2_softness) - 1e-5, 0.0);
+							s2_str = smoothstep(shine_2_width, s2_inner, s2_dist) * v_shine_params.w;
 						}
 					}
 
@@ -644,37 +631,35 @@ void fragment() {
 					float ct = v_twist_and_base.x;
 					float st = v_twist_and_base.y;
 
-					if (max_cell_reach - dx > 1.0) {
-						float sin_n = sin_raw * ct - cos_raw * st;
-						float cos_n = cos_raw * ct + sin_raw * st;
-						eval_helix_cell(
-							sin_n, cos_n, dx + 1.0, uv.y, safe_amp,
-							col_y_pad, pixel_size, half_rung_w, inner_rung_w,
-							col1, col2, spin1_active, spin2_active,
-							s1_r1, s2_r1, s1_r2, s2_r2, s1_rg, s2_rg,
-							accum_rgb, accum_a
-						);
-					}
+					// Single compact loop prevents 3x function inlining bloat while preserving back-to-front order
+					for (int pass = 0; pass < 3; pass++) {
+						bool active_pass = true;
+						float cell_dx = dx;
+						float sin_c = sin_raw;
+						float cos_c = cos_raw;
 
-					if (max_cell_reach + dx > 1.0) {
-						float sin_n = sin_raw * ct + cos_raw * st;
-						float cos_n = cos_raw * ct - sin_raw * st;
-						eval_helix_cell(
-							sin_n, cos_n, dx - 1.0, uv.y, safe_amp,
-							col_y_pad, pixel_size, half_rung_w, inner_rung_w,
-							col1, col2, spin1_active, spin2_active,
-							s1_r1, s2_r1, s1_r2, s2_r2, s1_rg, s2_rg,
-							accum_rgb, accum_a
-						);
-					}
+						if (pass == 0) {
+							active_pass = (max_cell_reach - dx > 1.0);
+							cell_dx = dx + 1.0;
+							sin_c = sin_raw * ct - cos_raw * st;
+							cos_c = cos_raw * ct + sin_raw * st;
+						} else if (pass == 1) {
+							active_pass = (max_cell_reach + dx > 1.0);
+							cell_dx = dx - 1.0;
+							sin_c = sin_raw * ct + cos_raw * st;
+							cos_c = cos_raw * ct - sin_raw * st;
+						}
 
-					eval_helix_cell(
-						sin_raw, cos_raw, dx, uv.y, safe_amp,
-						col_y_pad, pixel_size, half_rung_w, inner_rung_w,
-						col1, col2, spin1_active, spin2_active,
-						s1_r1, s2_r1, s1_r2, s2_r2, s1_rg, s2_rg,
-						accum_rgb, accum_a
-					);
+						if (active_pass) {
+							eval_helix_cell(
+								sin_c, cos_c, cell_dx, uv.y, safe_amp,
+								col_y_pad, pixel_size, half_rung_w, inner_rung_w,
+								col1, col2, spin1_active, spin2_active,
+								s1_r1, s2_r1, s1_r2, s2_r2, s1_rg, s2_rg,
+								accum_rgb, accum_a
+							);
+						}
+					}
 				}
 			}
 
