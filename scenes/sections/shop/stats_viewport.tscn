@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://nsyghpwf7exu" path="res://scenes/sections/shop/stats_viewport/shield_elemental_container.tscn" id="11_bv6u5"]
 [ext_resource type="Theme" uid="uid://ulhofgmwnknp" path="res://themes/selected_stats_tab.tres" id="14_yr5m8"]
 [ext_resource type="PackedScene" uid="uid://di06vvgq8pav6" path="res://scenes/sections/shop/stats_viewport/tokens_amount_container.tscn" id="15_icxht"]
+[ext_resource type="FontFile" uid="uid://bhlgob3jehusu" path="res://fonts/Firjar/static/Firjar-Bold.ttf" id="18_nwtl1"]
 [ext_resource type="Shader" uid="uid://dh3mmqwwbao10" path="res://shaders/ultimate_outerglow.gdshader" id="21_mdhfq"]
 [ext_resource type="Shader" uid="uid://bi4i3ieb2ksps" path="res://shaders/colortogradientremapper.gdshader" id="22_l102y"]
 [ext_resource type="Texture2D" uid="uid://h1tn1umy07el" path="res://assets/sprite_StatUpgrade_xrayArm.png" id="22_yodio"]
@@ -97,6 +98,8 @@ shader_parameter/overlay_opacity_pulse_min_offset = -0.5
 shader_parameter/overlay_opacity_pulse_max_offset = 0.5
 shader_parameter/corner_radii = Vector4(0, 0, 0, 0)
 shader_parameter/use_beveled_corners = false
+shader_parameter/enable_independent_beveled_corners = false
+shader_parameter/independent_beveled_corners = 0
 shader_parameter/enable_outline = false
 shader_parameter/outline_ignore_base_distortion = false
 shader_parameter/outline_ignore_base_color_grading = true
@@ -4904,6 +4907,11 @@ RichTextLabel/font_sizes/normal_font_size = 22
 bg_color = Color(0.6, 0.6, 0.6, 0)
 shadow_color = Color(0, 0, 0, 0)
 
+[sub_resource type="FontVariation" id="FontVariation_a7lv4"]
+base_font = ExtResource("18_nwtl1")
+variation_embolden = 0.52
+spacing_glyph = 1
+
 [sub_resource type="Theme" id="Theme_a7lv4"]
 
 [sub_resource type="Gradient" id="Gradient_yodio"]
@@ -6045,6 +6053,7 @@ alignment = 1
 [node name="TopTabBtn1" type="Button" parent="SubViewportContainer/SubViewport/Tabs/MarginContainer/Top" unique_id=1238159048]
 layout_mode = 2
 theme = ExtResource("14_yr5m8")
+theme_override_fonts/font = SubResource("FontVariation_a7lv4")
 theme_override_font_sizes/font_size = 20
 text = "MELHORIA DE ATRIBUTOS"
 
@@ -6056,6 +6065,7 @@ text = "EFEITOS ELEMENTAIS"
 [node name="TopTabBtn3" type="Button" parent="SubViewportContainer/SubViewport/Tabs/MarginContainer/Top" unique_id=1043945766]
 layout_mode = 2
 theme = SubResource("Theme_a7lv4")
+theme_override_fonts/font = SubResource("FontVariation_a7lv4")
 theme_override_font_sizes/font_size = 20
 text = "AÇÕES DE BATALHA"
 
