@@ -79,9 +79,14 @@ border_color = Color(0.28627452, 0.29411766, 0.2901961, 1)
 expand_margin_left = 1.0
 expand_margin_top = 1.0
 
+[sub_resource type="FontVariation" id="FontVariation_p33gl"]
+base_font = ExtResource("3_lbwu5")
+variation_transform = Transform2D(1.06, 0, 0, 1.06, 0, 0)
+spacing_glyph = 1
+
 [sub_resource type="LabelSettings" id="LabelSettings_oxtry"]
-font = SubResource("FontVariation_a7lv4")
-font_size = 30
+font = SubResource("FontVariation_p33gl")
+font_size = 24
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aaut4"]
 bg_color = Color(0.43529412, 0.44705883, 0.4392157, 1)
@@ -289,7 +294,8 @@ mouse_filter = 2
 texture_filter = 1
 layout_mode = 2
 offset_transform_position = Vector2(0, 1)
-text = "EXECUTAR"
+text = "SEGURE PARA
+EXECUTAR"
 label_settings = SubResource("LabelSettings_oxtry")
 horizontal_alignment = 1
 vertical_alignment = 1
