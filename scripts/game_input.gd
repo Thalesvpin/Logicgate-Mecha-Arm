@@ -9,6 +9,10 @@ var type: String = "output"
 var connected_gate: Array
 var connected_wires: Array
 var is_active: bool = false
+var is_tutorial: bool = false
+
+func _ready() -> void:
+	is_tutorial = Global.is_tutorial
 
 func _input_event(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton:
@@ -22,12 +26,18 @@ func set_active(value: bool):
 
 func _on_mouse_entered() -> void:
 	sprite.scale = Vector2(0.02,0.02)
-	owner.owner.prevent_click(true)
+	if is_tutorial:
+		get_parent().get_parent().prevent_click(true)
+	else:
+		owner.owner.prevent_click(true)
 	Global.circuit_editor.hovered_pin = self
 
 func _on_mouse_exited() -> void:
 	sprite.scale = Vector2(0.007,0.007)
-	owner.owner.prevent_click(false)
+	if is_tutorial:
+		get_parent().get_parent().prevent_click(false)
+	else:
+		owner.owner.prevent_click(false)
 	Global.circuit_editor.hovered_pin = self
 	if Global.circuit_editor.hovered_pin == self:
 		Global.circuit_editor.hovered_pin = null

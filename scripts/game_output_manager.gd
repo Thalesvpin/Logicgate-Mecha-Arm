@@ -12,17 +12,26 @@ var connections: Array = []
 
 func ready() -> void:
 	Global.output_manager = self
-	output_nodes = [final_output, final_output_2, final_output_3, final_output_4]
+	#output_nodes = [final_output, final_output_2, final_output_3, final_output_4]
+	set_outputs()
 
 func process() -> void:
 	pass
 
-func submit(queue_idx: int) -> void:
+func set_outputs() -> void:
+	for child in get_children():
+		if child is Area2D || child.name == 'Spacer':
+			continue
+		output_nodes.append(child)
+
+func get_output() -> Variant:
 	var result := 0
 	for child in children:
 		result = result << 1 | int(child.output)
-	
-	output = result
+	return result
+
+func submit(queue_idx: int) -> void:
+	output = get_output()
 	print('output: ', output)
 	Global.change_wires_color(Color('purple'))
 	await get_tree().create_timer(Global.action_duration).timeout

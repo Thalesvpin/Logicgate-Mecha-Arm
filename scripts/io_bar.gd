@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 func setup():
 	for child in get_children():
 		if child is Control:
-			if child.name == 'Spacer':
+			if child is Area2D || child.name == 'Spacer':
 				continue
 			child.size_flags_vertical = Control.SIZE_EXPAND
 			children.append(child)

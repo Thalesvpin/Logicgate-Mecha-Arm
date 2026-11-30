@@ -33,4 +33,5 @@ func is_only_numbers(text: String) -> bool:
 	return regex.search(text) != null
 
 func _on_tutorial_button_up() -> void:
+	Global.is_tutorial = true
 	get_tree().change_scene_to_packed(TUTORIAL)

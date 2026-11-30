@@ -46,6 +46,7 @@ var rare_rarity: int = 30
 var ultra_rare_rarity: int = 20
 var legendary_rarity: int = 10
 var action_duration: float = 1.0
+var is_tutorial: bool = false
 #signal _null
 
 #region IMPLANT LISTS
@@ -96,6 +97,18 @@ var gate_options = [
 		'texture': SELL, 
 		'title': 'Vender porta', 
 		'id': 'idx_2'
+	},
+]
+var gate_tutorial_options = [
+	{
+		'texture': CLEAR_CONNECTIONS, 
+		'title': 'Limpar Conexões', 
+		'id': 'idx_0'
+	},
+	{
+		'texture': CANCEL, 
+		'title': 'Cancelar', 
+		'id': 'idx_3'
 	},
 ]
 var inventory_options = [

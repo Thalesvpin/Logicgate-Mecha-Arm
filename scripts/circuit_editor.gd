@@ -13,6 +13,7 @@ extends PanelContainer
 @onready var self_damage_container: Control = $Control/SelfDamage
 @onready var actions_panel_sandbox: PanelContainer = $Control/ActionsPanelSandbox
 @onready var wall: Control = $Wall
+@onready var teeth_h_box_container: HBoxContainer = $Wall/MainWallPanel/TeethPanel/TeethHBoxContainer
 
 var execution_sequence: Array
 var all_gate_inputs: Array
@@ -33,7 +34,10 @@ func _ready() -> void:
 	Global.circuit_editor = self
 	connect_signals()
 	wall.show()
-	wall.offset_transform_position.y = wall.get_viewport_rect().size.y
+	var target = wall.get_viewport_rect().size.y + teeth_h_box_container.size.y
+	var tween = create_tween()
+	tween.tween_property(wall, 'offset_transform_position:y', target, 0.8)
+	#wall.offset_transform_position.y = wall.get_viewport_rect().size.y
 
 #func _process(delta: float) -> void:
 	#if block_up:

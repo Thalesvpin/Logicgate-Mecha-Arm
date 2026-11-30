@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://c3bix3mhn0dht" path="res://scripts/game_input_control.gd" id="7_yf3y8"]
 [ext_resource type="Script" uid="uid://bqns55ri5mqa5" path="res://scripts/circuit_cam.gd" id="8_1ld10"]
 [ext_resource type="Texture2D" uid="uid://bvwjdfco3a1t3" path="res://assets/test.png" id="8_fj64i"]
-[ext_resource type="PackedScene" uid="uid://vyyk4mr2crhe" path="res://scenes/gates/and_gate.tscn" id="8_i8dog"]
 [ext_resource type="Script" uid="uid://dkw156yl3b3wx" path="res://scripts/game_output_manager.gd" id="8_pe685"]
 [ext_resource type="PackedScene" uid="uid://dpl15hcdqkpwb" path="res://scenes/sections/sand_box/game_output.tscn" id="9_1ld10"]
 [ext_resource type="Shader" uid="uid://cmehagb3xita0" path="res://shaders/color-postprocess-adjustments.gdshader" id="9_2b7x4"]
@@ -81,8 +80,8 @@ shader_parameter/repulsion_swirl_angle = 2.0
 shader_parameter/repulsion_pinch_amount = -2.0
 shader_parameter/repulsion_wave_freq = 5.0
 shader_parameter/hole_punch_radius = 0.0
-shader_parameter/mouse_global_pos = Vector2(1432.9868, 814.2927)
-shader_parameter/repulsion_click_sources_v4 = PackedVector4Array(-100000, 1020.06305, 0, 0.37001172, -100000, 1032.1672, 0, 0.3701326, -100000, 700.168, 0, 0.36915728, -100000, 131.27362, 0, 0.3701573, -100000, 30.894714, 0, 0.39402726, -100000, 689.12134, 0, 0.3701583, -100000, 625.3213, 0, 0.36794552, -100000, 150.32956, 0, 0.37016886)
+shader_parameter/mouse_global_pos = Vector2(205.20801, 621.259)
+shader_parameter/repulsion_click_sources_v4 = PackedVector4Array(-100000, 699.0712, 0, 0.37248465, -100000, 846.9146, 0, 0.37236223, -100000, 512.3217, 0, 0.3688825, -100000, 1075.1641, 0, 0.37281382, -100000, 208.85382, 0, 0.37237766, -100000, 631.634, 0, 0.36929056, -100000, 97.322815, 0, 0.37281382, -100000, 644.6026, 0, 0.37237206)
 shader_parameter/active_click_repulsion_count = 0
 shader_parameter/use_ripple = true
 shader_parameter/ripple_ring_count = 1
@@ -93,7 +92,7 @@ shader_parameter/ripple_decay = 1.0
 shader_parameter/ripple_grid_distortion = 0.0
 shader_parameter/use_ripple_custom_color = true
 shader_parameter/ripple_custom_color = Color(0.3, 1, 0.96500003, 1)
-shader_parameter/ripple_sources_v4 = PackedVector4Array(-100000, 1020.06305, 0, 0.30190206, -100000, 1032.1672, 0, 0.30152118, -100000, 700.168, 0, 0.30203107, -100000, 131.27362, 0, 0.30186135, -100000, 30.894714, 0, 0.30207822, -100000, 689.12134, 0, 0.30187756, -100000, 625.3213, 0, 0.30176863, -100000, 150.32956, 0, 0.301907)
+shader_parameter/ripple_sources_v4 = PackedVector4Array(-100000, 699.0712, 0, 0.30258793, -100000, 846.9146, 0, 0.30250832, -100000, 512.3217, 0, 0.3019291, -100000, 1075.1641, 0, 0.30349886, -100000, 208.85382, 0, 0.30251837, -100000, 631.634, 0, 0.3037277, -100000, 97.322815, 0, 0.30280182, -100000, 644.6026, 0, 0.302464)
 shader_parameter/active_ripple_count = 0
 shader_parameter/main_grid_style = 0
 shader_parameter/main_line_thickness = 0.5
@@ -776,6 +775,8 @@ shader_parameter/overlay_opacity_pulse_min_offset = -0.5
 shader_parameter/overlay_opacity_pulse_max_offset = 0.5
 shader_parameter/corner_radii = Vector4(0, 0, 37, 37)
 shader_parameter/use_beveled_corners = false
+shader_parameter/enable_independent_beveled_corners = false
+shader_parameter/independent_beveled_corners = 0
 shader_parameter/enable_outline = true
 shader_parameter/outline_ignore_base_distortion = false
 shader_parameter/outline_ignore_base_color_grading = true
@@ -956,6 +957,8 @@ shader_parameter/overlay_opacity_pulse_min_offset = -0.5
 shader_parameter/overlay_opacity_pulse_max_offset = 0.5
 shader_parameter/corner_radii = Vector4(75.78, 75.78, 75.78, 75.78)
 shader_parameter/use_beveled_corners = false
+shader_parameter/enable_independent_beveled_corners = false
+shader_parameter/independent_beveled_corners = 0
 shader_parameter/enable_outline = false
 shader_parameter/outline_ignore_base_distortion = false
 shader_parameter/outline_ignore_base_color_grading = true
@@ -1178,6 +1181,8 @@ shader_parameter/overlay_opacity_pulse_min_offset = -0.5
 shader_parameter/overlay_opacity_pulse_max_offset = 0.5
 shader_parameter/corner_radii = Vector4(0, 0, 0, 0)
 shader_parameter/use_beveled_corners = false
+shader_parameter/enable_independent_beveled_corners = false
+shader_parameter/independent_beveled_corners = 0
 shader_parameter/enable_outline = false
 shader_parameter/outline_ignore_base_distortion = false
 shader_parameter/outline_ignore_base_color_grading = true
@@ -1634,7 +1639,6 @@ mouse_default_cursor_shape = 6
 script = ExtResource("7_yf3y8")
 
 [node name="TextureButton" type="TextureButton" parent="CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2" unique_id=293115503]
-visible = false
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -1747,8 +1751,6 @@ layout_mode = 2
 [node name="WireLayer" type="Node2D" parent="CircuitEditor/SubViewportContainer/SubViewport/Sandbox" unique_id=1908283756]
 position = Vector2(0, 1)
 
-[node name="AndGate" parent="CircuitEditor/SubViewportContainer/SubViewport/Sandbox/WireLayer" unique_id=798829331 instance=ExtResource("8_i8dog")]
-
 [node name="GateLayer" type="Node2D" parent="CircuitEditor/SubViewportContainer/SubViewport/Sandbox" unique_id=449473744]
 
 [node name="CircuitCamera" type="Camera2D" parent="CircuitEditor/SubViewportContainer/SubViewport/Sandbox" unique_id=795285407]
@@ -1807,6 +1809,7 @@ mouse_filter = 2
 
 [node name="Wall" type="Control" parent="CircuitEditor" unique_id=200799278]
 visible = false
+z_index = 1
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_visual_only = false
@@ -1816,12 +1819,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -282.0
-offset_top = 90.0
-offset_right = 282.0
-offset_bottom = 376.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
 
 [node name="TeethPanel" type="PanelContainer" parent="CircuitEditor/Wall/MainWallPanel" unique_id=642947994]
 custom_minimum_size = Vector2(0, 200)
@@ -2270,7 +2271,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_font_sizes/normal_font_size = 32
-text = "Faça qualquer coisa ai. isoo nem é tão dificil assim XD"
+text = "Faça o output ser 1 para seguir"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
@@ -2294,7 +2295,7 @@ custom_maximum_size = Vector2(1000, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/normal_font_size = 32
-text = "Faça qualquer coisa ai. isoo nem é tão dificil assim XD"
+text = "Esta é uma porta do tipo AND. Ela entrega saída 1 somente quando todas as suas entradas são 1. Se qualquer entrada for 0, a saída será 0."
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
@@ -2309,6 +2310,7 @@ size_flags_horizontal = 8
 size_flags_vertical = 4
 offset_transform_enabled = true
 offset_transform_position = Vector2(-60, 0)
+offset_transform_visual_only = false
 theme_override_styles/normal = SubResource("StyleBoxEmpty_mjyp6")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_eetg5")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_0vipy")
@@ -2570,6 +2572,7 @@ vertical_alignment = 1
 [connection signal="mouse_entered" from="CircuitEditor/SubViewportContainer/SubViewport/Sandbox/CircuitCamera/Area2D" to="CircuitEditor/SubViewportContainer/SubViewport/Sandbox" method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="CircuitEditor/SubViewportContainer/SubViewport/Sandbox/CircuitCamera/Area2D" to="CircuitEditor/SubViewportContainer/SubViewport/Sandbox" method="_on_area_2d_mouse_exited"]
 [connection signal="button_down" from="GateLogicPanel/GenericButton" to="GateLogicPanel/GenericButton" method="_on_button_down"]
+[connection signal="button_up" from="GateLogicPanel/GenericButton" to="." method="_on_generic_button_button_up"]
 [connection signal="button_up" from="GateLogicPanel/GenericButton" to="GateLogicPanel/GenericButton" method="_on_button_up"]
 [connection signal="mouse_entered" from="GateLogicPanel/GenericButton" to="GateLogicPanel/GenericButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="GateLogicPanel/GenericButton" to="GateLogicPanel/GenericButton" method="_on_mouse_exited"]

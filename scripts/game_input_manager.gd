@@ -11,10 +11,17 @@ func ready() -> void:
 	Global.input_manager = self
 	#EventBus.submit_circuit.connect(submit)
 	EventBus.pulse.connect(submit)
-	inputs = [game_input, game_input_2, game_input_3, game_input_4]
+	#inputs = [game_input, game_input_2, game_input_3, game_input_4]
+	set_inputs()
 
 func process() -> void:
 	pass
+
+func set_inputs() -> void:
+	for child in get_children():
+		if child is Area2D || child.name == 'Spacer':
+			continue
+		inputs.append(child)
 
 func submit(queue_idx: int) -> void:
 	var value: int = Global.dec_to_bin(Global.circuit_editor.execution_sequence[queue_idx])

@@ -77,7 +77,7 @@ func set_hint_labels() -> void:
 
 func open_radial_menu() -> void:
 	var radial_menu = RADIAL_MENU.instantiate()
-	radial_menu.set_items(Global.gate_options)
+	radial_menu.set_items(Global.gate_options if !Global.is_tutorial else Global.gate_tutorial_options)
 	radial_menu.set_center_ring_text(Gates.Type.keys()[type])
 	radial_menu.item_selected.connect(handle_radial_menu_selection)
 	get_tree().current_scene.add_child(radial_menu)

@@ -4,22 +4,53 @@ extends Control
 @onready var gate_logic_label: RichTextLabel = $GateLogicPanel/GateLogicLabel
 @onready var connection_instruction_label: RichTextLabel = $ObjectivePanel/ConnectionInstructionLabel
 @onready var objective_label: RichTextLabel = $ObjectivePanel/ObjectiveLabel
-var current_step: int = 0
+@onready var wall: Control = $CircuitEditor/Wall
+@onready var teeth_h_box_container: HBoxContainer = $CircuitEditor/Wall/MainWallPanel/TeethPanel/TeethHBoxContainer
+const AND_GATE = preload("uid://vyyk4mr2crhe")
+const NAND_GATE = preload("uid://bvb54vh0q6ukq")
+const NOR_GATE = preload("uid://b7xt4eo5rn4tt")
+const NOT_GATE = preload("uid://ltgxfgk3ysyf")
+const OR_GATE = preload("uid://5kcau6t2fh6b")
+const XNOR_GATE = preload("uid://d2v4gydixspon")
+const XOR_GATE = preload("uid://b44ep74kw45m4")
+
+@export var wall_anim_duration: float = 0.8
+var current_step: int = -1
+var tween
 var steps_explanation: Dictionary[int, String] = {
 	0: 'Esta é uma porta do tipo AND. Ela entrega saída 1 somente quando todas as suas entradas são 1. Se qualquer entrada for 0, a saída será 0.',
 	1: 'Esta é uma porta do tipo OR. Ela entrega saída 1 quando pelo menos uma de suas entradas é 1. Ela só produz 0 quando todas as entradas são 0.',
 	2: 'Esta é uma porta do tipo XOR. Ela entrega saída 1 apenas quando somente uma de suas entradas é 1. Se nenhuma ou mais de uma entrada forem 1, a saída será 0',
 	3: 'Esta é uma porta do tipo NOT. Ela possui uma única entrada e simplesmente inverte seu valor: 0 vira 1 e 1 vira 0. É a porta mais simples e serve para negar um sinal lógico.',
+	4: '',
+	5: '',
+	6: '',
+	7: '',
 	
 }
 var objective_texts: Dictionary[int, String] = {
 	0: 'Faça o output ser 1 para seguir',
-	1: '',
-	2: '',
-	3: '',
+	1: 'Faça o output ser 0 para seguir',
+	2: 'Faça o output ser 1 para seguir',
+	3: 'Faça o output ser 10 para seguir',
+	4: 'Faça o output ser 10 para seguir',
+	5: 'Faça o output ser 11 para seguir',
+	6: 'Faça o output ser 1 para seguir',
+	7: 'Faça o output ser 101 para seguir',
+}
+var expected_output: Dictionary[int, int] = {
+	0: 1,
+	1: 0,
+	2: 1,
+	3: 2,
+	4: 2,
+	5: 3,
+	6: 1,
+	7: 5,
 }
 
 func _ready() -> void:
+	next_step()
 	circuit_editor.lock_zoom(true)
 	gate_logic_label.text = steps_explanation[current_step]
 	objective_label.text = objective_texts[current_step]
@@ -27,3 +58,41 @@ func _ready() -> void:
 func next_step() -> void:
 	current_step += 1
 	gate_logic_label.text = steps_explanation[current_step]
+	objective_label.text = objective_texts[current_step]
+	circuit_editor.clear_sandbox()
+	
+	match current_step:
+		0:
+			circuit_editor.gate_layer.add_child(AND_GATE.instantiate())
+		1:
+			circuit_editor.gate_layer.add_child(OR_GATE.instantiate())
+		2:
+			circuit_editor.gate_layer.add_child(XOR_GATE.instantiate())
+		3:
+			circuit_editor.gate_layer.add_child(NOT_GATE.instantiate())
+		4:
+			pass
+		5:
+			pass
+		6:
+			pass
+		7:
+			pass
+
+func enable_wall(value: bool = true):
+	var target
+	if value:
+		target = 0
+	else:
+		target = wall.get_viewport_rect().size.y + teeth_h_box_container.size.y
+	tween = create_tween()
+	tween.tween_property(wall, 'offset_transform_position:y', target, wall_anim_duration)
+	await tween.finished
+
+func _on_generic_button_button_up() -> void:
+	if Global.circuit_editor.sandbox.check_submit_requirements():
+		if circuit_editor.sandbox.game_output_manager.get_output() == expected_output[current_step]:
+			await enable_wall()
+			next_step()
+			await get_tree().create_timer(1).timeout
+			enable_wall(false)

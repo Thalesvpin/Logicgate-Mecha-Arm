@@ -24,7 +24,8 @@ func drag_gate(node: Node2D, from_inv: bool = false) -> void:
 	
 	if !from_inv:
 		Global.circuit_editor.gate_layer.remove_child(node)
-		Global.gates_selector.sell_overlay.show()
+		if !Global.is_tutorial:
+			Global.gates_selector.sell_overlay.show()
 	
 	#guardar a scale original antes de trocar
 	
@@ -52,7 +53,8 @@ func drop_gate(cursor_in: bool) -> void:
 			Global.gates_selector.gate_sold(original_node.type)
 			original_node.queue_free()
 	Global.circuit_editor.gate_layer.add_child(original_node)
-	Global.gates_selector.sell_overlay.hide()
+	if !Global.is_tutorial:
+		Global.gates_selector.sell_overlay.hide()
 	reset()
 
 func drag_inputs_outputs(node: Control) -> void:

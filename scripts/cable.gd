@@ -100,6 +100,8 @@ func set_point_a(node: Node2D):
 		set_point_c(true)
 	if point_a.owner.get_parent() is IOBar:
 		point_a.owner.connections.append(self)
+	elif point_a.get_parent().get_parent() is IOBar: #tutorial
+		point_a.get_parent().connections.append(self)
 	else:
 		point_a.connections.append(self)
 
@@ -111,6 +113,8 @@ func set_point_b(node: Node2D):
 		set_point_c(true)
 	if point_b.owner.get_parent() is IOBar:
 		point_b.owner.connections.append(self)
+	elif point_b.get_parent().get_parent() is IOBar: #tutorial
+		point_b.get_parent().connections.append(self)
 
 func set_point_c(reset: bool = false):
 	if reset:
@@ -126,11 +130,15 @@ func reset_point_b():
 	point_b.connected_gate = null
 	if point_b.owner.get_parent() is IOBar:
 		point_b.owner.disconnect_wire(self)
+	elif point_b.get_parent().get_parent() is IOBar: #tutorial
+		point_b.get_parent().disconnect_wire(self)
 	else:
 		point_b.owner.get_parent().owner.disconnect_wire(self)
 	point_b.unplug_wire.disconnect(unplug)
 	if point_b.owner.get_parent() is IOBar:
 		point_b.owner.connections.erase(self)
+	elif point_b.get_parent().get_parent() is IOBar: #tutorial
+		point_b.get_parent().connections.erase(self)
 	point_b = null
 
 func unplug():
@@ -214,6 +222,8 @@ func self_delete():
 			point_a.connected_wires.erase(self)
 		if point_a.owner.get_parent() is IOBar:
 			point_a.owner.connections.erase(self)
+		elif point_a.get_parent().get_parent() is IOBar: #tutorial
+			point_a.get_parent().connections.erase(self)
 		else:
 			point_a.connections.erase(self)
 	
