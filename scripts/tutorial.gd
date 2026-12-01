@@ -60,10 +60,11 @@ var expected_output: Dictionary[int, int] = {
 }
 
 func _ready() -> void:
-	circuit_editor.lock_zoom(true)
-	next_step()
-	gate_logic_label.text = bottom_explanation[current_step]
-	objective_label.text = objective_texts[current_step]
+	#circuit_editor.lock_zoom(true)
+	#next_step()
+	#gate_logic_label.text = bottom_explanation[current_step]
+	#objective_label.text = objective_texts[current_step]
+	pass
 
 func next_step() -> void:
 	current_step += 1

@@ -54,12 +54,6 @@ colors = PackedColorArray(0, 0, 0, 1, 1, 0.43529412, 0, 1)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_gcc1c"]
 gradient = SubResource("Gradient_ul2j5")
 
-[sub_resource type="Gradient" id="Gradient_gnih8"]
-offsets = PackedFloat32Array(0, 0.6895161)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_7e0l1"]
-gradient = SubResource("Gradient_gnih8")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eofqg"]
 shader = ExtResource("2_ul2j5")
 shader_parameter/invert_colors = false
@@ -70,6 +64,7 @@ shader_parameter/downscale_factor = 4.0
 shader_parameter/use_frosted_glass = false
 shader_parameter/frosted_glass_intensity = 0.01
 shader_parameter/lock_spatial_aspect_ratio = false
+shader_parameter/use_packed_spatial_masks = false
 shader_parameter/use_channel_mixer = false
 shader_parameter/channel_mixer_r = Vector3(1, 0, 0)
 shader_parameter/channel_mixer_g = Vector3(0, 1, 0)
@@ -173,7 +168,6 @@ shader_parameter/ca_mask_rotation = 0.0
 shader_parameter/ca_mask_invert = false
 shader_parameter/use_vignette = true
 shader_parameter/vignette_gradient = SubResource("GradientTexture1D_gcc1c")
-shader_parameter/vignette_opacity_mask = SubResource("GradientTexture1D_7e0l1")
 shader_parameter/vignette_blend_mode = 2
 shader_parameter/vignette_scale = 0.27500000980262
 shader_parameter/vignette_master_opacity = 1.0

@@ -42,24 +42,10 @@ func animate_health(value: int) -> void:
 	tween.tween_method(func(v): health_label.text = str(int(v)), int(health_label.text), value, tween_duration)
 	tween.chain().tween_callback(check_health)
 
-func take_damage(amount: int, attacker = null) -> void:
+func take_damage(_amount: int, attacker = null) -> void:
 	if Global.run_stats.player_stats[Stats.List.CURRENT_HEALTH] <= 0:
 		EventBus.player_defeated.emit(attacker)
 	animate_health(int(Global.run_stats.player_stats[Stats.List.CURRENT_HEALTH]))
-
-#func take_damage(amount: int):
-	#var result
-	#if healthbar.value - amount >= 0:
-		#result = healthbar.value - amount
-	#else:
-		#result = 0
-		#EventBus.player_defeated.emit()
-	#
-	#animate_health(result)
-	
-	
-	#healthbar.value = result
-	#health_label.text = str(result)
 
 func heal(amount: int):
 	var result = min(healthbar.value + amount, Global.run_stats.player_stats[Stats.List.MAX_HEALTH])
@@ -140,17 +126,15 @@ func adjust_shield():
 		remaining -= v
 		shield_labels[i].show()
 	
-	var tween = create_tween()
+	tween = create_tween()
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_parallel(true)
-	print('aqui né?')
 	match int(max_shield_count):
 		0:
 			return
 		1, 2, 3:
 			var bar = [null, shield_bar_1, shield_bar_2, shield_bar_3][max_shield_count]
 			bar.show()
-			print('BARRA: ', bar)
 			tween.tween_property(bar.material, 'shader_parameter/pour_fill_amount', curr_shield_percent, tween_duration)
 			for i in max_shield_count:
 				_tween_label(tween, shield_labels[i], label_targets[i])
@@ -175,8 +159,8 @@ func adjust_shield():
 			_tween_label(tween, shield_labels[3], label_targets[3])
 
 
-func _tween_label(tween: Tween, label: RichTextLabel, target: int):
-	tween.tween_method(
+func _tween_label(_tween: Tween, label: RichTextLabel, target: int):
+	_tween.tween_method(
 		func(v): label.text = str(int(v)),
 		int(label.text),
 		target,
