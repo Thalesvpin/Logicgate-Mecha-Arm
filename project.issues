@@ -1,0 +1,34 @@
+{
+	"version": 1,
+	"meta": {
+		"tag_colors": {}
+	},
+	"issues": {
+		"Thales": [
+			{
+				"text": "descrição",
+				"tags": [
+					"agr"
+				],
+				"timestamp": 1796165768.422,
+				"priority": 2.0,
+				"estimate": 1
+			},
+			{
+				"text": "asd safasdg fgvads",
+				"tags": [
+					"dd"
+				],
+				"timestamp": 1796165848.026,
+				"priority": 0.0
+			},
+			{
+				"text": "sdfasdfasdfsd",
+				"tags": [
+					"gsdfg"
+				],
+				"timestamp": 1796165925.994
+			}
+		]
+	}
+}
