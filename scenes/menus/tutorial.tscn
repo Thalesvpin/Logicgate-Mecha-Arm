@@ -82,7 +82,7 @@ shader_parameter/repulsion_pinch_amount = -2.0
 shader_parameter/repulsion_wave_freq = 5.0
 shader_parameter/hole_punch_radius = 0.0
 shader_parameter/mouse_global_pos = Vector2(-100000, -100000)
-shader_parameter/repulsion_click_sources_v4 = PackedVector4Array(-100000, 451.88965, 0, 0.37270087, -100000, 526.0707, 0, 0.3725115, -100000, 431.91785, 0, 0.37281382, -100000, 725.78894, 0, 0.37281382, -100000, 15.362671, 0, 0.37281382, -100000, 6.8033447, 0, 0.37281382, -100000, 580.2799, 0, 0.3707775, -100000, 568.86743, 0, 0.37281382)
+shader_parameter/repulsion_click_sources_v4 = PackedVector4Array(-100000, 107.59238, 0, 0.3709964, -100000, 890.711, 0, 0.37281382, -100000, 382.68036, 0, 0.37253138, -100000, 492.00342, 0, 0.37273553, -100000, 729.94183, 0, 0.37281382, -100000, 941.52014, 0, 0.3681305, -100000, 941.52014, 0, 0.36958048, -100000, 40.322693, 0, 0.37281382)
 shader_parameter/active_click_repulsion_count = 0
 shader_parameter/use_ripple = true
 shader_parameter/ripple_ring_count = 1
@@ -93,7 +93,7 @@ shader_parameter/ripple_decay = 1.0
 shader_parameter/ripple_grid_distortion = 0.0
 shader_parameter/use_ripple_custom_color = true
 shader_parameter/ripple_custom_color = Color(0.3, 1, 0.96500003, 1)
-shader_parameter/ripple_sources_v4 = PackedVector4Array(-100000, 451.88965, 0, 0.3027284, -100000, 526.0707, 0, 0.30178, -100000, 431.91785, 0, 0.30280182, -100000, 725.78894, 0, 0.30280182, -100000, 15.362671, 0, 0.30280182, -100000, 6.8033447, 0, 0.30280182, -100000, 580.2799, 0, 0.30340174, -100000, 568.86743, 0, 0.30280182)
+shader_parameter/ripple_sources_v4 = PackedVector4Array(-100000, 107.59238, 0, 0.3016203, -100000, 890.711, 0, 0.30280182, -100000, 382.68036, 0, 0.30261827, -100000, 492.00342, 0, 0.30270293, -100000, 729.94183, 0, 0.30280182, -100000, 941.52014, 0, 0.30207786, -100000, 941.52014, 0, 0.30207795, -100000, 40.322693, 0, 0.30280182)
 shader_parameter/active_ripple_count = 0
 shader_parameter/main_grid_style = 0
 shader_parameter/main_line_thickness = 0.5
@@ -1467,10 +1467,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4tqpx")
 
-[node name="PauseMenu" parent="." unique_id=1725882964 instance=ExtResource("34_yf3y8")]
-visible = false
-layout_mode = 1
-
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=262875882]
 layout_mode = 1
 anchors_preset = 15
@@ -2274,13 +2270,17 @@ custom_maximum_size = Vector2(-1, 250)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 34.0
-offset_right = 1460.0
-offset_bottom = 284.0
+offset_bottom = 168.0
 grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 50)
+offset_transform_visual_only = false
 theme_override_styles/panel = SubResource("StyleBoxFlat_0n7ek")
 
-[node name="ConnectionInstructionLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel" unique_id=654688966]
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel" unique_id=552257653]
+layout_mode = 2
+
+[node name="ConnectionInstructionLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer" unique_id=654688966]
 custom_maximum_size = Vector2(1500, -1)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -2294,7 +2294,7 @@ autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ObjectiveLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel" unique_id=1607630335]
+[node name="ObjectiveLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer" unique_id=1607630335]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_font_sizes/normal_font_size = 32
@@ -2312,11 +2312,12 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 856.125
-offset_right = 960.0
-offset_bottom = 991.125
+offset_top = -135.0
 grow_horizontal = 2
 grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -50)
+offset_transform_visual_only = false
 theme_override_styles/panel = SubResource("StyleBoxFlat_073l1")
 
 [node name="GateLogicLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/GateLogicPanel" unique_id=920117434]
@@ -2588,6 +2589,10 @@ text = "ATIVAR"
 label_settings = SubResource("LabelSettings_eoch2")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="PauseMenu" parent="." unique_id=1725882964 instance=ExtResource("34_yf3y8")]
+visible = false
+layout_mode = 1
 
 [connection signal="input_event" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/DragArea" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager" method="_on_drag_area_input_event"]
 [connection signal="button_up" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/TextureButton" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/Area2D" method="_on_texture_button_button_up"]

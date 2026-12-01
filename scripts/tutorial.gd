@@ -1,11 +1,11 @@
 extends Control
+@onready var circuit_editor: PanelContainer = $SubViewportContainer/SubViewport/Control/CircuitEditor
+@onready var gate_logic_label: RichTextLabel = $SubViewportContainer/SubViewport/Control/GateLogicPanel/GateLogicLabel
+@onready var connection_instruction_label: RichTextLabel = $SubViewportContainer/SubViewport/Control/ObjectivePanel/ConnectionInstructionLabel
+@onready var objective_label: RichTextLabel = $SubViewportContainer/SubViewport/Control/ObjectivePanel/ObjectiveLabel
+@onready var wall: Control = $SubViewportContainer/SubViewport/Control/CircuitEditor/Wall
+@onready var teeth_h_box_container: HBoxContainer = $SubViewportContainer/SubViewport/Control/CircuitEditor/Wall/MainWallPanel/TeethPanel/TeethHBoxContainer
 
-@onready var circuit_editor: PanelContainer = $CircuitEditor
-@onready var gate_logic_label: RichTextLabel = $GateLogicPanel/GateLogicLabel
-@onready var connection_instruction_label: RichTextLabel = $ObjectivePanel/ConnectionInstructionLabel
-@onready var objective_label: RichTextLabel = $ObjectivePanel/ObjectiveLabel
-@onready var wall: Control = $CircuitEditor/Wall
-@onready var teeth_h_box_container: HBoxContainer = $CircuitEditor/Wall/MainWallPanel/TeethPanel/TeethHBoxContainer
 const AND_GATE = preload("uid://vyyk4mr2crhe")
 const NAND_GATE = preload("uid://bvb54vh0q6ukq")
 const NOR_GATE = preload("uid://b7xt4eo5rn4tt")
@@ -15,7 +15,7 @@ const XNOR_GATE = preload("uid://d2v4gydixspon")
 const XOR_GATE = preload("uid://b44ep74kw45m4")
 
 @export var wall_anim_duration: float = 0.8
-var current_step: int = 0
+var current_step: int = -1
 var tween
 var top_explanation: Dictionary[int, String] = {
 	0: 'Vamos começar com o básico! Essa é sua bancada para montar circuitos. Nela, podemos ver a Barra de Inputs à esquerda e a Barra de Outputs à direita.[br]',
@@ -60,10 +60,10 @@ var expected_output: Dictionary[int, int] = {
 }
 
 func _ready() -> void:
-	#circuit_editor.lock_zoom(true)
-	#next_step()
-	#gate_logic_label.text = bottom_explanation[current_step]
-	#objective_label.text = objective_texts[current_step]
+	circuit_editor.lock_zoom(true)
+	next_step()
+	gate_logic_label.text = bottom_explanation[current_step]
+	objective_label.text = objective_texts[current_step]
 	pass
 
 func next_step() -> void:
@@ -71,7 +71,6 @@ func next_step() -> void:
 	gate_logic_label.text = bottom_explanation[current_step]
 	objective_label.text = objective_texts[current_step]
 	circuit_editor.clear_sandbox()
-	
 	match current_step:
 		0:
 			circuit_editor.gate_layer.add_child(AND_GATE.instantiate())
