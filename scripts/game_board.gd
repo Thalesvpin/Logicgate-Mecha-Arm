@@ -53,7 +53,7 @@ func is_boss() -> bool:
 func battle_reward() -> void:
 	var rewards = [150,250,300]
 	var ef = AddMoneyEffect.new()
-	ef.amount = rewards[Global.run_stats.current_battle-2]
+	ef.amount = rewards[(Global.run_stats.current_battle-2)%3]
 	ef.apply()
 	
 	ef = HealEffect.new()

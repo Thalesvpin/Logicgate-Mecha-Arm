@@ -95,6 +95,10 @@ func apply_resource() -> void:
 		activator_holder.hide()
 		activation_uses_compact.hide()
 		activator_btn_compact.hide()
+	if !is_owned && is_consumable:
+		activator_btn.disabled = true
+		activator_btn_compact.disabled = true
+		activator_btn_small.disabled = true
 
 func rarity_stylebox() -> StyleBox:
 	var new_style = StyleBoxFlat.new()
@@ -194,7 +198,7 @@ func _on_resized() -> void:
 			set_template(1)
 		if size.x <= 350:
 			set_template(2)
-		if size.x <= 320:
+		if size.x <= 290:
 			set_template(3)
 
 func _on_activator_btn_button_up() -> void:

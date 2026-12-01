@@ -4,7 +4,6 @@ extends PanelContainer
 var labels: Array[RichTextLabel]
 
 func _ready() -> void:
-	print('to rodando: ', name)
 	if name == 'CombatMoneyPanel':
 		Global.combat_money_panel = self
 	if name == 'ShopMoneyPanel':

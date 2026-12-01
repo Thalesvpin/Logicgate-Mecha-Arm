@@ -35,7 +35,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("7_weh3a")
 id = 4
-name = "Marca da Besta"
+name = "Marca da[br]Besta"
 description = "no fim de toda Batalha, ganhe +10% pontos de Dano Base permanentemente."
 description_corrupted = "no fim de toda Batalha, perca -10% de Vida Máxima permanentemente"
 type = 1

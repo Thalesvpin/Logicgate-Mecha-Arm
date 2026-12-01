@@ -12,16 +12,16 @@
 script = ExtResource("2_qgbc7")
 metadata/_custom_type_script = "uid://cvla25wgnutm8"
 
-[sub_resource type="Resource" id="Resource_fhtex"]
+[sub_resource type="Resource" id="Resource_yw7ia"]
 script = ExtResource("5_cd7ov")
-amount = 200
+amount = 100
 mode = 1
 limit = 400
 metadata/_custom_type_script = "uid://qf22s6n7n8wj"
 
-[sub_resource type="Resource" id="Resource_mbutt"]
+[sub_resource type="Resource" id="Resource_fe843"]
 script = ExtResource("3_x42hq")
-effect = Array[ExtResource("4_yhicf")]([SubResource("Resource_fhtex")])
+effect = Array[ExtResource("4_yhicf")]([SubResource("Resource_yw7ia")])
 conditions = Array[ExtResource("1_ut2l2")]([SubResource("Resource_itaai")])
 metadata/_custom_type_script = "uid://bkcbldakg52tc"
 
@@ -35,5 +35,5 @@ texture = ExtResource("7_aj127")
 rarity = 1
 consumable = true
 uses_amount = 1
-config = Array[ExtResource("3_x42hq")]([SubResource("Resource_mbutt")])
+config = Array[ExtResource("3_x42hq")]([SubResource("Resource_fe843")])
 metadata/_custom_type_script = "uid://bljex6smxx3gr"

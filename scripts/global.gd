@@ -203,6 +203,13 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed('esc'):
 		open_pause_menu()
+	
+	if event.is_action_pressed('full_screen'):
+		var mode = DisplayServer.window_get_mode()
+		if mode == DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
+		else:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 func pause_game(value: bool = true) -> void:
 	if !Global.is_tutorial && !is_main_menu:

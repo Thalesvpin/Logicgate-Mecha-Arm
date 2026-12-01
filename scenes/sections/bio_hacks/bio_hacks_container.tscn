@@ -46,6 +46,7 @@ shader_parameter/downscale_factor = 4.0
 shader_parameter/use_frosted_glass = false
 shader_parameter/frosted_glass_intensity = 0.01
 shader_parameter/lock_spatial_aspect_ratio = false
+shader_parameter/use_packed_spatial_masks = false
 shader_parameter/use_channel_mixer = false
 shader_parameter/channel_mixer_r = Vector3(1, 0, 0)
 shader_parameter/channel_mixer_g = Vector3(0, 1, 0)
@@ -180,7 +181,6 @@ shader_parameter/show_luminance_heatmap = false
 shader_parameter/channel_isolation = 0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_hdsti"]
-resource_local_to_scene = true
 viewport_path = NodePath("SubViewportContainer/SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eetg5"]
