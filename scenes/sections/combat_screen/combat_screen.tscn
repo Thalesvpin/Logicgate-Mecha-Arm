@@ -405,7 +405,7 @@ border_width_left = 200
 border_width_top = 200
 border_width_right = 200
 border_width_bottom = 200
-border_color = Color(0.7294118, 0, 0, 0.6392157)
+border_color = Color(0.7294118, 0, 0, 0)
 border_blend = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a7lv4"]
