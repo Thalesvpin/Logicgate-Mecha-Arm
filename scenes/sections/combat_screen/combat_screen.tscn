@@ -400,12 +400,12 @@ border_width_bottom = 5
 border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tjqua"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+bg_color = Color(1, 0, 0, 0)
 border_width_left = 200
 border_width_top = 200
 border_width_right = 200
 border_width_bottom = 200
-border_color = Color(0.7294118, 0, 0, 0)
+border_color = Color(0.7294118, 0, 0, 0.6392157)
 border_blend = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a7lv4"]
@@ -577,12 +577,12 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_civbc")
 
 [node name="RedDmgFlash" type="PanelContainer" parent="." unique_id=683888803]
-visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tjqua")
 
 [node name="RedDmgFlash" type="ColorRect" parent="RedDmgFlash" unique_id=1260592887]
+clip_children = 1
 layout_mode = 2
 mouse_filter = 2
 

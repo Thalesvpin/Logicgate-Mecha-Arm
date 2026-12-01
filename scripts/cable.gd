@@ -1,30 +1,19 @@
 extends Node2D
 class_name Wire2D
 
-## Fio 2D que liga dois objetos com uma curva suave (estilo "cabo" de node graph).
-## SEM física, SEM simulação — é uma curva Bézier recalculada a cada frame,
-## então segue os objetos instantaneamente e nunca sofre efeito de gravidade.
-
-
-## Os dois objetos que o fio conecta.
 var point_a: Node2D
 var point_b: Node2D
 var point_c: Node2D
 const LINE_POINT_C = preload("uid://d3cka70ni1duu")
 var deleting: bool = false
 
-## O quanto a curva "estica" para os lados, em fração da distância entre os
-## pontos (0 = linha reta, 0.5 = curva bem pronunciada, como no Blueprint).
+
 @export_range(0.0, 1.0, 0.01) var curve_strength: float = 0.5
 
-## Direção para a qual a curva se estica em cada ponta.
-## Ex: (1,0) faz sair para a direita de point_a e chegar pela direita em point_b
-## (efeito clássico de cabo de node graph, veja a imagem de referência).
 @export var direction_a: Vector2 = Vector2.RIGHT
 @export var direction_b: Vector2 = Vector2.LEFT
 
 @export var width: float = 4.0
-#@export var color: Color = Color(0.65, 0.35, 0.9)
 
 var custom_color = null
 var inactive_color = Color('red')
@@ -38,7 +27,6 @@ func _ready() -> void:
 	_line = Line2D.new()
 	_line.width = width
 	_line.default_color = inactive_color
-	#_line.default_color = Color(randf(),randf(),randf())
 	_line.joint_mode = Line2D.LINE_JOINT_ROUND
 	_line.begin_cap_mode = Line2D.LINE_CAP_ROUND
 	_line.end_cap_mode = Line2D.LINE_CAP_ROUND
@@ -76,15 +64,12 @@ func handle_drag() -> void:
 			if point_b == point_c:
 				set_point_b(Global.circuit_editor.hovered_pin)
 				point = point_b
-			
-			print(point.name,'  -  ', point, '  -  ', point.owner)
 			if point.owner is Area2D:
 				point.owner.connected_wires.append(self)
 			elif point.owner is Control && point.owner.get_parent().owner is Area2D:
 				point.owner.get_parent().owner.connected_wires.append(self)
 			else:
 				point.connected_wires.append(self)
-	#print('deleting: ', deleting)
 	if !point_c && !deleting:
 		if point_a && point_b == null:
 			set_point_c()

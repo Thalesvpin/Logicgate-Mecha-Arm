@@ -88,8 +88,6 @@ func center_enemy(enemy):
 	show_enemy_name(enemy)
 
 func connect_signals() -> void:
-	print('FUS')
-	#EventBus.enemy_defeated.connect(enemy_defeated)
 	EventBus.damage_taken.connect(flash_red)
 	EventBus.battle_started.connect(start_battle)
 
@@ -232,7 +230,6 @@ func show_enemy_name(enemy) -> void:
 	enemy_name_bar.set_display_name(enemy.config._name)
 
 func flash_red(_arg) -> void:
-	print('VERMELHO')
 	var style: StyleBoxFlat = red_dmg_flash.get_theme_stylebox("panel").duplicate()
 	red_dmg_flash.add_theme_stylebox_override("panel", style)
 	

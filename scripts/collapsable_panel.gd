@@ -28,10 +28,6 @@ func _ready() -> void:
 	#_on_mouse_exited()
 	panel_container.mouse_entered.connect(_on_mouse_entered)
 	panel_container.mouse_exited.connect(_on_mouse_exited)
-	
-	print("mouse_filter: ", mouse_filter)
-	print("filter efetivo: ", get_mouse_filter_with_override())
-	print("behavior recursive: ", mouse_behavior_recursive)
 
 func _input(event: InputEvent) -> void:
 	input()

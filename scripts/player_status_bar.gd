@@ -97,13 +97,6 @@ func adjust_shield():
 	var shield_count = Global.run_stats.player_stats[Stats.List.CURRENT_SHIELD_COUNT]
 	var curr_shield = Global.run_stats.player_stats[Stats.List.CURRENT_SHIELD]
 	var shield_size = Global.run_stats.player_stats[Stats.List.SHIELD_STRENGTH]
-	
-	print('SHIELD DUMP ----------------------')
-	print('max_shield_count: ', max_shield_count)
-	print('shield_count: ', shield_count)
-	print('curr_shield: ', curr_shield)
-	print('shield_size: ', shield_size)
-	
 	var curr_shield_percent: float = 0.0
 	if shield_count > 0:
 		curr_shield_percent = float(curr_shield) / (shield_count * shield_size)

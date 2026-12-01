@@ -185,7 +185,7 @@ const BIOHACK = preload("uid://c24lfewwtgac8")
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Y"):
-		print('\n\n\n\n\n\n\n')
+		EventBus.damage_taken.emit({'damage':100,'attacker': null})
 		pass
 	if event.is_action_pressed("H"):
 		var ef = ChargeHeavyAttackEffect.new()

@@ -53,7 +53,9 @@ func get_bit_from_execution_sequence(execution_number: int, bit_idx: int) -> boo
 	return bool(int(('%04d' % bin).substr(bit_idx,1)))
 
 func precalculate_output():
-	if connected_gate.owner.owner && connected_gate.owner.owner.name.to_lower() == "gameinputmanager":
+	if connected_gate == null || connected_gate.owner == null || connected_gate.owner.owner == null:
+		return []
+	if connected_gate.owner.owner.name.to_lower() == "gameinputmanager":
 		var sequence = Global.circuit_editor.execution_sequence
 		#print('sequence: ', sequence)
 		var sequence_bits = []

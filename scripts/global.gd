@@ -311,13 +311,6 @@ func sort_rarity(path: String) -> void:
 							all_legendary.append(implant)
 		file = dir.get_next()
 	dir.list_dir_end()
-	
-	
-	print('\ncorrupted:')
-	print('\nall_commom_corrupted: ', all_commom_corrupted)
-	print('\nall_rare_corrupted: ', all_rare_corrupted)
-	print('\nall_ultra_rare_corrupted: ', all_ultra_rare_corrupted)
-	print('\nall_legendary_corrupted: ', all_legendary_corrupted)
 
 ##Do not call before sort_rarity()
 func sort_type() -> void:
