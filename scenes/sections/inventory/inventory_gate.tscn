@@ -25,7 +25,7 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.8, 0.8, 0.8, 0.60784316)
+border_color = Color(0.8, 0.8, 0.8, 0.4509804)
 
 [sub_resource type="FontVariation" id="FontVariation_gtatl"]
 base_font = ExtResource("18_kx48m")

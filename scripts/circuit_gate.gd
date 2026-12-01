@@ -33,6 +33,7 @@ func _ready() -> void:
 	EventBus.gate_added_to_sandbox.emit(type)
 	EventBus.toggle_hint_name.connect(toggle_hint)
 	set_hint_labels()
+	toggle_hint(Global.show_hint)
 
 func _process(delta):
 	output.set_active(calculate_output())
@@ -63,9 +64,9 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_pressed() and event.button_index == MOUSE_BUTTON_RIGHT:
 		open_radial_menu()
 
-func toggle_hint() -> void:
+func toggle_hint(value: bool = false) -> void:
 	for label in hint_labels:
-		label.visible = !label.visible
+		label.visible = value
 
 func set_hint_labels() -> void:
 	for child in outline_sprite.get_children():

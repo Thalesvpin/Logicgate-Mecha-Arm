@@ -49,6 +49,7 @@ var legendary_rarity: int = 10
 var action_duration: float = 1.0
 var is_tutorial: bool = false
 var is_main_menu: bool = true
+var show_hint: bool = false
 #signal _null
 
 #region IMPLANT LISTS
@@ -198,7 +199,7 @@ var enemies_path: String = "res://resources/enemies/"
 func _ready() -> void:
 	load_implants()
 	load_enemies()
-	pass
+	EventBus.toggle_hint_name.connect(func(v): show_hint = v)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed('esc'):

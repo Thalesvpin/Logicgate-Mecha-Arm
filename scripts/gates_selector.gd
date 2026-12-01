@@ -95,4 +95,4 @@ func _on_resized() -> void:
 		sub_viewport_container.custom_minimum_size.x = 128
 
 func _on_hint_btn_button_up() -> void:
-	EventBus.toggle_hint_name.emit()
+	EventBus.toggle_hint_name.emit(!Global.show_hint)

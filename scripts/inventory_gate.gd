@@ -36,10 +36,10 @@ func _ready() -> void:
 	load_data()
 	EventBus.toggle_hint_name.connect(toggle_hint)
 
-func toggle_hint() -> void:
-	name_label.visible = !name_label.visible
+func toggle_hint(value: bool = false) -> void:
+	name_label.visible = value
 	var style: StyleBoxFlat = get_theme_stylebox("panel").duplicate()
-	style.border_color.a = 155 if name_label.visible else 0
+	style.border_color.a = 155 if value else 0
 	add_theme_stylebox_override("panel", style)
 
 func load_data():
@@ -75,6 +75,7 @@ func load_data():
 			cost = Global.run_stats.gates_price[Gates.Type.XNOR]
 	texture_rect.texture = icon
 	cost_label.text = str(cost)
+	toggle_hint(Global.show_hint)
 
 func _gui_input(event):
 	if event is InputEventMouseButton:
@@ -82,14 +83,3 @@ func _gui_input(event):
 			if event.pressed && Global.run_stats.gates_price[type] <= Global.run_stats.player_stats[Stats.List.CURRENT_TOKENS]:
 				DragManager.drag_gate(scene.instantiate(), true)
 				Global.gates_selector.gate_bought(type)
-
-#Ensure the selected gate will display over everything
-#func _get_drag_data(at_position):
-	#var root := Control.new()
-	#var preview := TextureRect.new()
-	#preview.texture = icon
-	#root.add_child(preview)
-	#preview.position = -icon.get_size() / 2.0
-	#set_drag_preview(root)
-	#
-	#return type
