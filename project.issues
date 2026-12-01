@@ -1,33 +1,22 @@
 {
-	"version": 1,
+	"version": 1.0,
 	"meta": {
-		"tag_colors": {}
+		"tag_colors": {
+			"visual": "9ee09e",
+			"combate": "feb144"
+		}
 	},
 	"issues": {
-		"Thales": [
+		"Thales": [],
+		"ThalesP": [
 			{
-				"text": "descrição",
+				"text": "Indicador de vez dos inimigos",
 				"tags": [
-					"agr"
+					"visual",
+					"combate"
 				],
-				"timestamp": 1796165768.422,
-				"priority": 2.0,
-				"estimate": 1
-			},
-			{
-				"text": "asd safasdg fgvads",
-				"tags": [
-					"dd"
-				],
-				"timestamp": 1796165848.026,
-				"priority": 0.0
-			},
-			{
-				"text": "sdfasdfasdfsd",
-				"tags": [
-					"gsdfg"
-				],
-				"timestamp": 1796165925.994
+				"timestamp": 1796166194.813,
+				"priority": 3.0
 			}
 		]
 	}
