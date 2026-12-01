@@ -16,22 +16,16 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	handle_drag()
-	if Global.circuit_editor.sandbox.check_submit_requirements():
-		update()
-	else:
-		for label in labels:
-			label.text = '- - - -'
+	update()
 
 func update() -> void:
-	#var execution_sequence = Global.circuit_editor.execution_sequence
-	var precalculated: Array = Global.circuit_editor.sandbox.game_output_manager.precalculate_output()
-	var precalculated_bin: Array = []
-	print('output preview: %d - %d - %d' % [precalculated[0], precalculated[1], precalculated[2]])
-	for i in range(precalculated.size()):
-		precalculated_bin.append(Global.dec_to_bin(precalculated[i]))
-	for i in range(precalculated_bin.size()):
-		#labels[i] = '%04d' % precalculated_bin[i]
-		labels[i].text = '%04d' % precalculated_bin[i]
+	var lines: Array[String] = Global.circuit_editor.sandbox.game_output_manager.precalculate_preview()
+	if lines.is_empty():
+		for label in labels:
+			label.text = "- - - -"
+		return
+	for i in range(mini(labels.size(), lines.size())):
+		labels[i].text = lines[i]
 
 func _get_offset() -> void:
 	cursor_offset = get_global_mouse_position() - global_position
@@ -48,6 +42,5 @@ func handle_drag() -> void:
 func _on_drag_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
-			print('asglhavkajsfçasj')
 			DragManager.drag_output_preview(self)
 			_get_offset()

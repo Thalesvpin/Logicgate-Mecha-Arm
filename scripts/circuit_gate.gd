@@ -27,6 +27,10 @@ var original_scale: Vector2 = Vector2.ZERO
 var gate_hover: bool = false
 var terminal_hover: bool = false
 var hint_labels: Array[RichTextLabel]
+var loop_cache: Array[bool] = []
+var sim_value: bool = false
+var sim_shorted: bool = false
+var live_value: bool = false
 
 func _ready() -> void:
 	add_terminals()
@@ -36,7 +40,6 @@ func _ready() -> void:
 	toggle_hint(Global.show_hint)
 
 func _process(delta):
-	output.set_active(calculate_output())
 	handle_drag()
 	if check_submit_requirements():
 		outline_sprite.hide() 
@@ -149,30 +152,106 @@ func add_terminals() -> void:
 
 func get_bit_from_execution_sequence(execution_number: int, bit_idx: int) -> bool:
 	var bin = Global.dec_to_bin(execution_number)
-	return bool(int(str(bin).substr(bit_idx, 1)))
+	return bool(int(('%04d' % bin).substr(bit_idx, 1)))
 
-func precalculate_output() -> Array[bool]:
-	var inputs: Array[Array]= []
-	var sequence_bits: Array[int]
+func precalculate_output(stack: Array = []) -> Array[bool]:
+	if stack.is_empty():
+		stack = []
+	if self in stack:
+		if loop_cache.is_empty():
+			return idle_sequence()
+		return loop_cache.duplicate()
+	stack.append(self)
+	var inputs: Array = []
 	for inp in input_nodes:
 		if inp.connected_gate != null:
 			if inp.connected_gate.owner.owner && inp.connected_gate.owner.owner.name.to_lower() == "gameinputmanager":
 				var sequence = Global.circuit_editor.execution_sequence
-				sequence_bits = []
+				var bit_idx = inp.connected_gate.owner.owner.children.find(inp.connected_gate.owner)
+				var sequence_bits: Array[bool] = []
 				for ex in sequence:
-					sequence_bits.append(!!get_bit_from_execution_sequence(ex, inp.connected_gate.owner.get_index()))
-				inputs.append(sequence_bits.duplicate())
+					sequence_bits.append(get_bit_from_execution_sequence(ex, bit_idx))
+				inputs.append(sequence_bits)
 			else:
-				inputs.append(inp.connected_gate.owner.precalculate_output())
-	
-	var parcial_result := []
-	var result := []
+				inputs.append(inp.connected_gate.owner.precalculate_output(stack))
+	stack.erase(self)
+	if inputs.is_empty():
+		var idle := idle_sequence()
+		loop_cache = idle.duplicate()
+		return idle
+	var result: Array[bool] = []
 	for bit in inputs[0].size():
-		parcial_result = []
+		var parcial_result: Array = []
 		for i in inputs:
 			parcial_result.append(i[bit])
 		result.append(apply_gate_logic(parcial_result))
+	loop_cache = result.duplicate()
 	return result
+
+func idle_sequence() -> Array[bool]:
+	var result: Array[bool] = []
+	result.resize(Global.circuit_editor.execution_sequence.size())
+	result.fill(false)
+	return result
+
+func reset_sim() -> void:
+	sim_value = false
+	sim_shorted = false
+
+func get_sim_value() -> bool:
+	return sim_value
+
+func mark_sim_short(value: bool) -> void:
+	sim_shorted = value
+
+func sync_live() -> void:
+	live_value = output.is_active
+
+func get_live_value() -> bool:
+	return live_value
+
+func step_live() -> bool:
+	var next := _eval_live()
+	var changed := next != live_value
+	live_value = next
+	return changed
+
+func apply_live(shorted: bool) -> void:
+	output.shorted = shorted
+	if not shorted:
+		output.set_active(live_value)
+
+func _eval_live() -> bool:
+	var values: Array = []
+	for inp in input_nodes:
+		if inp.connected_gate == null:
+			continue
+		var src: Node = inp.connected_gate
+		if src.owner != null and src.owner.has_method("get_live_value"):
+			values.append(src.owner.get_live_value())
+		else:
+			values.append(src.is_active)
+	return apply_gate_logic(values)
+
+func settle_sim(step: int) -> bool:
+	var next := _eval_sim(step)
+	var changed := next != sim_value
+	sim_value = next
+	return changed
+
+func _eval_sim(step: int) -> bool:
+	var values: Array = []
+	var sequence: Array = Global.circuit_editor.execution_sequence
+	for inp in input_nodes:
+		if inp.connected_gate == null:
+			continue
+		var src: Node = inp.connected_gate
+		if src.owner != null and src.owner.owner != null and src.owner.owner.name.to_lower() == "gameinputmanager":
+			var bit_idx = src.owner.owner.children.find(src.owner)
+			values.append(get_bit_from_execution_sequence(sequence[step], bit_idx))
+		elif src.owner != null and src.owner.has_method("get_sim_value"):
+			values.append(src.owner.get_sim_value())
+	return apply_gate_logic(values)
 
 func calculate_output() -> bool:
 	input_values = []

@@ -68,3 +68,41 @@ func precalculate_output():
 		results.append(aux)
 	
 	return results
+
+func precalculate_preview() -> Array[String]:
+	var sequence: Array = Global.circuit_editor.execution_sequence
+	var gates: Array = get_parent().gate_layer.get_children()
+	for gate in gates:
+		if gate.has_method("reset_sim"):
+			gate.reset_sim()
+	var lines: Array[String] = []
+	var settle_limit := maxi(gates.size(), 1) * 8
+	for step in sequence.size():
+		var dirty: Array = []
+		var stable := false
+		for _iter in settle_limit:
+			var changed := false
+			var this_round: Array = []
+			for gate in gates:
+				if gate.has_method("settle_sim") and gate.settle_sim(step):
+					changed = true
+					this_round.append(gate)
+			if not changed:
+				stable = true
+				break
+			dirty = this_round
+		for gate in gates:
+			if gate.has_method("mark_sim_short"):
+				gate.mark_sim_short(not stable and gate in dirty)
+		var digits := ""
+		for out in output_nodes:
+			if out.connections.is_empty():
+				digits += "-"
+			else:
+				var pin = out.get_child(0)
+				if pin.is_sim_short():
+					digits += "x"
+				else:
+					digits += str(int(pin.sim_bit(step)))
+		lines.append(digits)
+	return lines

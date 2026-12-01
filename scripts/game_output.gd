@@ -24,6 +24,10 @@ func _input_event(_viewport, event, _shape_idx):
 
 func _process(delta: float) -> void:
 	if connected_gate:
+		if connected_gate.get("shorted") == true:
+			owner.output = false
+			input.text = "x"
+			return
 		owner.output = connected_gate.is_active
 		input.text = str(int(connected_gate.is_active))
 		return
@@ -53,9 +57,9 @@ func get_bit_from_execution_sequence(execution_number: int, bit_idx: int) -> boo
 	return bool(int(('%04d' % bin).substr(bit_idx,1)))
 
 func precalculate_output():
-	if connected_gate == null || connected_gate.owner == null || connected_gate.owner.owner == null:
+	if connected_gate == null || connected_gate.owner == null:
 		return []
-	if connected_gate.owner.owner.name.to_lower() == "gameinputmanager":
+	if connected_gate.owner.owner != null && connected_gate.owner.owner.name.to_lower() == "gameinputmanager":
 		var sequence = Global.circuit_editor.execution_sequence
 		#print('sequence: ', sequence)
 		var sequence_bits = []
@@ -65,5 +69,21 @@ func precalculate_output():
 			sequence_bits.append(get_bit_from_execution_sequence(ex, bit_idx))
 		#print('retornei: ', sequence_bits)
 		return sequence_bits
-	else:
+	elif connected_gate.owner.has_method("precalculate_output"):
 		return connected_gate.owner.precalculate_output()
+	return []
+
+func sim_bit(step: int) -> bool:
+	if connected_gate == null or connected_gate.owner == null:
+		return false
+	if connected_gate.owner.owner != null and connected_gate.owner.owner.name.to_lower() == "gameinputmanager":
+		var bit_idx = connected_gate.owner.owner.children.find(connected_gate.owner)
+		return get_bit_from_execution_sequence(Global.circuit_editor.execution_sequence[step], bit_idx)
+	if connected_gate.owner.has_method("get_sim_value"):
+		return connected_gate.owner.get_sim_value()
+	return false
+
+func is_sim_short() -> bool:
+	if connected_gate == null or connected_gate.owner == null:
+		return false
+	return connected_gate.owner.get("sim_shorted") == true

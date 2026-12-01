@@ -18,6 +18,7 @@ var deleting: bool = false
 var custom_color = null
 var inactive_color = Color('red')
 var active_color = Color('green')
+var short_color = Color('ffaa00')
 var _line: Line2D
 var is_active: bool = false
 var shader = preload("uid://do2cpbs3rfn8")
@@ -131,11 +132,13 @@ func unplug():
 
 func check_input_value() -> void:
 	set_active(point_a.is_active)
-	
-	if is_active:
+	if point_a.get("shorted") == true:
+		_line.default_color = short_color
+		_line.material = null
+	elif is_active:
 		_line.default_color = active_color
 		_line.material = mat
-	if !is_active:
+	else:
 		_line.default_color = inactive_color
 		_line.material = null
 	if custom_color != null:

@@ -38,6 +38,33 @@ func _ready() -> void:
 	EventBus.gate_added_to_sandbox.connect(gate_added)
 	EventBus.gate_removed_from_sandbox.connect(gate_removed)
 
+func _process(_delta: float) -> void:
+	settle_live()
+
+func settle_live() -> void:
+	var gates := gate_layer.get_children()
+	for gate in gates:
+		if gate.has_method("sync_live"):
+			gate.sync_live()
+	var dirty: Array = []
+	var stable := false
+	var settle_limit := maxi(gates.size(), 1) * 8
+	for _iter in settle_limit:
+		var changed := false
+		var this_round: Array = []
+		for gate in gates:
+			if gate.has_method("step_live") and gate.step_live():
+				changed = true
+				this_round.append(gate)
+		if not changed:
+			stable = true
+			dirty.clear()
+			break
+		dirty = this_round
+	for gate in gates:
+		if gate.has_method("apply_live"):
+			gate.apply_live(not stable and gate in dirty)
+
 func gate_added(type: Gates.Type) -> void:
 	match type:
 		Gates.Type.AND:
