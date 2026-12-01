@@ -149,8 +149,8 @@ stacked_shadow_1/color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 stacked_shadow_1/outline_size = 8
 
 [node name="InfoBtn" type="Button" unique_id=160565505]
-custom_minimum_size = Vector2(149, 71)
-custom_maximum_size = Vector2(149, 71)
+custom_minimum_size = Vector2(149, 59)
+custom_maximum_size = Vector2(149, 59)
 size_flags_vertical = 3
 theme_override_styles/normal = SubResource("StyleBoxEmpty_mjyp6")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_eetg5")

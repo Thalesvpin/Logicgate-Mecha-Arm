@@ -989,7 +989,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 offset_transform_enabled = true
 offset_transform_position = Vector2(-1, 2)
-theme_override_colors/default_color = Color(2.5990605e-06, 0.7694202, 0.66399103, 1)
+theme_override_colors/default_color = Color(0, 0.84, 0.7280001, 1)
 theme_override_constants/line_separation = -8
 theme_override_constants/outline_size = 2
 theme_override_fonts/normal_font = SubResource("FontVariation_a7lv4")
@@ -1168,6 +1168,7 @@ vertical_alignment = 1
 layout_mode = 2
 
 [node name="DragArea" type="Area2D" parent="." unique_id=1337417043]
+visible = false
 position = Vector2(44, 69)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DragArea" unique_id=1726355450]

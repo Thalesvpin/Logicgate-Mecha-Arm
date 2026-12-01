@@ -54,6 +54,22 @@ shader_parameter/color_1 = Color(0, 0, 0, 1)
 shader_parameter/color_2 = Color(1, 1, 1, 0)
 shader_parameter/edge_only = true
 shader_parameter/edge_top = 3.0
+shader_parameter/edge_bottom = 0.0
+shader_parameter/edge_left = 3.0
+shader_parameter/edge_right = 3.0
+shader_parameter/cutout_color = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p33gl"]
+shader = ExtResource("2_dpw3j")
+shader_parameter/square_size = 3.000000095
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/square_1_spacing = 1
+shader_parameter/square_2_spacing = 1
+shader_parameter/match_rect_color_1 = true
+shader_parameter/color_1 = Color(0, 0, 0, 1)
+shader_parameter/color_2 = Color(1, 1, 1, 0)
+shader_parameter/edge_only = false
+shader_parameter/edge_top = 3.0
 shader_parameter/edge_bottom = 3.0
 shader_parameter/edge_left = 3.0
 shader_parameter/edge_right = 3.0
@@ -224,6 +240,14 @@ layout_mode = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
+[node name="DotsEdges2" type="ColorRect" parent="Normal/PanelContainer2/InnerLayer2B" unique_id=1802273344]
+material = SubResource("ShaderMaterial_p33gl")
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="Label" type="Label" parent="Normal/PanelContainer2" unique_id=1350086471]
 texture_filter = 1
 layout_mode = 2
@@ -288,6 +312,13 @@ theme_override_constants/margin_bottom = 4
 [node name="DotsEdges" type="ColorRect" parent="Hover/PanelContainer2/InnerLayer2B" unique_id=271363819]
 material = SubResource("ShaderMaterial_bv6uq")
 layout_mode = 2
+mouse_filter = 2
+
+[node name="DotsEdges2" type="ColorRect" parent="Hover/PanelContainer2/InnerLayer2B" unique_id=878946122]
+material = SubResource("ShaderMaterial_p33gl")
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+size_flags_vertical = 8
 mouse_filter = 2
 
 [node name="Label" type="Label" parent="Hover/PanelContainer2" unique_id=1192895737]

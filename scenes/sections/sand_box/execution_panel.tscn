@@ -245,8 +245,8 @@ shader_parameter/enable_overlay = false
 shader_parameter/overlay_blend_mode = 0
 shader_parameter/overlay_ignore_base_distortion = true
 shader_parameter/overlay_ignore_base_color_grading = false
-shader_parameter/overlay_gradient_type = 2
-shader_parameter/overlay_gradient_rotation_degrees = 0.0
+shader_parameter/overlay_gradient_type = 3
+shader_parameter/overlay_gradient_rotation_degrees = 90.000004275
 shader_parameter/overlay_gradient_scale = 1.0
 shader_parameter/overlay_gradient_smoothing = 0.5
 shader_parameter/overlay_gradient_offset = 0.0
@@ -398,6 +398,13 @@ shader_parameter/enable_dithering = true
 base_font = ExtResource("3_b3avc")
 variation_embolden = -0.09
 spacing_glyph = 1
+
+[sub_resource type="Gradient" id="Gradient_a4pek"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.446777, 0.44677705, 0.44677705, 1, 0.9079417, 0.9079417, 0.90794164, 1, 0.446777, 0.44677705, 0.44677705, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bv6uq"]
+gradient = SubResource("Gradient_a4pek")
 
 [sub_resource type="Gradient" id="Gradient_e6qwf"]
 offsets = PackedFloat32Array(0, 0.6834319, 1)
@@ -1033,12 +1040,13 @@ custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 
 [node name="InputsLabelPanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/LightsGroup/VBoxContainer" unique_id=1136853109]
-custom_minimum_size = Vector2(80, 30)
+custom_minimum_size = Vector2(120, 28)
 custom_maximum_size = Vector2(-1, 28)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-offset_transform_position = Vector2(-1, 0)
+offset_transform_enabled = true
+offset_transform_position = Vector2(2, 0)
 theme_override_styles/panel = SubResource("StyleBoxEmpty_e6qwf")
 
 [node name="ColorRect3" type="ColorRect" parent="MarginContainer/VBoxContainer/LightsGroup/VBoxContainer/InputsLabelPanelContainer" unique_id=1921318997]
@@ -1054,6 +1062,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -1)
+theme_override_colors/default_color = Color(0.9384497, 0.9384497, 0.93844944, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_a7lv4")
 theme_override_font_sizes/normal_font_size = 24
 text = "INPUTS"
@@ -1065,7 +1074,19 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Spacer2" type="Control" parent="MarginContainer/VBoxContainer/LightsGroup/VBoxContainer" unique_id=791393759]
-custom_minimum_size = Vector2(0, 5)
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="Gradient" type="TextureRect" parent="MarginContainer/VBoxContainer/LightsGroup/VBoxContainer" unique_id=620466143]
+custom_minimum_size = Vector2(0, 2)
+custom_maximum_size = Vector2(-1, 2)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(2, 0)
+texture = SubResource("GradientTexture1D_bv6uq")
+expand_mode = 4
+
+[node name="Spacer4" type="Control" parent="MarginContainer/VBoxContainer/LightsGroup/VBoxContainer" unique_id=1713368471]
 layout_mode = 2
 
 [node name="ExecutionContainer1" type="HBoxContainer" parent="MarginContainer/VBoxContainer/LightsGroup/VBoxContainer" unique_id=857185412]
