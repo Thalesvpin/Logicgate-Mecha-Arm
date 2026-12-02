@@ -15,6 +15,7 @@ extends PanelContainer
 
 func _ready() -> void:
 	Global.actions_panel_sandbox = self
+	EventBus.shield_count.connect(show_shield)
 
 func set_attack(value: int) -> void:
 	attack_label.text = '%04d' % value
@@ -33,6 +34,9 @@ func set_charge_heavy_attack(value: int) -> void:
 
 func set_heavy_attack(value: int) -> void:
 	heavy_attack_label.text = '%04d' % value
+
+func show_shield() -> void:
+	shield_regen.show()
 
 func light_up_attack() -> void:
 	attack.find_child('BinaryOn').show()
