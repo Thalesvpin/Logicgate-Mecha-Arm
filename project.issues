@@ -104,6 +104,98 @@
 				],
 				"timestamp": 1796169121.61,
 				"priority": 2.0
+			},
+			{
+				"text": "indicador de valores de mitigação de escudo no stats viewport mesmo quando o jogador não tem nenhum escudo",
+				"tags": [
+					"script",
+					"visual",
+					"loja"
+				],
+				"timestamp": 1796169326.375,
+				"priority": 2.0
+			},
+			{
+				"text": "mini-tooltip para cada ícone dentro dos implantes (raridade, corrompido, contador de consumível, botão de consumível)",
+				"tags": [
+					"script",
+					"visual"
+				],
+				"timestamp": 1796169352.707,
+				"priority": 2.0
+			},
+			{
+				"text": "tooltip nos inimigos",
+				"tags": [
+					"script",
+					"visual",
+					"combate"
+				],
+				"timestamp": 1796169394.99,
+				"priority": 1.0
+			},
+			{
+				"text": "resolver self damage",
+				"tags": [
+					"script",
+					"combate"
+				],
+				"timestamp": 1796169416.669,
+				"priority": 1.0
+			},
+			{
+				"text": "criar botões e contadores de implantes consumíveis",
+				"tags": [
+					"script",
+					"visual"
+				],
+				"timestamp": 1796169487.942,
+				"priority": 3.0
+			},
+			{
+				"text": "melhorar pacing da batalha",
+				"tags": [
+					"script",
+					"combate"
+				],
+				"timestamp": 1796169515.484,
+				"priority": 1.0
+			},
+			{
+				"text": "printar ações dos inimigos na batalha (talvez na wall)",
+				"tags": [
+					"script",
+					"visual",
+					"combate"
+				],
+				"timestamp": 1796169542.148,
+				"priority": 1.0
+			},
+			{
+				"text": "janela de \"info\"",
+				"tags": [
+					"visual"
+				],
+				"timestamp": 1796169563.345,
+				"priority": 1.0
+			},
+			{
+				"text": "melhorar legibilidade do stats viewport",
+				"tags": [
+					"visual",
+					"loja"
+				],
+				"timestamp": 1796169591.616,
+				"priority": 1.0
+			},
+			{
+				"text": "ajustar barras de vida/escudo/etc do jogador",
+				"tags": [
+					"visual",
+					"combate"
+				],
+				"timestamp": 1796169609.782,
+				"priority": 1.0
 			}
 		]
 	}
