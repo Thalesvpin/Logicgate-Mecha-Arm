@@ -17,8 +17,8 @@ func add_implant(resource: Implant):
 	var implant = IMPLANT_CARD.instantiate()
 	implant.resource = resource
 	implants_holder.add_child(implant)
-	implant.load_resource()
 	implant.is_owned = true
+	implant.load_resource()
 	#EventBus.tech_mod_added.emit(resource)
 	update_counter()
 

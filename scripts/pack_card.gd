@@ -40,6 +40,7 @@ func reset_items() -> void:
 		child.queue_free()
 
 func randomize_pack() -> void:
+	reset_items()
 	var chance = Global.random.next() % 100
 	if chance < 15:
 		type = Type.MINI_MIX

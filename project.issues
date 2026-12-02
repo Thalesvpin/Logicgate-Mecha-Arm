@@ -27,27 +27,6 @@
 				"priority": 3.0
 			},
 			{
-				"text": "Pacotes de Bio Hacks estão dando Tech Mods e vice-versa",
-				"tags": [
-					"bug",
-					"loja",
-					"script",
-					"T1"
-				],
-				"timestamp": 1796168645.196,
-				"priority": 2.0
-			},
-			{
-				"text": "Botão pequeno de ativação dos implantes consumíveis continua disabled mesmo indo pro inventário",
-				"tags": [
-					"bug",
-					"script",
-					"T1"
-				],
-				"timestamp": 1796168709.911,
-				"priority": 2.0
-			},
-			{
 				"text": "MUDAR VALORES DAS RECOMPENSAS DE ACORDO COM O DOCUMENTO \"PREÇOS\"",
 				"tags": [
 					"script",

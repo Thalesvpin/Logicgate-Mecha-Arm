@@ -99,6 +99,10 @@ func apply_resource() -> void:
 		activator_btn.disabled = true
 		activator_btn_compact.disabled = true
 		activator_btn_small.disabled = true
+	else:
+		activator_btn.disabled = false
+		activator_btn_compact.disabled = false
+		activator_btn_small.disabled = false
 
 func rarity_stylebox() -> StyleBox:
 	var new_style = StyleBoxFlat.new()
@@ -179,13 +183,15 @@ func activate() -> void:
 
 func disable() -> void:
 	modulate = Color('#353535')
-	activator_btn.disabled = true
-	activator_btn_compact.disabled = true
+	activator_btn.disable()
+	activator_btn_small.disable()
+	activator_btn_compact.disable()
 
 func enable() -> void:
 	modulate = Color('#ffffff')
-	activator_btn.disabled = false
-	activator_btn_compact.disabled = false
+	activator_btn.disable(false)
+	activator_btn_small.disable(false)
+	activator_btn_compact.disable(false)
 
 func _make_custom_tooltip(for_text: String) -> Object:
 	var _tooltip = tooltip.instantiate()

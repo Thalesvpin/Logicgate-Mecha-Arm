@@ -370,9 +370,9 @@ func get_random_implant(exclude: Array = [], type: Implant.Type = -1, attempts: 
 	elif chance < commom_rarity + rare_rarity:
 		list = all_rare if type == -1 else tm_rare if type == Implant.Type.TECH_MOD else bh_rare
 	elif chance < 100 - legendary_rarity:
-		list = all_ultra_rare if type == -1 else tm_ultra_rare if type == Implant.Type.TECH_MOD else tm_ultra_rare
+		list = all_ultra_rare if type == -1 else tm_ultra_rare if type == Implant.Type.TECH_MOD else bh_ultra_rare
 	else:
-		list = all_legendary if type == -1 else tm_legendary if type == Implant.Type.TECH_MOD else tm_legendary
+		list = all_legendary if type == -1 else tm_legendary if type == Implant.Type.TECH_MOD else bh_legendary
 	
 	if list.is_empty():
 		return result
