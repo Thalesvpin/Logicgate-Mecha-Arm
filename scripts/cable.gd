@@ -202,6 +202,11 @@ func self_delete():
 			point_b.owner.get_parent().owner.connected_wires.erase(self)
 		else:
 			point_b.connected_wires.erase(self)
+		
+		if point_b.owner.get_parent() is IOBar:
+			point_b.owner.connections.erase(self)
+		elif point_b.get_parent().get_parent() is IOBar:
+			point_b.get_parent().connections.erase(self)
 	
 	if point_a != point_c:
 		if point_a.owner is Area2D:

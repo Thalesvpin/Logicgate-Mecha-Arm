@@ -83,8 +83,8 @@
 					"script",
 					"visual",
 					"loja",
-					"T1",
-					"T2"
+					"T2",
+					"T1"
 				],
 				"timestamp": 1796168969.173,
 				"priority": 1.0
@@ -150,8 +150,8 @@
 					"script",
 					"visual",
 					"combate",
-					"T1",
-					"T2"
+					"T2",
+					"T1"
 				],
 				"timestamp": 1796169394.99,
 				"priority": 1.0
@@ -333,17 +333,6 @@
 				],
 				"timestamp": 1796175604.036,
 				"priority": 3.0
-			},
-			{
-				"text": "output preview panel não volta para \"----\" depois do primeiro turno",
-				"tags": [
-					"bug",
-					"script",
-					"combate",
-					"T1"
-				],
-				"timestamp": 1796175763.075,
-				"priority": 1.0
 			},
 			{
 				"text": "stats viewport \"connection lines\"",

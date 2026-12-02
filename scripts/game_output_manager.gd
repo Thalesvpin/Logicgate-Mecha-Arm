@@ -94,15 +94,16 @@ func precalculate_preview() -> Array[String]:
 		for gate in gates:
 			if gate.has_method("mark_sim_short"):
 				gate.mark_sim_short(not stable and gate in dirty)
-		var digits := ""
+		var digits: Array[String] = []
 		for out in output_nodes:
-			if out.connections.is_empty():
-				digits += "-"
+			var pin = out.get_child(0)
+			if out.connections.is_empty() or pin.connected_gate == null:
+				if digits.size() > 0 && digits[digits.size()-1] == '-':
+					digits.append(" ")
+				digits.append("-")
+			elif pin.is_sim_short():
+				digits.append("x")
 			else:
-				var pin = out.get_child(0)
-				if pin.is_sim_short():
-					digits += "x"
-				else:
-					digits += str(int(pin.sim_bit(step)))
-		lines.append(digits)
+				digits.append(str(int(pin.sim_bit(step))))
+		lines.append("".join(digits))
 	return lines
