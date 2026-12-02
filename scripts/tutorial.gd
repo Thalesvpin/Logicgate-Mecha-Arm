@@ -1,8 +1,8 @@
 extends Control
 @onready var circuit_editor: PanelContainer = $SubViewportContainer/SubViewport/Control/CircuitEditor
 @onready var gate_logic_label: RichTextLabel = $SubViewportContainer/SubViewport/Control/GateLogicPanel/GateLogicLabel
-@onready var connection_instruction_label: RichTextLabel = $SubViewportContainer/SubViewport/Control/ObjectivePanel/ConnectionInstructionLabel
-@onready var objective_label: RichTextLabel = $SubViewportContainer/SubViewport/Control/ObjectivePanel/ObjectiveLabel
+@onready var objective_label: RichTextLabel = $SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer/ObjectiveLabel
+@onready var connection_instruction_label: RichTextLabel = $SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer/ConnectionInstructionLabel
 @onready var wall: Control = $SubViewportContainer/SubViewport/Control/CircuitEditor/Wall
 @onready var teeth_h_box_container: HBoxContainer = $SubViewportContainer/SubViewport/Control/CircuitEditor/Wall/MainWallPanel/TeethPanel/TeethHBoxContainer
 

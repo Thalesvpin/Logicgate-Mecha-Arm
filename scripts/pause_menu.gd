@@ -1,6 +1,6 @@
 extends PanelContainer
 
-const MAIN_MENU = preload("uid://gjnsre4vgni8")
+const MAIN_MENU = "uid://gjnsre4vgni8"
 
 func _ready() -> void:
 	Global.pause_menu = self
@@ -20,4 +20,5 @@ func _on_copy_seed_button_up() -> void:
 
 func _on_main_menu_button_up() -> void:
 	Global.is_main_menu = true
-	get_tree().change_scene_to_packed(MAIN_MENU)
+	Global.is_tutorial = false
+	get_tree().change_scene_to_file(MAIN_MENU)

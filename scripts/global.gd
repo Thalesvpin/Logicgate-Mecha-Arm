@@ -33,7 +33,7 @@ var turn_manager
 var shop
 var actions_panel_sandbox
 var telemetry_bar
-var pause_menu
+var pause_menu: PanelContainer
 #endregion
 
 #control variables
@@ -219,10 +219,14 @@ func pause_game(value: bool = true) -> void:
 		else:
 			Global.game_board.v_split.process_mode = Node.PROCESS_MODE_INHERIT
 
-func open_pause_menu(value: bool = true) -> void:
+func open_pause_menu() -> void:
 	pause_game()
-	if !is_main_menu && value:
-		pause_menu.open()
+	if !is_main_menu:
+		if pause_menu.visible:
+			pause_menu.close()
+		else:
+			pause_menu.open()
+	
 
 func open_info_screen(value: bool = true) -> void:
 	game_board.open_info_screen(value)

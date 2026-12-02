@@ -31,6 +31,7 @@ var loop_cache: Array[bool] = []
 var sim_value: bool = false
 var sim_shorted: bool = false
 var live_value: bool = false
+var new_wire_connected: bool = false
 
 func _ready() -> void:
 	add_terminals()
@@ -66,6 +67,19 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	
 	if event.is_pressed() and event.button_index == MOUSE_BUTTON_RIGHT:
 		open_radial_menu()
+
+func _enter_tree() -> void:
+	call_deferred("hook_new_wires")
+
+func hook_new_wires() -> void:
+	if new_wire_connected || connectors.is_empty():
+		return
+	if get_parent() == null || get_parent().name != "GateLayer":
+		return
+	for connector in connectors:
+		if !connector.new_wire.is_connected(sandbox.trace_line):
+			connector.new_wire.connect(sandbox.trace_line)
+	new_wire_connected = true
 
 func toggle_hint(value: bool = false) -> void:
 	for label in hint_labels:

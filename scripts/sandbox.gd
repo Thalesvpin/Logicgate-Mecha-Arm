@@ -145,5 +145,3 @@ func _on_area_2d_mouse_exited() -> void:
 
 func _on_gate_layer_child_entered_tree(node: Node) -> void:
 	node.last_position = node.global_position
-	for connector in node.connectors:
-		connector.new_wire.connect(trace_line)

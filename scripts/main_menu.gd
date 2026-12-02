@@ -2,8 +2,11 @@ extends Control
 
 @onready var seed_container: HBoxContainer = $CanvasLayer/VBoxContainer/SeedContainer
 @onready var line_edit: LineEdit = $CanvasLayer/VBoxContainer/SeedContainer/LineEdit
-#const TUTORIAL = preload("uid://ebj85qn4ud0i")
+
 #const GAME_BOARD = preload("uid://btv7b87fvwj4y")
+
+const TUTORIAL = "uid://ebj85qn4ud0i"
+
 
 const GAME_BOARD2 = "uid://btv7b87fvwj4y"
 
@@ -36,4 +39,4 @@ func is_only_numbers(text: String) -> bool:
 func _on_tutorial_button_up() -> void:
 	Global.is_tutorial = true
 	Global.is_main_menu = false
-	#get_tree().change_scene_to_packed(TUTORIAL)
+	get_tree().change_scene_to_file(TUTORIAL)

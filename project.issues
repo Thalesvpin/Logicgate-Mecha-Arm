@@ -242,15 +242,6 @@
 				"priority": 3.0
 			},
 			{
-				"text": "fazer \"Esc\" despausar o jogo, não só pausar",
-				"tags": [
-					"script",
-					"T1"
-				],
-				"timestamp": 1796172512.858,
-				"priority": 4.0
-			},
-			{
 				"text": "trocar ponteiro do mouse pra cruz quando passar por cima de portas logicas",
 				"tags": [
 					"script",
@@ -363,15 +354,6 @@
 				],
 				"timestamp": 1796175807.624,
 				"priority": 10.0
-			},
-			{
-				"text": "consertar voltar para o menu",
-				"tags": [
-					"bug",
-					"T1"
-				],
-				"timestamp": 1796176381.093,
-				"priority": 1.0
 			},
 			{
 				"text": "tela de \"game over\"",
