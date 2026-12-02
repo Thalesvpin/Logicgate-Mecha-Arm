@@ -15,18 +15,17 @@ const PACK_ICON_TEMPLATE = "uid://0ysjvolv0vqk"
 @export var pack_name: Dictionary[Type, String]
 @export var pack_icon: Dictionary[Type, PackedScene]
 @export var pack_background: Dictionary[Type, PackedScene]
+const PACK_TOOLTIP = preload("uid://bdt2hwoeoc70r")
 
-enum Content {ANY, TECH_MOD, BIO_HACK, CORRUPTED}
-#enum Type2 {BIG, MINI, CORRUPTED}
 enum Type {MINI_MIX, BIG_MIX, CORRUPTED_MIX, MINI_TM, BIG_TM, MINI_BH, BIG_BH}
 
 var price: int
 var items_amount: int = 3
 var _choices_amount: int = 1
-var content: Content
 var drawn: Array[Implant]
-var _theme
+var type: Type
 var bg_shader: ShaderMaterial
+var pack_info: Dictionary[String, Variant]
 
 func _ready() -> void:
 	#bg_shader = background.material.duplicate() as ShaderMaterial
@@ -43,45 +42,56 @@ func reset_items() -> void:
 func randomize_pack() -> void:
 	var chance = Global.random.next() % 100
 	if chance < 15:
-		_theme = Type.MINI_MIX
+		type = Type.MINI_MIX
 	elif chance < 30:
-		_theme = Type.MINI_TM
+		type = Type.MINI_TM
 	elif chance < 45:
-		_theme = Type.MINI_BH
+		type = Type.MINI_BH
 	elif chance < 57:
-		_theme = Type.BIG_MIX
+		type = Type.BIG_MIX
 	elif chance < 69:
-		_theme = Type.BIG_TM
+		type = Type.BIG_TM
 	elif chance < 81:
-		_theme = Type.BIG_BH
+		type = Type.BIG_BH
 	else:
-		_theme = Type.CORRUPTED_MIX
+		type = Type.CORRUPTED_MIX
 	
-	price = packs_price[_theme]
-	items_amount = implants_amount[_theme]
-	_choices_amount = choices_amount[_theme]
-	title.text = pack_title[_theme]
-	name_label.text = pack_name[_theme]
+	price = packs_price[type]
+	items_amount = implants_amount[type]
+	_choices_amount = choices_amount[type]
+	title.text = pack_title[type]
+	name_label.text = pack_name[type]
 	price_label.text = '$%d' % price
-	background.add_child(pack_background[_theme].instantiate())
-	icon_holder.add_child(pack_icon[_theme].instantiate())
+	background.add_child(pack_background[type].instantiate())
+	icon_holder.add_child(pack_icon[type].instantiate())
+	pack_info = {
+		'title': pack_title[type],
+		'name': pack_name,
+		'price': price,
+		'options': items_amount,
+		'choices': _choices_amount,
+		'type': type
+	}
 	randomize_options()
 
 func randomize_options() -> void:
-	if [Type.MINI_MIX, Type.BIG_MIX].has(_theme):
+	if [Type.MINI_MIX, Type.BIG_MIX].has(type):
 		for i in range(items_amount):
 			drawn.append(Global.get_random_implant(drawn))
-	if [Type.MINI_TM, Type.BIG_TM].has(_theme):
+	if [Type.MINI_TM, Type.BIG_TM].has(type):
 		for i in range(items_amount):
 			drawn.append(Global.get_random_implant(drawn, Implant.Type.TECH_MOD))
-	if [Type.MINI_BH, Type.BIG_BH].has(_theme):
+	if [Type.MINI_BH, Type.BIG_BH].has(type):
 		for i in range(items_amount):
 			drawn.append(Global.get_random_implant(drawn, Implant.Type.BIO_HACK))
-	if [Type.CORRUPTED_MIX].has(_theme):
+	if [Type.CORRUPTED_MIX].has(type):
 		for i in range(items_amount):
 			drawn.append(Global.get_random_corrupted_implant(drawn))
 
 func _make_custom_tooltip(for_text: String) -> Object:
+	var _tooltip = PACK_TOOLTIP.instantiate()
+	_tooltip.config(pack_info)
+	return _tooltip
 
 func _on_buy_btn_button_up() -> void:
 	if Global.run_stats.player_stats[Stats.List.CURRENT_MONEY] >= price:

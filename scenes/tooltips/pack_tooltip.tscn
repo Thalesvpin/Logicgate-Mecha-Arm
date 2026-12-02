@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bdt2hwoeoc70r"]
+
+[ext_resource type="Script" uid="uid://cueomumt5ds6n" path="res://scripts/pack_tooltip.gd" id="1_x8dn5"]
+
+[node name="PackTooltip" type="PanelContainer" unique_id=1435148350]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x8dn5")
+
+[node name="Name" type="RichTextLabel" parent="." unique_id=1852639958]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="Price" type="RichTextLabel" parent="." unique_id=1074625597]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="Options" type="RichTextLabel" parent="." unique_id=198114903]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="Choices" type="RichTextLabel" parent="." unique_id=2013834272]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="Content" type="RichTextLabel" parent="." unique_id=765611229]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="ExtraTags" type="RichTextLabel" parent="." unique_id=183989373]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+vertical_alignment = 1
