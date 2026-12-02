@@ -69,7 +69,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 4
 offset_transform_enabled = true
-mouse_filter = 1
+tooltip_text = "aaa"
 theme_override_styles/panel = SubResource("StyleBoxFlat_cqbp4")
 script = ExtResource("1_q8owf")
 packs_price = Dictionary[int, int]({
@@ -138,34 +138,8 @@ pack_background = Dictionary[int, PackedScene]({
 
 [node name="Background" type="PanelContainer" parent="." unique_id=627834542]
 layout_mode = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_jdl66")
-
-[node name="MiniMixBG" parent="Background" unique_id=1386331461 instance=ExtResource("2_apndb")]
-visible = false
-layout_mode = 2
-
-[node name="MiniTMBG" parent="Background" unique_id=1833758582 instance=ExtResource("3_f17gs")]
-visible = false
-layout_mode = 2
-
-[node name="MiniBHBG" parent="Background" unique_id=1374437363 instance=ExtResource("4_51eft")]
-visible = false
-layout_mode = 2
-
-[node name="BigMixBG" parent="Background" unique_id=1105738710 instance=ExtResource("5_gqn2p")]
-visible = false
-layout_mode = 2
-
-[node name="BigTMBG" parent="Background" unique_id=2021017595 instance=ExtResource("6_f0gy6")]
-visible = false
-layout_mode = 2
-
-[node name="BigBHBG" parent="Background" unique_id=83565309 instance=ExtResource("7_dol7n")]
-visible = false
-layout_mode = 2
-
-[node name="CorruptedMixBG" parent="Background" unique_id=824652736 instance=ExtResource("8_d4gmy")]
-layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=232244669]
 layout_mode = 2
@@ -178,10 +152,12 @@ theme_override_constants/separation = 8
 [node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1026949377]
 layout_mode = 2
 size_flags_horizontal = 4
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_2pjy5")
 
 [node name="Price" type="RichTextLabel" parent="MarginContainer/VBoxContainer/PanelContainer2" unique_id=319971697]
 layout_mode = 2
+mouse_filter = 1
 theme_override_font_sizes/normal_font_size = 35
 text = "$300"
 fit_content = true
@@ -190,6 +166,7 @@ vertical_alignment = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1393595241]
 layout_mode = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_tjqua")
 
 [node name="Title" type="RichTextLabel" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=1355006702]
@@ -198,6 +175,7 @@ custom_minimum_size = Vector2(0, 36)
 custom_maximum_size = Vector2(-1, 36)
 clip_contents = false
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 26
 text = "PACOTÃO"
@@ -209,43 +187,52 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 92)
 custom_maximum_size = Vector2(-1, 92)
 layout_mode = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_a7lv4")
 
 [node name="PackIconTemplate" parent="MarginContainer/VBoxContainer/IconHolder" unique_id=1594143323 instance=ExtResource("2_pfw6h")]
 visible = false
 layout_mode = 2
+mouse_filter = 1
 
 [node name="MiniMixIcon" parent="MarginContainer/VBoxContainer/IconHolder" unique_id=11691536 instance=ExtResource("10_2mo74")]
 visible = false
 layout_mode = 2
+mouse_filter = 1
 
 [node name="MiniTMIcon" parent="MarginContainer/VBoxContainer/IconHolder" unique_id=1482645143 instance=ExtResource("11_rdwww")]
 visible = false
 layout_mode = 2
+mouse_filter = 1
 
 [node name="MiniBHIcon" parent="MarginContainer/VBoxContainer/IconHolder" unique_id=894489568 instance=ExtResource("12_6uq87")]
 visible = false
 layout_mode = 2
+mouse_filter = 1
 
 [node name="BigMixIcon" parent="MarginContainer/VBoxContainer/IconHolder" unique_id=764457910 instance=ExtResource("13_ynrof")]
 visible = false
 layout_mode = 2
+mouse_filter = 1
 
 [node name="BigTMIcon" parent="MarginContainer/VBoxContainer/IconHolder" unique_id=402126777 instance=ExtResource("14_ggd2o")]
 visible = false
 layout_mode = 2
+mouse_filter = 1
 
 [node name="BigBHIcon" parent="MarginContainer/VBoxContainer/IconHolder" unique_id=1602925104 instance=ExtResource("15_78wax")]
 visible = false
 layout_mode = 2
 offset_transform_position = Vector2(0, 8)
 offset_transform_scale = Vector2(1.055, 1.055)
+mouse_filter = 1
 
 [node name="CorruptedMixIcon" parent="MarginContainer/VBoxContainer/IconHolder" unique_id=1131481690 instance=ExtResource("16_rxnwj")]
 visible = false
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 8)
+mouse_filter = 1
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=633118401]
 visible = false
@@ -258,6 +245,7 @@ stretch_mode = 2
 custom_minimum_size = Vector2(0, 62)
 custom_maximum_size = Vector2(-1, 62)
 layout_mode = 2
+mouse_filter = 1
 theme_override_constants/outline_size = 10
 theme_override_font_sizes/normal_font_size = 22
 bbcode_enabled = true

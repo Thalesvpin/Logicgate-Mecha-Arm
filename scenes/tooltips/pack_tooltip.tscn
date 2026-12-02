@@ -3,11 +3,9 @@
 [ext_resource type="Script" uid="uid://cueomumt5ds6n" path="res://scripts/pack_tooltip.gd" id="1_x8dn5"]
 
 [node name="PackTooltip" type="PanelContainer" unique_id=1435148350]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+custom_minimum_size = Vector2(250, 100)
+custom_maximum_size = Vector2(250, 100)
+offset_right = 23.395
 script = ExtResource("1_x8dn5")
 
 [node name="Name" type="RichTextLabel" parent="." unique_id=1852639958]

@@ -155,6 +155,7 @@ shader_parameter/gradient_use_2d_uv = false
 [node name="MiniMixIcon" type="PanelContainer" unique_id=11691536]
 custom_minimum_size = Vector2(194, 92)
 custom_maximum_size = Vector2(194, 92)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_mjyp6")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1294695483]
@@ -163,6 +164,7 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 5)
 offset_transform_scale = Vector2(1.35, 1.35)
+mouse_filter = 2
 texture = ExtResource("2_2ywqs")
 stretch_mode = 5
 
@@ -173,6 +175,7 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(-20, 5)
 offset_transform_scale = Vector2(0.55, 0.55)
+mouse_filter = 2
 texture = ExtResource("3_ltfc2")
 stretch_mode = 5
 
@@ -183,6 +186,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(-15, 11)
 offset_transform_scale = Vector2(0.665, 0.665)
 offset_transform_rotation = 0.12217305
+mouse_filter = 2
 texture = ExtResource("4_66im4")
 stretch_mode = 5
 
@@ -193,5 +197,6 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(-30, 3)
 offset_transform_scale = Vector2(0.7, 0.7)
 offset_transform_rotation = -0.05235988
+mouse_filter = 2
 texture = ExtResource("5_0rhmt")
 stretch_mode = 5

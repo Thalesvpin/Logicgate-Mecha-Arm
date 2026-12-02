@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://jta7nyk7ff3f"]
+
+[ext_resource type="Script" uid="uid://cjhrvpwfrymeu" path="res://scenes/tooltips/enemy_tooltip.gd" id="1_vmmby"]
+
+[node name="EnemyTooltip" type="PanelContainer" unique_id=722202396]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vmmby")
+
+[node name="Name" type="RichTextLabel" parent="." unique_id=1103364937]
+layout_mode = 2
+
+[node name="BossHabilities" type="RichTextLabel" parent="." unique_id=513023444]
+layout_mode = 2
+
+[node name="Strenght" type="RichTextLabel" parent="." unique_id=104638444]
+layout_mode = 2
+
+[node name="Health" type="RichTextLabel" parent="." unique_id=1531839634]
+layout_mode = 2
+
+[node name="Damage" type="RichTextLabel" parent="." unique_id=1537060752]
+layout_mode = 2
+
+[node name="Actions" type="RichTextLabel" parent="." unique_id=335399413]
+layout_mode = 2

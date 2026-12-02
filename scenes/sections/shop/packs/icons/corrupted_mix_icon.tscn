@@ -81,6 +81,7 @@ shader_parameter/gradient_use_2d_uv = false
 [node name="CorruptedMixIcon" type="PanelContainer" unique_id=1131481690]
 custom_minimum_size = Vector2(194, 92)
 custom_maximum_size = Vector2(194, 92)
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_mjyp6")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2061242021]
@@ -89,6 +90,7 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 5)
 offset_transform_scale = Vector2(1.35, 1.35)
+mouse_filter = 2
 texture = ExtResource("1_16sls")
 stretch_mode = 5
 
@@ -98,5 +100,6 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(-20, 5)
 offset_transform_scale = Vector2(0.55, 0.55)
+mouse_filter = 2
 texture = ExtResource("3_sjs58")
 stretch_mode = 5

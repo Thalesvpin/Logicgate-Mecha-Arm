@@ -63,10 +63,12 @@ func randomize_pack() -> void:
 	name_label.text = pack_name[type]
 	price_label.text = '$%d' % price
 	background.add_child(pack_background[type].instantiate())
+	var bg_color_rect = background.get_child(0) as ColorRect
+	bg_color_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon_holder.add_child(pack_icon[type].instantiate())
 	pack_info = {
 		'title': pack_title[type],
-		'name': pack_name,
+		'name': pack_name[type],
 		'price': price,
 		'options': items_amount,
 		'choices': _choices_amount,

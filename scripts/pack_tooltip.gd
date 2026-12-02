@@ -7,10 +7,17 @@ extends PanelContainer
 @onready var content: RichTextLabel = $Content
 @onready var extra_tags: RichTextLabel = $ExtraTags
 
+var pack: Dictionary[String, Variant]
 var type: Pack.Type
 var title: String
 
-func config(pack: Dictionary) -> void:
+func _ready() -> void:
+	apply()
+
+func config(_pack: Dictionary[String, Variant]) -> void:
+	pack = _pack
+
+func apply() -> void:
 	name_label.text = pack['name']
 	price.text = '$%d' % pack['price']
 	options.text = 'Opções: %d' % pack['options']

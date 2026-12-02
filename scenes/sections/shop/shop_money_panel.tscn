@@ -123,7 +123,7 @@ shader_parameter/soft_knee = 0.5
 shader_parameter/blend_mode = 0
 shader_parameter/background_dimming = 1.0
 shader_parameter/enable_mouse = true
-shader_parameter/mouse_global_pos = Vector2(392.64496, 51.177277)
+shader_parameter/mouse_global_pos = Vector2(-169.32225, 542.50464)
 shader_parameter/mouse_radius = 50.0000019
 shader_parameter/mouse_smoothness = 1.0
 shader_parameter/mouse_boost = 10.000000475
@@ -150,6 +150,7 @@ custom_maximum_size = Vector2(-1, 100)
 offset_right = 600.0
 offset_bottom = 69.0
 size_flags_horizontal = 4
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_a7lv4")
 script = ExtResource("1_yvtkr")
 
@@ -158,6 +159,7 @@ custom_minimum_size = Vector2(600, 25)
 custom_maximum_size = Vector2(600, 25)
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_eofqg")
 
 [node name="PanelContainer3" type="PanelContainer" parent="." unique_id=474380181]
@@ -166,6 +168,7 @@ custom_maximum_size = Vector2(335, 70)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yvtkr")
 
 [node name="PanelContainer4" type="PanelContainer" parent="." unique_id=538597689]
@@ -174,15 +177,18 @@ custom_maximum_size = Vector2(375, 35)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tff0t")
 
 [node name="PanelContainer2" type="PanelContainer" parent="." unique_id=956691105]
 layout_mode = 2
 size_flags_horizontal = 4
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8ur3c")
 
 [node name="MarginContainerPanel" type="MarginContainer" parent="PanelContainer2" unique_id=1775933756]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 3
 theme_override_constants/margin_top = 3
 theme_override_constants/margin_right = 3
@@ -190,10 +196,12 @@ theme_override_constants/margin_bottom = 3
 
 [node name="PanelContainer" type="PanelContainer" parent="PanelContainer2/MarginContainerPanel" unique_id=455067227]
 layout_mode = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8ur3c")
 
 [node name="MarginContainerMask" type="MarginContainer" parent="PanelContainer2/MarginContainerPanel/PanelContainer" unique_id=1388232780]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 3
 theme_override_constants/margin_top = 3
 theme_override_constants/margin_right = 3
@@ -203,17 +211,20 @@ theme_override_constants/margin_bottom = 3
 clip_children = 2
 clip_contents = true
 layout_mode = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pii3w")
 
 [node name="ColorRect" type="ColorRect" parent="PanelContainer2/MarginContainerPanel/PanelContainer/MarginContainerMask/Mask" unique_id=1613517732]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer2/MarginContainerPanel/PanelContainer/MarginContainerMask/Mask" unique_id=444731494]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_right = 15
 
@@ -221,6 +232,7 @@ theme_override_constants/margin_right = 15
 process_priority = 100
 layout_mode = 2
 size_flags_horizontal = 4
+mouse_filter = 2
 theme_override_colors/default_color = Color(0.25882354, 0.007843138, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ryqpf")
 theme_override_font_sizes/normal_font_size = 42
@@ -238,6 +250,7 @@ script = ExtResource("5_bt82b")
 process_priority = 100
 layout_mode = 2
 size_flags_horizontal = 4
+mouse_filter = 2
 theme_override_colors/default_color = Color(0.25882354, 0.007843138, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_u3k32")
 theme_override_font_sizes/normal_font_size = 42
@@ -256,6 +269,7 @@ process_priority = 100
 custom_minimum_size = Vector2(168.225, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+mouse_filter = 2
 theme_override_colors/default_color = Color(1, 0.100000024, 0, 1)
 theme_override_colors/font_outline_color = Color(0.74885225, 2.5749953e-06, 7.70092e-07, 1)
 theme_override_constants/outline_size = 3
