@@ -12118,7 +12118,7 @@ shader_parameter/saturation_spatial_enable = false
 shader_parameter/saturation_spatial_scroll_speed = 0.0
 shader_parameter/saturation_spatial_rotation = 0.0
 shader_parameter/saturation_spatial_invert = false
-shader_parameter/brightness = 1.0
+shader_parameter/brightness = 1.200000057
 shader_parameter/brightness_spatial_enable = false
 shader_parameter/brightness_spatial_scroll_speed = 0.0
 shader_parameter/brightness_spatial_rotation = 0.0
@@ -12305,7 +12305,7 @@ shader_parameter/animate_mask_brightness = false
 shader_parameter/mask_brightness_anim_speed = 1.0
 shader_parameter/mask_brightness_anim_amplitude = 1.0
 shader_parameter/use_scanlines = true
-shader_parameter/scanline_count = 210.0000076
+shader_parameter/scanline_count = 240.000009025
 shader_parameter/scanline_brightness = 1.0
 shader_parameter/scanline_beam_width_min = 0.10000000149012
 shader_parameter/scanline_beam_width_max = 0.5
@@ -12597,8 +12597,8 @@ shader_parameter/anamorphic_threshold = 0.65
 shader_parameter/anamorphic_streak_length = 36.0
 shader_parameter/anamorphic_streak_color = Color(0.25, 0.75, 1, 1)
 shader_parameter/use_vector_edge_glow = false
-shader_parameter/vector_edge_strength = 0.85
-shader_parameter/vector_edge_threshold = 0.08
+shader_parameter/vector_edge_strength = 0.08400000399
+shader_parameter/vector_edge_threshold = 1.0
 shader_parameter/vector_edge_color = Color(0.35, 1, 0.65, 1)
 shader_parameter/use_vfd_display = false
 shader_parameter/vfd_glow_strength = 0.65
@@ -12714,7 +12714,6 @@ offset_left = -156.0
 offset_top = -164.0
 offset_right = 181.0
 offset_bottom = -96.0
-offset_transform_enabled = false
 amount_per_upgrade = 25.0
 
 [node name="CriticDamageMultContainer" parent="SubViewportContainer/SubViewport/Page1/HBoxContainer/PanelContainer/Control" unique_id=1743394783 instance=ExtResource("2_b0rs0")]
@@ -12723,7 +12722,6 @@ offset_left = -222.0
 offset_top = -61.0
 offset_right = 168.0
 offset_bottom = 34.0
-offset_transform_enabled = false
 title = "Multiplicador de
 Dano Crítico"
 
@@ -12733,7 +12731,6 @@ offset_left = -196.0
 offset_top = 85.0
 offset_right = 158.0
 offset_bottom = 180.0
-offset_transform_enabled = false
 
 [node name="PanelContainer2" type="PanelContainer" parent="SubViewportContainer/SubViewport/Page1/HBoxContainer" unique_id=1030137640]
 layout_mode = 2
@@ -12880,7 +12877,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = SubResource("FontVariation_cwri3")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 26
 text = "Ataque
 leve"
 horizontal_alignment = 1
@@ -12892,7 +12889,7 @@ uppercase = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = SubResource("FontVariation_cwri3")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 26
 text = "Ataque
 pesado"
 horizontal_alignment = 1
@@ -12905,7 +12902,7 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = SubResource("FontVariation_cwri3")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 26
 text = "carregar
 Ataque pesado"
 horizontal_alignment = 1
@@ -12917,7 +12914,7 @@ uppercase = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = SubResource("FontVariation_cwri3")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 26
 text = "curar
 vida"
 horizontal_alignment = 1
@@ -12931,7 +12928,7 @@ custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = SubResource("FontVariation_cwri3")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 26
 text = "consertar
 escudo"
 horizontal_alignment = 1
@@ -12943,7 +12940,7 @@ uppercase = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = SubResource("FontVariation_cwri3")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 26
 text = "dano
 próprio"
 horizontal_alignment = 1
