@@ -273,14 +273,14 @@
 				"priority": 4.0
 			},
 			{
-				"text": "terminar tutorial",
+				"text": "terminar gate tutorial",
 				"tags": [
 					"script",
 					"visual",
 					"tutorial",
 					"testar",
-					"T1",
-					"T2"
+					"T2",
+					"T1"
 				],
 				"timestamp": 1796174899.686,
 				"priority": 1.0
@@ -607,6 +607,19 @@
 				],
 				"timestamp": 1796178749.295,
 				"priority": 10.0
+			},
+			{
+				"text": "terminar battle tutorial",
+				"tags": [
+					"script",
+					"visual",
+					"tutorial",
+					"testar",
+					"T1",
+					"T2"
+				],
+				"timestamp": 1796244885.289,
+				"priority": 1.0
 			}
 		]
 	}
