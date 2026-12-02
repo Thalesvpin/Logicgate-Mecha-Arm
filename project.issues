@@ -9,7 +9,8 @@
 			"script": "9ec1cf",
 			"tutorial": "f49ac1",
 			"T2": "9ee09e",
-			"T1": "ff6663"
+			"T1": "ff6663",
+			"shader": "cc99c9"
 		}
 	},
 	"issues": {
@@ -92,6 +93,7 @@
 				"text": "BUG: FAZER UM LOOP NOS CIRCUITOS MATA O FPS - TESTAR NUMA BUILD EXPORTADA",
 				"tags": [
 					"bug",
+					"combate",
 					"testar",
 					"T1"
 				],
@@ -155,7 +157,7 @@
 				"priority": 1.0
 			},
 			{
-				"text": "criar botões e contadores de implantes consumíveis",
+				"text": "criar botões e contadores de implantes consumíveis (diferenciar botões dos tech mods e dos bio hacks)",
 				"tags": [
 					"script",
 					"visual",
@@ -177,7 +179,7 @@
 				"priority": 1.0
 			},
 			{
-				"text": "printar ações dos inimigos na batalha (talvez na wall)",
+				"text": "printar ações dos inimigos na batalha (wall)",
 				"tags": [
 					"script",
 					"visual",
@@ -189,7 +191,7 @@
 				"priority": 1.0
 			},
 			{
-				"text": "janela de \"info\"\n- controles\n- regras para liberar a execução\n- ",
+				"text": "janela de \"info\":\n- controles\n- regras para liberar a execução\n- ",
 				"tags": [
 					"visual",
 					"T2"
@@ -335,6 +337,7 @@
 				"text": "ajustar visuais do output preview panel",
 				"tags": [
 					"visual",
+					"combate",
 					"T2"
 				],
 				"timestamp": 1796175604.036,
@@ -345,6 +348,7 @@
 				"tags": [
 					"bug",
 					"script",
+					"combate",
 					"T1"
 				],
 				"timestamp": 1796175763.075,
@@ -354,6 +358,7 @@
 				"text": "stats viewport \"connection lines\"",
 				"tags": [
 					"visual",
+					"loja",
 					"T2"
 				],
 				"timestamp": 1796175807.624,
@@ -412,6 +417,225 @@
 				],
 				"timestamp": 1796176632.59,
 				"priority": 4.0
+			},
+			{
+				"text": "CRT Shader \"Power Off\" animation slightly broken in 1080p monitor (16:9 aspect)",
+				"tags": [
+					"visual",
+					"shader",
+					"T2"
+				],
+				"timestamp": 1796177050.583,
+				"priority": 10.0
+			},
+			{
+				"text": "CRT Shader Tape Crease CRT Effect is not ratio-independent",
+				"tags": [
+					"visual",
+					"shader",
+					"T2"
+				],
+				"timestamp": 1796177107.018,
+				"priority": 10.0
+			},
+			{
+				"text": "CRT Shader: VHS Tracking effect needs same \"wrap-around\" fix as the one applied for the Tape Crease",
+				"tags": [
+					"visual",
+					"shader",
+					"T2"
+				],
+				"timestamp": 1796177143.042,
+				"priority": 10.0
+			},
+			{
+				"text": "CRT Shader: Tape Crease: Add more color options, Direction options",
+				"tags": [
+					"visual",
+					"shader",
+					"T2"
+				],
+				"timestamp": 1796177198.792,
+				"priority": 10.0
+			},
+			{
+				"text": "conferir shaders para investigar possível memory leak, e otimizar shaders no geral",
+				"tags": [
+					"visual",
+					"shader",
+					"T2"
+				],
+				"timestamp": 1796177230.768,
+				"priority": 10.0
+			},
+			{
+				"text": "Fazer um flash vermelho aparecer sobre o dinheiro quando o jogador não tiver dinheiro suficiente para uma compra",
+				"tags": [
+					"visual",
+					"script",
+					"T1",
+					"T2"
+				],
+				"timestamp": 1796177260.089,
+				"priority": 4.0
+			},
+			{
+				"text": "melhorar visuais dos blocos de input e output",
+				"tags": [
+					"visual",
+					"combate",
+					"T2"
+				],
+				"timestamp": 1796177334.682,
+				"priority": 3.0
+			},
+			{
+				"text": "terminar de ajustar tooltips (todas)",
+				"tags": [
+					"visual",
+					"T2"
+				],
+				"timestamp": 1796177358.402,
+				"priority": 2.0
+			},
+			{
+				"text": "se o jogador segurar ctrl enquanto arrasta uma porta lógica, ela dará \"snap to grid\"",
+				"tags": [
+					"script",
+					"combate",
+					"T1"
+				],
+				"timestamp": 1796177385.981,
+				"priority": 10.0
+			},
+			{
+				"text": "sistema de undo/redo (com ctrl+z e ctrl+shift+z)",
+				"tags": [
+					"script",
+					"visual",
+					"combate",
+					"T1",
+					"T2"
+				],
+				"timestamp": 1796177433.039,
+				"priority": 10.0
+			},
+			{
+				"text": "quando o jogador tiver 0 tokens, fazer o contador de tokens ficar vermelho ",
+				"tags": [
+					"script",
+					"visual",
+					"combate",
+					"T1"
+				],
+				"timestamp": 1796177499.622,
+				"priority": 10.0
+			},
+			{
+				"text": "loja não está limpando icons dos pacotes, só vai renderizando um por cima do outro a cada loja nova (mas não dá pra ver no momento porque a silhueta de todos os ícones é igual)",
+				"tags": [
+					"script",
+					"visual",
+					"loja",
+					"T1"
+				],
+				"timestamp": 1796177660.276,
+				"priority": 10.0
+			},
+			{
+				"text": "botão de fullscreen toggle no menu de pausa e no menu principal",
+				"tags": [
+					"script",
+					"visual",
+					"T2",
+					"T1"
+				],
+				"timestamp": 1796177729.842,
+				"priority": 3.0
+			},
+			{
+				"text": "listar debug cheats no menu de pausa",
+				"tags": [
+					"script",
+					"visual",
+					"T1"
+				],
+				"timestamp": 1796177773.509,
+				"priority": 10.0
+			},
+			{
+				"text": "visuais dos pacotes precisam ser mais customizáveis / diferenciados dependendo do pacote:\npack title panel container precisa mudar de acordo com cada pacote\npack title text label precisa mudar de acordo com cada pacote\npack price panel container precisa mudar de acordo com cada pacote\npack price text label precisa mudar de acordo com cada pacote",
+				"tags": [
+					"script",
+					"visual",
+					"loja",
+					"T1",
+					"T2"
+				],
+				"timestamp": 1796177800.26,
+				"priority": 10.0
+			},
+			{
+				"text": "nomear todos os implantes",
+				"tags": [
+					"visual",
+					"T2"
+				],
+				"timestamp": 1796177893.019,
+				"priority": 1.0
+			},
+			{
+				"text": "diferenciar ícones de mini packs e big packs",
+				"tags": [
+					"visual",
+					"T2"
+				],
+				"timestamp": 1796178205.989,
+				"priority": 4.0
+			},
+			{
+				"text": "botão de \"executar\" tem que ficar \"disabled\" até as condições para executar o circuito serem atendidas",
+				"tags": [
+					"script",
+					"visual",
+					"combate",
+					"T1"
+				],
+				"timestamp": 1796178332.562,
+				"priority": 1.0
+			},
+			{
+				"text": "botão \"fechar jogo / sair para o desktop\" no menu de pausa e no menu principal",
+				"tags": [
+					"script",
+					"visual",
+					"T1",
+					"T2"
+				],
+				"timestamp": 1796178471.377,
+				"priority": 1.0
+			},
+			{
+				"text": "consertar resizing dos implantes (nomes grandes saindo da tela)",
+				"tags": [
+					"script",
+					"visual",
+					"bug",
+					"T1"
+				],
+				"timestamp": 1796178657.328,
+				"priority": 1.0
+			},
+			{
+				"text": "Fazer tooltips não herdarem efeitos visuais (worldenvironment, shaders) dos subviewports",
+				"tags": [
+					"script",
+					"visual",
+					"T2",
+					"T1"
+				],
+				"timestamp": 1796178749.295,
+				"priority": 10.0
 			}
 		]
 	}
