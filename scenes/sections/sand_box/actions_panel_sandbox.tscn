@@ -75,6 +75,8 @@ shader_parameter/overlay_opacity_pulse_min_offset = -0.5
 shader_parameter/overlay_opacity_pulse_max_offset = 0.5
 shader_parameter/corner_radii = Vector4(-10, -10, -10, -10)
 shader_parameter/use_beveled_corners = false
+shader_parameter/enable_independent_beveled_corners = false
+shader_parameter/independent_beveled_corners = 0
 shader_parameter/enable_outline = true
 shader_parameter/outline_ignore_base_distortion = false
 shader_parameter/outline_ignore_base_color_grading = true
@@ -318,6 +320,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ShieldRegen" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=99625079]
+visible = false
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -4.49)
