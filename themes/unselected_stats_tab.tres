@@ -1,0 +1,14 @@
+[gd_resource type="Theme" format=3 uid="uid://d3i6gtwhoogdu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bl63h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stj4v"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efvl0"]
+bg_color = Color(0.20392157, 0.9529412, 1, 1)
+
+[resource]
+Button/styles/hover = SubResource("StyleBoxFlat_bl63h")
+Button/styles/normal = SubResource("StyleBoxFlat_stj4v")
+Button/styles/pressed = SubResource("StyleBoxFlat_efvl0")

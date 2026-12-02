@@ -81,6 +81,8 @@ func randomize_options() -> void:
 		for i in range(items_amount):
 			drawn.append(Global.get_random_corrupted_implant(drawn))
 
+func _make_custom_tooltip(for_text: String) -> Object:
+
 func _on_buy_btn_button_up() -> void:
 	if Global.run_stats.player_stats[Stats.List.CURRENT_MONEY] >= price:
 		var effect = AddMoneyEffect.new()

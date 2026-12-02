@@ -48,7 +48,9 @@ func self_dmg(value: int = 0) -> void:
 	Global.actions_panel_sandbox.light_up_self_damage()
 	var effect = SelfDamageEffect.new()
 	if value == 0:
-		effect.amount = Global.run_stats.player_stats[Stats.List.SELF_DAMAGE]
+		var base_dmg = Global.run_stats.player_stats[Stats.List.BASE_ATTACK_DAMAGE]
+		var self_dmg_percent = Global.run_stats.player_stats[Stats.List.SELF_DAMAGE]
+		effect.amount = base_dmg * self_dmg_percent/100
 	else:
 		
 		effect.amount = value

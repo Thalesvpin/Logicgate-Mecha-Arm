@@ -3,6 +3,7 @@ extends PanelContainer
 #@onready var texture_rect_2: TextureRect = $Tabs/Bottom/CanvasGroup/HBoxContainer/TextureRect2
 #@onready var texture_rect_3: TextureRect = $Tabs/Bottom/CanvasGroup/HBoxContainer/TextureRect3
 
+const UNSELECTED_STATS_TAB = preload("uid://d3i6gtwhoogdu")
 const SELECTED_STATS_TAB = preload("uid://ulhofgmwnknp")
 @onready var page_1: PanelContainer = $SubViewportContainer/SubViewport/Page1
 @onready var page_2: Control = $SubViewportContainer/SubViewport/Page2
@@ -33,11 +34,11 @@ func _ready() -> void:
 func change_page(page: int) -> void:
 	glow() 
 	page_1.hide()
-	top_tab_btn_1.theme = null
+	top_tab_btn_1.theme = UNSELECTED_STATS_TAB
 	page_2.hide()
-	top_tab_btn_2.theme = null
+	top_tab_btn_2.theme = UNSELECTED_STATS_TAB
 	page_3.hide()
-	top_tab_btn_3.theme = null
+	top_tab_btn_3.theme = UNSELECTED_STATS_TAB
 	arm_x_ray.hide()
 	match page:
 		1:
