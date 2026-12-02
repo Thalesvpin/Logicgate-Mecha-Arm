@@ -179,16 +179,6 @@
 				"priority": 1.0
 			},
 			{
-				"text": "melhorar legibilidade do stats viewport",
-				"tags": [
-					"visual",
-					"loja",
-					"T2"
-				],
-				"timestamp": 1796169591.616,
-				"priority": 1.0
-			},
-			{
 				"text": "ajustar barras de vida/escudo/etc do jogador",
 				"tags": [
 					"visual",
@@ -599,6 +589,28 @@
 				],
 				"timestamp": 1796244885.289,
 				"priority": 1.0
+			},
+			{
+				"text": "reroll icon overlay em cima dos itens que são de fato ressorteados, quando o jogador passar o mouse por cima do botão de reroll",
+				"tags": [
+					"script",
+					"visual",
+					"loja",
+					"T1",
+					"T2"
+				],
+				"timestamp": 1796255578.24,
+				"priority": 2.0
+			},
+			{
+				"text": "toda vez que entrar numa loja nova, garantir que a tela de upgrade de stats seja a tela ligada, nunca a lista de ações",
+				"tags": [
+					"script",
+					"loja",
+					"T1"
+				],
+				"timestamp": 1796255622.25,
+				"priority": 3.0
 			}
 		]
 	}
