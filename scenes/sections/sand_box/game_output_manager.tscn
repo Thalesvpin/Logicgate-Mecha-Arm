@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bwu5fuinlw5ui"]
 
 [ext_resource type="Script" uid="uid://dkw156yl3b3wx" path="res://scripts/game_output_manager.gd" id="1_1mcfq"]
-[ext_resource type="PackedScene" uid="uid://dpl15hcdqkpwb" path="res://scenes/sections/sand_box/game_output.tscn" id="2_7gfb1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_csqvs"]
 size = Vector2(93, 400)
@@ -55,21 +54,5 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_eofqg")
 [node name="Spacer" type="Control" parent="." unique_id=2031533346]
 layout_mode = 2
 mouse_filter = 2
-
-[node name="FinalOutput" parent="." unique_id=704266001 instance=ExtResource("2_7gfb1")]
-z_index = 1
-layout_mode = 2
-
-[node name="FinalOutput2" parent="." unique_id=300974725 instance=ExtResource("2_7gfb1")]
-z_index = 1
-layout_mode = 2
-
-[node name="FinalOutput3" parent="." unique_id=1586215514 instance=ExtResource("2_7gfb1")]
-z_index = 1
-layout_mode = 2
-
-[node name="FinalOutput4" parent="." unique_id=1985145479 instance=ExtResource("2_7gfb1")]
-z_index = 1
-layout_mode = 2
 
 [connection signal="input_event" from="DragArea" to="." method="_on_drag_area_input_event"]

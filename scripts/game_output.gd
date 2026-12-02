@@ -40,7 +40,7 @@ func _on_mouse_entered() -> void:
 	if Global.is_tutorial:
 		get_parent().get_parent().prevent_click(true)
 	else:
-		owner.owner.prevent_click(true)
+		owner.get_parent().prevent_click(true)
 	Global.circuit_editor.hovered_pin = self
 
 func _on_mouse_exited() -> void:
@@ -48,7 +48,7 @@ func _on_mouse_exited() -> void:
 	if Global.is_tutorial:
 		get_parent().get_parent().prevent_click(false)
 	else:
-		owner.owner.prevent_click(false)
+		owner.get_parent().prevent_click(false)
 	if Global.circuit_editor.hovered_pin == self:
 		Global.circuit_editor.hovered_pin = null
 

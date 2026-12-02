@@ -6,6 +6,8 @@ extends IOBar
 @onready var game_input_3: Control = $GameInput3
 @onready var game_input_4: Control = $GameInput4
 var inputs: Array
+@export var terminals: int = 4
+const GAME_INPUT = preload("uid://blg1fesb54byg")
 
 func ready() -> void:
 	Global.input_manager = self
@@ -18,10 +20,16 @@ func process() -> void:
 	pass
 
 func set_inputs() -> void:
-	for child in get_children():
-		if child is Area2D || child.name == 'Spacer':
-			continue
-		inputs.append(child)
+	var terminal
+	for i in range(terminals):
+		terminal = GAME_INPUT.instantiate()
+		add_child(terminal)
+		inputs.append(terminal)
+		
+	#for child in get_children():
+		#if child is Area2D || child.name == 'Spacer':
+			#continue
+		#inputs.append(child)
 
 func submit(queue_idx: int) -> void:
 	var value: int = Global.dec_to_bin(Global.circuit_editor.execution_sequence[queue_idx])

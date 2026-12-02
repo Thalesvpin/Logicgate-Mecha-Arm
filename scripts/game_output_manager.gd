@@ -5,7 +5,9 @@ extends IOBar
 @onready var final_output_2: Control = $FinalOutput2
 @onready var final_output_3: Control = $FinalOutput3
 @onready var final_output_4: Control = $FinalOutput4
+const GAME_OUTPUT = preload("uid://dpl15hcdqkpwb")
 
+@export var terminals: int = 4
 var output: int
 var output_nodes: Array[Control]
 var connections: Array = []
@@ -19,6 +21,8 @@ func process() -> void:
 	pass
 
 func set_outputs() -> void:
+	for i in range(terminals):
+		add_child(GAME_OUTPUT.instantiate())
 	for child in get_children():
 		if child is Area2D || child.name == 'Spacer':
 			continue

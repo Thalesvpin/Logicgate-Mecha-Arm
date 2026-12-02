@@ -220,12 +220,12 @@ func pause_game(value: bool = true) -> void:
 			Global.game_board.v_split.process_mode = Node.PROCESS_MODE_INHERIT
 
 func open_pause_menu() -> void:
-	pause_game()
 	if !is_main_menu:
 		if pause_menu.visible:
 			pause_menu.close()
 		else:
 			pause_menu.open()
+		pause_game(!pause_menu.visible)
 	
 
 func open_info_screen(value: bool = true) -> void:

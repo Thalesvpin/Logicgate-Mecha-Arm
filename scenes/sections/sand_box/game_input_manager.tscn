@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dcgt60u8ek4ic"]
 
 [ext_resource type="Script" uid="uid://bonivj2tilamu" path="res://scripts/game_input_manager.gd" id="1_uesrh"]
-[ext_resource type="PackedScene" uid="uid://blg1fesb54byg" path="res://scenes/sections/sand_box/game_input.tscn" id="2_qe8nc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eofqg"]
 size = Vector2(200, 400)
@@ -61,18 +60,6 @@ mouse_default_cursor_shape = 6
 theme_override_styles/panel = SubResource("StyleBoxFlat_eofqg")
 
 [node name="Spacer" type="Control" parent="." unique_id=77675322]
-layout_mode = 2
-
-[node name="GameInput" parent="." unique_id=1380455050 instance=ExtResource("2_qe8nc")]
-layout_mode = 2
-
-[node name="GameInput2" parent="." unique_id=992473289 instance=ExtResource("2_qe8nc")]
-layout_mode = 2
-
-[node name="GameInput3" parent="." unique_id=297995562 instance=ExtResource("2_qe8nc")]
-layout_mode = 2
-
-[node name="GameInput4" parent="." unique_id=431762415 instance=ExtResource("2_qe8nc")]
 layout_mode = 2
 
 [connection signal="input_event" from="DragArea" to="." method="_on_drag_area_input_event"]
