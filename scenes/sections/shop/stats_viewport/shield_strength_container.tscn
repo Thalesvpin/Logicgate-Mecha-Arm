@@ -5,6 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://ha5pilvsrsv0" path="res://assets/TCC_icon_stat_ShieldMitigation.png" id="3_etihk"]
 [ext_resource type="Texture2D" uid="uid://b12a3wbt5v5de" path="res://assets/TCC_icon_stat_UpgradeButton_idle.png" id="4_dghar"]
 [ext_resource type="Texture2D" uid="uid://dagr0xx55pdy6" path="res://assets/TCC_icon_stat_UpgradeButton_hover.png" id="5_vbn5h"]
+[ext_resource type="FontFile" uid="uid://bn0nhi8wu5fg1" path="res://fonts/Science_Gothic/static/ScienceGothic-Regular.ttf" id="6_vbn5h"]
+
+[sub_resource type="FontVariation" id="FontVariation_vbn5h"]
+base_font = ExtResource("6_vbn5h")
+spacing_glyph = -2
+
+[sub_resource type="FontVariation" id="FontVariation_0uwm3"]
+base_font = ExtResource("6_vbn5h")
+spacing_glyph = -2
 
 [sub_resource type="Shader" id="Shader_6wn8n"]
 code = "shader_type canvas_item;
@@ -134,6 +143,42 @@ shader_parameter/direction = 0
 shader_parameter/terminator_color = Color(1, 1, 1, 1)
 shader_parameter/terminator_size_px = 4.0
 
+[sub_resource type="FontVariation" id="FontVariation_0qv2f"]
+base_font = ExtResource("6_vbn5h")
+spacing_glyph = -1
+
+[sub_resource type="FontVariation" id="FontVariation_bcdut"]
+base_font = ExtResource("6_vbn5h")
+spacing_glyph = -1
+
+[sub_resource type="FontVariation" id="FontVariation_fcpgd"]
+base_font = ExtResource("6_vbn5h")
+spacing_glyph = -1
+
+[sub_resource type="FontVariation" id="FontVariation_qs20i"]
+base_font = ExtResource("6_vbn5h")
+spacing_glyph = -1
+
+[sub_resource type="FontVariation" id="FontVariation_q05s7"]
+base_font = ExtResource("6_vbn5h")
+spacing_glyph = -1
+
+[sub_resource type="FontVariation" id="FontVariation_3dxfg"]
+base_font = ExtResource("6_vbn5h")
+spacing_glyph = -1
+
+[sub_resource type="FontVariation" id="FontVariation_agq7p"]
+base_font = ExtResource("6_vbn5h")
+spacing_glyph = -1
+
+[sub_resource type="FontVariation" id="FontVariation_m6y27"]
+base_font = ExtResource("6_vbn5h")
+spacing_glyph = -1
+
+[sub_resource type="FontVariation" id="FontVariation_l1ua7"]
+base_font = ExtResource("6_vbn5h")
+spacing_glyph = -1
+
 [node name="ShieldStrengthContainer" unique_id=109097967 instance=ExtResource("1_acptt")]
 mouse_filter = 1
 script = ExtResource("2_r5wt1")
@@ -164,6 +209,8 @@ size_flags_vertical = 3
 
 [node name="ShieldStrengthPrice" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer3/VBoxContainer" index="1" unique_id=1180821686]
 layout_mode = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_vbn5h")
+theme_override_font_sizes/normal_font_size = 28
 text = "$ 500"
 fit_content = true
 autowrap_mode = 0
@@ -175,6 +222,8 @@ size_flags_vertical = 3
 [node name="MitigationPrice" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer3/VBoxContainer" index="3" unique_id=777857009]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.89411765, 0.84705883, 0.31764707, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_0uwm3")
+theme_override_font_sizes/normal_font_size = 28
 text = "$ 500"
 fit_content = true
 autowrap_mode = 0
@@ -186,6 +235,9 @@ size_flags_vertical = 3
 
 [node name="Price" parent="MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1142370072) index="1" unique_id=781892700]
 visible = false
+
+[node name="Spacer3" parent="MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1142370072) index="2" unique_id=1151043698]
+visible = true
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1142370072) index="3" unique_id=2112298816]
 layout_mode = 2
@@ -261,22 +313,34 @@ material = SubResource("ShaderMaterial_etihk")
 [node name="Icon" parent="MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1142370072) index="6" unique_id=677117501]
 texture = ExtResource("3_etihk")
 
-[node name="Title" parent="MarginContainer/HBoxContainer/VBoxContainer" parent_id_path=PackedInt32Array(1014529621) index="0" unique_id=724421388]
+[node name="Spacer2" parent="MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1142370072) index="7" unique_id=17334534]
+custom_minimum_size = Vector2(1, 0)
+
+[node name="VBoxContainer" parent="MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1142370072) index="8" unique_id=1014529621]
+alignment = 1
+
+[node name="Title" parent="MarginContainer/HBoxContainer/VBoxContainer" index="0" unique_id=724421388]
 custom_minimum_size = Vector2(201.1, 0)
+theme_override_fonts/font = SubResource("FontVariation_0qv2f")
 text = "Força dos Escudos"
 
-[node name="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" parent_id_path=PackedInt32Array(1014529621) index="1" unique_id=1768797470]
+[node name="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" index="1" unique_id=1768797470]
 custom_minimum_size = Vector2(0, 36)
 custom_maximum_size = Vector2(-1, 36)
+offset_transform_enabled = true
 theme_override_constants/separation = 5
 
 [node name="CurrentValue" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="0" unique_id=108223377]
 visible = false
+theme_override_fonts/normal_font = SubResource("FontVariation_bcdut")
+theme_override_font_sizes/normal_font_size = 24
 text = "10/10"
 
 [node name="CurrentValue2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="1" unique_id=1669715485]
 visible = false
 layout_mode = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_fcpgd")
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "10/10"
 fit_content = true
@@ -286,6 +350,8 @@ autowrap_mode = 0
 [node name="CurrentValue3" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="2" unique_id=239430838]
 visible = false
 layout_mode = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_qs20i")
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "2/10"
 fit_content = true
@@ -295,41 +361,60 @@ autowrap_mode = 0
 [node name="CurrentValue4" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="3" unique_id=242635638]
 visible = false
 layout_mode = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_q05s7")
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "2/10"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
-[node name="Spacer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="4" unique_id=36557124]
+[node name="UpgradeValue" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="5" unique_id=1891440526]
 visible = false
+theme_override_fonts/normal_font = SubResource("FontVariation_3dxfg")
+theme_override_font_sizes/normal_font_size = 24
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" parent_id_path=PackedInt32Array(1014529621) index="2" unique_id=1724723559]
+[node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" index="2" unique_id=654759290]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" index="3" unique_id=1724723559]
 layout_mode = 2
 
 [node name="Label" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" index="0" unique_id=1304392234]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.89411765, 0.84705883, 0.31764707, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_agq7p")
+theme_override_font_sizes/normal_font_size = 26
 text = "Mitigação"
 fit_content = true
 autowrap_mode = 0
 
-[node name="MitigationValueLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" index="1" unique_id=121459776]
+[node name="Spacer3" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" index="1" unique_id=392017468]
+custom_maximum_size = Vector2(10, -1)
+layout_mode = 2
+
+[node name="MitigationValueLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" index="2" unique_id=121459776]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.89411765, 0.84705883, 0.31764707, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_m6y27")
+theme_override_font_sizes/normal_font_size = 26
 text = "30%"
 fit_content = true
 autowrap_mode = 0
 
-[node name="Spacer2" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" index="2" unique_id=2058763919]
-custom_minimum_size = Vector2(10, 0)
+[node name="Spacer2" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" index="3" unique_id=2058763919]
+visible = false
+custom_minimum_size = Vector2(1, 0)
 custom_maximum_size = Vector2(10, -1)
 layout_mode = 2
 
-[node name="UpgradeValueMitigation" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" index="3" unique_id=324612968]
+[node name="UpgradeValueMitigation" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" index="4" unique_id=324612968]
 visible = false
 layout_mode = 2
 theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_l1ua7")
+theme_override_font_sizes/normal_font_size = 26
 text = "+3%"
 fit_content = true
 autowrap_mode = 0

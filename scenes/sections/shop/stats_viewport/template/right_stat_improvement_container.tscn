@@ -2,8 +2,13 @@
 
 [ext_resource type="Theme" uid="uid://qghwmxll16y6" path="res://themes/stat_upgrade.tres" id="1_lpvf6"]
 [ext_resource type="Texture2D" uid="uid://b12a3wbt5v5de" path="res://assets/TCC_icon_stat_UpgradeButton_idle.png" id="2_6wn8n"]
+[ext_resource type="FontFile" uid="uid://bn0nhi8wu5fg1" path="res://fonts/Science_Gothic/static/ScienceGothic-Regular.ttf" id="2_dk3n5"]
 [ext_resource type="Texture2D" uid="uid://dagr0xx55pdy6" path="res://assets/TCC_icon_stat_UpgradeButton_hover.png" id="3_i1485"]
 [ext_resource type="Shader" uid="uid://33bi7ynev10y" path="res://shaders/dual_color_remap.gdshader" id="4_i1485"]
+
+[sub_resource type="FontVariation" id="FontVariation_ytyxi"]
+base_font = ExtResource("2_dk3n5")
+spacing_glyph = -2
 
 [sub_resource type="Shader" id="Shader_6wn8n"]
 code = "shader_type canvas_item;
@@ -115,6 +120,18 @@ shader_parameter/direction = 0
 shader_parameter/terminator_color = Color(1, 1, 1, 1)
 shader_parameter/terminator_size_px = 4.0
 
+[sub_resource type="FontVariation" id="FontVariation_dk3n5"]
+base_font = ExtResource("2_dk3n5")
+spacing_glyph = -1
+
+[sub_resource type="FontVariation" id="FontVariation_rxtt3"]
+base_font = ExtResource("2_dk3n5")
+spacing_glyph = -1
+
+[sub_resource type="FontVariation" id="FontVariation_k3iav"]
+base_font = ExtResource("2_dk3n5")
+spacing_glyph = -1
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dk3n5"]
 shader = ExtResource("4_i1485")
 shader_parameter/effect_enabled = false
@@ -137,11 +154,12 @@ layout_mode = 2
 
 [node name="Price" type="Label" parent="MarginContainer/HBoxContainer" unique_id=781892700]
 layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_ytyxi")
+theme_override_font_sizes/font_size = 28
 text = "$500"
 
 [node name="Spacer3" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1151043698]
-custom_minimum_size = Vector2(4, 0)
-custom_maximum_size = Vector2(4, -1)
+visible = false
 layout_mode = 2
 
 [node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=997814973]
@@ -170,7 +188,7 @@ texture_hover = ExtResource("3_i1485")
 stretch_mode = 0
 
 [node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer" unique_id=232648176]
-custom_minimum_size = Vector2(5, 0)
+custom_minimum_size = Vector2(2, 0)
 custom_maximum_size = Vector2(5, -1)
 layout_mode = 2
 
@@ -181,16 +199,18 @@ layout_mode = 2
 size_flags_vertical = 4
 
 [node name="Spacer2" type="Control" parent="MarginContainer/HBoxContainer" unique_id=17334534]
-custom_minimum_size = Vector2(4, 0)
+custom_minimum_size = Vector2(3, 0)
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1014529621]
 layout_mode = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = -6
 
 [node name="Title" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=724421388]
 layout_mode = 2
 theme_override_constants/line_spacing = -4
+theme_override_fonts/font = SubResource("FontVariation_dk3n5")
+theme_override_font_sizes/font_size = 26
 text = "Dano Base"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1768797470]
@@ -199,6 +219,8 @@ theme_override_constants/separation = 0
 
 [node name="CurrentValue" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=108223377]
 layout_mode = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_rxtt3")
+theme_override_font_sizes/normal_font_size = 25
 bbcode_enabled = true
 text = "120"
 fit_content = true
@@ -206,15 +228,17 @@ scroll_active = false
 autowrap_mode = 0
 
 [node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=36557124]
+visible = false
 custom_minimum_size = Vector2(10, 0)
 custom_maximum_size = Vector2(10, -1)
 layout_mode = 2
 
 [node name="UpgradeValue" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1891440526]
-visible = false
 layout_mode = 2
 offset_transform_position = Vector2(10, 0)
 theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_k3iav")
+theme_override_font_sizes/normal_font_size = 25
 text = "+20"
 fit_content = true
 scroll_active = false

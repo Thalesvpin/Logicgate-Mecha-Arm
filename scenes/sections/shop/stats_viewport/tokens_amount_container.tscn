@@ -197,7 +197,7 @@ shader = ExtResource("5_q14vn")
 shader_parameter/enable_outline = true
 shader_parameter/outline_color = Color(0, 0, 0, 1)
 shader_parameter/use_outline_gradient = false
-shader_parameter/outline_width = 2.0
+shader_parameter/outline_width = 4.0
 shader_parameter/outline_softness = 0.499999988824
 shader_parameter/alpha_threshold = 0.5
 shader_parameter/include_diagonals = true
@@ -455,7 +455,7 @@ autowrap_mode = 2
 [node name="CurrentValue" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1186933452) index="0" unique_id=42870293]
 offset_transform_enabled = true
 theme_override_fonts/font = SubResource("FontVariation_a7lv4")
-theme_override_font_sizes/font_size = 38
+theme_override_font_sizes/font_size = 30
 text = "20"
 
 [node name="ElementButton" parent="MarginContainer/HBoxContainer" index="1" unique_id=1237199004]
@@ -468,8 +468,8 @@ texture = ExtResource("3_xy4bu")
 stretch_mode = 5
 
 [node name="TokenIcon" type="Control" parent="MarginContainer/HBoxContainer" index="3" unique_id=414609249]
-custom_minimum_size = Vector2(50, 50)
-custom_maximum_size = Vector2(50, 50)
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_vertical = 4
 
@@ -484,7 +484,7 @@ grow_vertical = 2
 
 [node name="TokenTexture" type="TextureRect" parent="MarginContainer/HBoxContainer/TokenIcon/TokenBg" index="0" unique_id=225334034]
 material = SubResource("ShaderMaterial_lpc5v")
-custom_maximum_size = Vector2(50, 38)
+custom_maximum_size = Vector2(50, 46)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

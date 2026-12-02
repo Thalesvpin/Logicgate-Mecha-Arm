@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cu6786dwvagdj" path="res://scripts/shield_amount_upgrade.gd" id="2_xddl7"]
 [ext_resource type="Texture2D" uid="uid://ostgltg8hqpc" path="res://assets/TCC_icon_stat_ShieldPlates.png" id="3_s5sv6"]
 [ext_resource type="Shader" uid="uid://bp1bhku15or35" path="res://shaders/basic_color_overlay.gdshader" id="4_rc080"]
+[ext_resource type="FontFile" uid="uid://bn0nhi8wu5fg1" path="res://fonts/Science_Gothic/static/ScienceGothic-Regular.ttf" id="4_tf3ad"]
 [ext_resource type="Texture2D" uid="uid://vc3ys3wma7hg" path="res://icon.svg" id="5_tf3ad"]
 
 [sub_resource type="Shader" id="Shader_6wn8n"]
@@ -115,6 +116,15 @@ shader_parameter/lightness = 0.4
 shader_parameter/direction = 0
 shader_parameter/terminator_color = Color(1, 1, 1, 1)
 shader_parameter/terminator_size_px = 4.0
+
+[sub_resource type="FontVariation" id="FontVariation_tf3ad"]
+base_font = ExtResource("4_tf3ad")
+spacing_glyph = -1
+
+[sub_resource type="FontVariation" id="FontVariation_x4gs6"]
+base_font = ExtResource("4_tf3ad")
+variation_embolden = 0.25
+spacing_glyph = -4
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rc080"]
 shader = ExtResource("4_rc080")
@@ -296,18 +306,26 @@ material = SubResource("ShaderMaterial_s5sv6")
 [node name="Icon" parent="MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1142370072) index="4" unique_id=677117501]
 texture = ExtResource("3_s5sv6")
 
-[node name="Title" parent="MarginContainer/HBoxContainer/VBoxContainer" parent_id_path=PackedInt32Array(1014529621) index="0" unique_id=724421388]
+[node name="VBoxContainer" parent="MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1142370072) index="6" unique_id=1014529621]
+alignment = 1
+
+[node name="Title" parent="MarginContainer/HBoxContainer/VBoxContainer" index="0" unique_id=724421388]
 custom_minimum_size = Vector2(170.805, 0)
-text = "Quantidade de Escudos"
+theme_override_constants/line_spacing = -10
+theme_override_fonts/font = SubResource("FontVariation_tf3ad")
+text = "Quantidade
+de Escudos"
 autowrap_mode = 2
 
-[node name="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" parent_id_path=PackedInt32Array(1014529621) index="1" unique_id=1768797470]
-theme_override_constants/separation = 2
+[node name="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" index="1" unique_id=1768797470]
+theme_override_constants/separation = 3
 
 [node name="CurrentValue" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="0" unique_id=108223377]
+theme_override_fonts/normal_font = SubResource("FontVariation_x4gs6")
 text = "2 / 3 "
 
 [node name="S1" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="1" unique_id=63203400]
+visible = false
 material = SubResource("ShaderMaterial_rc080")
 layout_mode = 2
 offset_transform_enabled = true
@@ -329,6 +347,7 @@ expand_mode = 2
 stretch_mode = 5
 
 [node name="S2" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="2" unique_id=1718360791]
+visible = false
 material = SubResource("ShaderMaterial_tf3ad")
 layout_mode = 2
 offset_transform_enabled = true
@@ -350,6 +369,7 @@ expand_mode = 2
 stretch_mode = 5
 
 [node name="S3" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="3" unique_id=5071944]
+visible = false
 material = SubResource("ShaderMaterial_eofqg")
 layout_mode = 2
 offset_transform_enabled = true
@@ -371,6 +391,7 @@ expand_mode = 2
 stretch_mode = 5
 
 [node name="S4" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="4" unique_id=1892408878]
+visible = false
 material = SubResource("ShaderMaterial_jsux4")
 layout_mode = 2
 offset_transform_enabled = true
@@ -390,6 +411,9 @@ offset_transform_scale = Vector2(0.815, 0.815)
 texture = ExtResource("5_tf3ad")
 expand_mode = 2
 stretch_mode = 5
+
+[node name="UpgradeValue" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="6" unique_id=1891440526]
+visible = false
 
 [connection signal="button_down" from="MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/BuyButton" to="." method="_on_buy_button_button_down"]
 [connection signal="button_up" from="MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/BuyButton" to="." method="_on_buy_button_button_up"]
