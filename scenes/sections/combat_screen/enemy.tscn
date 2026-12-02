@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://d03k1q5p363w6" path="res://shaders/outline.gdshader" id="3_18xkl"]
 [ext_resource type="Shader" uid="uid://dh3mmqwwbao10" path="res://shaders/ultimate_outerglow.gdshader" id="3_ct5v2"]
 [ext_resource type="Texture2D" uid="uid://c3hikrn434n32" path="res://assets/SARGENTOCORONELGENERAL.png" id="4_ct5v2"]
+[ext_resource type="Script" uid="uid://b4sq14c0pesq5" path="res://scenes/sections/combat_screen/enemy_texture_tooltip_applier.gd" id="5_lclxg"]
 [ext_resource type="Texture2D" uid="uid://dcn52vt4f5wjq" path="res://assets/texture.png" id="6_lclxg"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_gtatl"]
@@ -191,12 +192,14 @@ shader_parameter/draw_size = Vector2(1, 1)
 
 [node name="Enemy" type="Control" unique_id=708486463]
 layout_mode = 3
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+tooltip_text = "aaaaaaaa"
 script = ExtResource("1_6w5ur")
 
 [node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1299894054]
@@ -214,9 +217,11 @@ anchor_right = 0.082
 offset_left = -157.44
 offset_right = 475.56
 offset_bottom = 1000.0
+grow_horizontal = 2
 scale = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 texture = ExtResource("4_ct5v2")
+script = ExtResource("5_lclxg")
 
 [node name="TurnIndicator" type="TextureRect" parent="." unique_id=2041767468]
 visible = false
@@ -231,6 +236,7 @@ offset_top = -40.0
 offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 texture = ExtResource("6_lclxg")
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]

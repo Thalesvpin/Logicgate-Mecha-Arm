@@ -49,6 +49,9 @@ func _ready() -> void:
 	texture_rect.material = texture_rect.material.duplicate()
 	set_stats()
 	connect_signals()
+	
+	texture_rect.config = config
+	texture_rect.stats = stats
 
 ##Undone
 func take_damage(value: float, _target: Node = null) -> void:
