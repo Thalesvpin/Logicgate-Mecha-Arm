@@ -17,6 +17,7 @@ const CANCEL = preload("uid://dmewb6qo64t7g")
 #region SELF ASSIGNED VARIABLES
 var game_board
 var circuit_editor
+var sandbox
 var gates_selector
 var input_manager
 var output_manager

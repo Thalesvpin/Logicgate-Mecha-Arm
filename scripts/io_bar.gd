@@ -16,13 +16,16 @@ func _process(delta: float) -> void:
 	process()
 
 func setup():
+	print('CLEAR antes: ', children)
+	children.clear()
+	print('CLEAR dps: ', children)
 	for child in get_children():
 		if child is Control:
 			if child is Area2D || child.name == 'Spacer':
 				continue
 			child.size_flags_vertical = Control.SIZE_EXPAND
 			children.append(child)
-	
+	print('children ta cheio: ', children)
 	last_position = position
 
 func _get_offset() -> void:

@@ -76,12 +76,14 @@ func precalculate_output():
 func sim_bit(step: int) -> bool:
 	if connected_gate == null or connected_gate.owner == null:
 		return false
-	if connected_gate.owner.owner != null and connected_gate.owner.owner.name.to_lower() == "gameinputmanager":
-		var bit_idx = connected_gate.owner.owner.children.find(connected_gate.owner)
+	var src_root = connected_gate.owner
+	var manager = src_root.get_parent() if src_root != null else null
+	if manager != null and manager.name.to_lower() == "gameinputmanager":
+		var bit_idx = manager.children.find(src_root)
 		return get_bit_from_execution_sequence(Global.circuit_editor.execution_sequence[step], bit_idx)
-	if connected_gate.owner.has_method("get_sim_value"):
-		return connected_gate.owner.get_sim_value()
-	return false
+	if src_root != null and src_root.has_method("get_sim_value"):
+		return src_root.get_sim_value()
+	return connected_gate.is_active
 
 func is_sim_short() -> bool:
 	if connected_gate == null or connected_gate.owner == null:

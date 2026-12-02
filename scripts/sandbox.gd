@@ -23,23 +23,27 @@ var xnor_count: int = 0
 var total_gates_count: int = 0
 
 func _ready() -> void:
+	Global.sandbox = self
 	var inputs = game_input_manager.get_children()
 	var outputs = game_output_manager.get_children()
 	for input in inputs:
 		if input.get_class() == "Control":
 			if input.name == 'Spacer':
 				continue
-			input.get_child(1).new_wire.connect(trace_line)
+			new_wire_connect(input.get_child(1))
 	for output in outputs:
 		if output.get_class() == "Control":
 			if output.name == 'Spacer':
 				continue
-			output.get_child(0).new_wire.connect(trace_line)
+			new_wire_connect(output.get_child(0))
 	EventBus.gate_added_to_sandbox.connect(gate_added)
 	EventBus.gate_removed_from_sandbox.connect(gate_removed)
 
 func _process(_delta: float) -> void:
 	settle_live()
+
+func new_wire_connect(object) -> void:
+	object.new_wire.connect(trace_line)
 
 func settle_live() -> void:
 	var gates := gate_layer.get_children()
@@ -136,6 +140,12 @@ func check_submit_requirements() -> bool:
 			#print('missing requirement at gate ', Gates.Type.keys()[gate.type],'  node: ', gate)
 			return false
 	return true
+
+func set_io_bars(inputs: int, outputs:int) -> void:
+	game_input_manager.terminals = inputs
+	game_output_manager.terminals = outputs
+	game_input_manager.set_inputs()
+	game_output_manager.set_outputs()
 
 func _on_area_2d_mouse_entered() -> void:
 	cursor_in = true

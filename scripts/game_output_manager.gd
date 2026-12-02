@@ -1,10 +1,6 @@
 extends IOBar
 
 @onready var drag_area: Area2D = $DragArea
-@onready var final_output: Control = $FinalOutput
-@onready var final_output_2: Control = $FinalOutput2
-@onready var final_output_3: Control = $FinalOutput3
-@onready var final_output_4: Control = $FinalOutput4
 const GAME_OUTPUT = preload("uid://dpl15hcdqkpwb")
 
 @export var terminals: int = 4
@@ -15,18 +11,31 @@ var connections: Array = []
 func ready() -> void:
 	Global.output_manager = self
 	#output_nodes = [final_output, final_output_2, final_output_3, final_output_4]
-	set_outputs()
+	if !Global.is_tutorial:
+		set_outputs()
 
 func process() -> void:
 	pass
 
 func set_outputs() -> void:
+	reset_outputs()
+	var terminal
 	for i in range(terminals):
-		add_child(GAME_OUTPUT.instantiate())
+		terminal = GAME_OUTPUT.instantiate()
+		output_nodes.append(terminal)
+		add_child(terminal)
+		if !Global.sandbox:
+			await owner.ready
+		Global.sandbox.new_wire_connect(terminal.area_2d)
+	setup()
+
+func reset_outputs() -> void:
 	for child in get_children():
 		if child is Area2D || child.name == 'Spacer':
 			continue
-		output_nodes.append(child)
+		output_nodes.erase(child)
+		remove_child(child)
+		child.queue_free()
 
 func get_output() -> Variant:
 	var result := 0
@@ -88,7 +97,7 @@ func precalculate_preview() -> Array[String]:
 			var changed := false
 			var this_round: Array = []
 			for gate in gates:
-				if gate.has_method("settle_sim") and gate.settle_sim(step):
+				if gate.has_method("settle_sim") && gate.settle_sim(step):
 					changed = true
 					this_round.append(gate)
 			if not changed:
@@ -97,11 +106,11 @@ func precalculate_preview() -> Array[String]:
 			dirty = this_round
 		for gate in gates:
 			if gate.has_method("mark_sim_short"):
-				gate.mark_sim_short(not stable and gate in dirty)
+				gate.mark_sim_short(!stable && gate in dirty)
 		var digits: Array[String] = []
 		for out in output_nodes:
 			var pin = out.get_child(0)
-			if out.connections.is_empty() or pin.connected_gate == null:
+			if out.connections.is_empty():
 				if digits.size() > 0 && digits[digits.size()-1] == '-':
 					digits.append(" ")
 				digits.append("-")

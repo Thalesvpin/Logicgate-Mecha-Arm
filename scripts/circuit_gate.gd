@@ -260,11 +260,15 @@ func _eval_sim(step: int) -> bool:
 		if inp.connected_gate == null:
 			continue
 		var src: Node = inp.connected_gate
-		if src.owner != null and src.owner.owner != null and src.owner.owner.name.to_lower() == "gameinputmanager":
-			var bit_idx = src.owner.owner.children.find(src.owner)
+		var src_root := src.owner
+		var manager := src_root.get_parent() if src_root != null else null
+		if manager != null && manager.name.to_lower() == "gameinputmanager":
+			var bit_idx = manager.children.find(src_root)
 			values.append(get_bit_from_execution_sequence(sequence[step], bit_idx))
-		elif src.owner != null and src.owner.has_method("get_sim_value"):
-			values.append(src.owner.get_sim_value())
+		elif src_root != null && src_root.has_method("get_sim_value"):
+			values.append(src_root.get_sim_value())
+		else:
+			values.append(src.is_active)
 	return apply_gate_logic(values)
 
 func calculate_output() -> bool:

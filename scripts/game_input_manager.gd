@@ -1,10 +1,7 @@
 extends IOBar
 
 @onready var drag_area: Area2D = $DragArea
-@onready var game_input: Control = $GameInput
-@onready var game_input_2: Control = $GameInput2
-@onready var game_input_3: Control = $GameInput3
-@onready var game_input_4: Control = $GameInput4
+
 var inputs: Array
 @export var terminals: int = 4
 const GAME_INPUT = preload("uid://blg1fesb54byg")
@@ -14,22 +11,32 @@ func ready() -> void:
 	#EventBus.submit_circuit.connect(submit)
 	EventBus.pulse.connect(submit)
 	#inputs = [game_input, game_input_2, game_input_3, game_input_4]
-	set_inputs()
+	if !Global.is_tutorial:
+		set_inputs()
 
 func process() -> void:
 	pass
 
 func set_inputs() -> void:
+	reset_inputs()
 	var terminal
 	for i in range(terminals):
 		terminal = GAME_INPUT.instantiate()
 		add_child(terminal)
 		inputs.append(terminal)
-		
-	#for child in get_children():
-		#if child is Area2D || child.name == 'Spacer':
-			#continue
-		#inputs.append(child)
+		if !Global.sandbox:
+			await owner.ready
+		Global.sandbox.new_wire_connect(terminal.area_2d)
+	setup()
+
+func reset_inputs() -> void:
+	for child in get_children():
+		if child is Area2D || child.name == 'Spacer':
+			continue
+		inputs.erase(child)
+		remove_child(child)
+		child.queue_free()
+	
 
 func submit(queue_idx: int) -> void:
 	var value: int = Global.dec_to_bin(Global.circuit_editor.execution_sequence[queue_idx])

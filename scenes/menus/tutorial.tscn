@@ -6,18 +6,11 @@
 [ext_resource type="Script" uid="uid://c8n7m6nfj3t3" path="res://scenes/sections/sand_box/background_grid_shadercontroller.gd" id="4_52gno"]
 [ext_resource type="Script" uid="uid://y6nreclkpn6v" path="res://scripts/sandbox.gd" id="5_b42je"]
 [ext_resource type="Script" uid="uid://bonivj2tilamu" path="res://scripts/game_input_manager.gd" id="6_b42je"]
-[ext_resource type="Script" uid="uid://c3bix3mhn0dht" path="res://scripts/game_input_control.gd" id="7_yf3y8"]
 [ext_resource type="Script" uid="uid://bqns55ri5mqa5" path="res://scripts/circuit_cam.gd" id="8_1ld10"]
-[ext_resource type="Texture2D" uid="uid://bvwjdfco3a1t3" path="res://assets/test.png" id="8_fj64i"]
 [ext_resource type="Script" uid="uid://dkw156yl3b3wx" path="res://scripts/game_output_manager.gd" id="8_pe685"]
-[ext_resource type="PackedScene" uid="uid://dpl15hcdqkpwb" path="res://scenes/sections/sand_box/game_output.tscn" id="9_1ld10"]
 [ext_resource type="Shader" uid="uid://cmehagb3xita0" path="res://shaders/color-postprocess-adjustments.gdshader" id="9_2b7x4"]
-[ext_resource type="Texture2D" uid="uid://cjy6aep0m00wt" path="res://assets/test_dark_small.png" id="9_8xq2b"]
-[ext_resource type="Texture2D" uid="uid://ctmnksayj12gc" path="res://assets/test_dark.png" id="10_11x1s"]
 [ext_resource type="Shader" uid="uid://k5vjj0n722od" path="res://shaders/CRT1.gdshader" id="10_psuc4"]
 [ext_resource type="Texture2D" uid="uid://cpplx5sp6mv0j" path="res://assets/Circuit Wall/tooth.png" id="11_nmf2p"]
-[ext_resource type="Script" uid="uid://0q530hdn8fua" path="res://scripts/game_input.gd" id="11_sy0x2"]
-[ext_resource type="Texture2D" uid="uid://csmvgvmqq0svb" path="res://assets/Red-dot.svg.png" id="12_1twj4"]
 [ext_resource type="Shader" uid="uid://clugnodh13dv8" path="res://shaders/gradientRect_master_shader.gdshader" id="12_mgvw2"]
 [ext_resource type="Script" uid="uid://dj7rummrj4f2e" path="res://scripts/generic_button.gd" id="13_juj1d"]
 [ext_resource type="Texture2D" uid="uid://jsqgr78xx5k" path="res://assets/Circuit Wall/bolthousing.png" id="13_yf3y8"]
@@ -82,7 +75,7 @@ shader_parameter/repulsion_pinch_amount = -2.0
 shader_parameter/repulsion_wave_freq = 5.0
 shader_parameter/hole_punch_radius = 0.0
 shader_parameter/mouse_global_pos = Vector2(-100000, -100000)
-shader_parameter/repulsion_click_sources_v4 = PackedVector4Array(-100000, 522.1615, 0, 0.37163043, -100000, 524.5194, 0, 0.37281382, -100000, 875.85376, 0, 0.37281382, -100000, 956.02405, 0, 0.37189287, -100000, 517.44556, 0, 0.3722952, -100000, 934.8025, 0, 0.37281382, -100000, 1003.183, 0, 0.37281382, -100000, 1022.0465, 0, 0.37270087)
+shader_parameter/repulsion_click_sources_v4 = PackedVector4Array(-100000, 263.45435, 0, 0.37281382, -100000, 582.44434, 0, 0.37202612, -100000, 578.64685, 0, 0.37202618, -100000, 757.1293, 0, 0.37281382, -100000, 517.88684, 0, 0.37281382, -100000, 259.65686, 0, 0.37242568, -100000, 263.45435, 0, 0.37251744, -100000, 1.4268799, 0, 0.36811244)
 shader_parameter/active_click_repulsion_count = 0
 shader_parameter/use_ripple = true
 shader_parameter/ripple_ring_count = 1
@@ -93,7 +86,7 @@ shader_parameter/ripple_decay = 1.0
 shader_parameter/ripple_grid_distortion = 0.0
 shader_parameter/use_ripple_custom_color = true
 shader_parameter/ripple_custom_color = Color(0.3, 1, 0.96500003, 1)
-shader_parameter/ripple_sources_v4 = PackedVector4Array(-100000, 522.1615, 0, 0.30396435, -100000, 524.5194, 0, 0.30280182, -100000, 875.85376, 0, 0.30280182, -100000, 956.02405, 0, 0.30218667, -100000, 517.44556, 0, 0.30246478, -100000, 934.8025, 0, 0.30280182, -100000, 1003.183, 0, 0.30280182, -100000, 1022.0465, 0, 0.3027284)
+shader_parameter/ripple_sources_v4 = PackedVector4Array(-100000, 263.45435, 0, 0.30280182, -100000, 582.44434, 0, 0.30228987, -100000, 578.64685, 0, 0.30228987, -100000, 757.1293, 0, 0.30280182, -100000, 517.88684, 0, 0.3023311, -100000, 259.65686, 0, 0.30235538, -100000, 263.45435, 0, 0.30260918, -100000, 1.4268799, 0, 0.3029575)
 shader_parameter/active_ripple_count = 0
 shader_parameter/main_grid_style = 0
 shader_parameter/main_line_thickness = 0.5
@@ -142,23 +135,6 @@ corner_radius_bottom_left = 15
 metadata/_live_palette_bindings = {
 "bg_color": "7cls6"
 }
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_eofqg"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cnf6d"]
-bg_color = Color(0.20392157, 0.20392157, 0.20392157, 1)
-border_width_left = 2
-border_width_bottom = 2
-border_color = Color(0.3647059, 0.3647059, 0.3647059, 1)
-corner_radius_top_left = 40
-corner_radius_top_right = 40
-metadata/_live_palette_bindings = {
-"bg_color": "7cls6",
-"border_color": "gtatl"
-}
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cqbp4"]
-bg_color = Color(0.11119685, 0.11119684, 0.11119684, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_csqvs"]
 size = Vector2(93, 88)
@@ -1578,164 +1554,6 @@ mouse_filter = 1
 mouse_default_cursor_shape = 6
 theme_override_styles/panel = SubResource("StyleBoxFlat_eofqg")
 
-[node name="GameInput" type="Control" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager" unique_id=1380455050]
-layout_mode = 2
-mouse_filter = 2
-mouse_default_cursor_shape = 6
-script = ExtResource("7_yf3y8")
-
-[node name="TextureButton" type="TextureButton" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput" unique_id=1829391352]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -179.0
-offset_top = -23.0
-offset_right = -80.0
-offset_bottom = 23.0
-grow_horizontal = 0
-grow_vertical = 2
-texture_normal = ExtResource("8_fj64i")
-texture_pressed = ExtResource("9_8xq2b")
-texture_hover = ExtResource("10_11x1s")
-
-[node name="Area2D" type="Area2D" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput" unique_id=1595492650]
-script = ExtResource("11_sy0x2")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/Area2D" unique_id=808901032]
-shape = SubResource("CircleShape2D_eofqg")
-
-[node name="Sprite2D" type="Sprite2D" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/Area2D" unique_id=1791370775]
-scale = Vector2(0.007, 0.007)
-texture = ExtResource("12_1twj4")
-
-[node name="CursorControl" type="Control" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/Area2D" unique_id=1743531236]
-custom_minimum_size = Vector2(20, 20)
-custom_maximum_size = Vector2(20, 20)
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-mouse_default_cursor_shape = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput" unique_id=306301313]
-custom_minimum_size = Vector2(10, 0)
-custom_maximum_size = Vector2(31, -1)
-layout_mode = 0
-offset_left = -45.0
-offset_top = -21.0
-offset_right = -14.0
-offset_bottom = 21.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cnf6d")
-
-[node name="Input" type="Label" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/PanelContainer" unique_id=563311194]
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "0"
-horizontal_alignment = 1
-
-[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/PanelContainer" unique_id=918621021]
-custom_minimum_size = Vector2(45.23, 5.25)
-custom_maximum_size = Vector2(41.995, 8.16)
-layout_mode = 2
-size_flags_vertical = 8
-offset_transform_enabled = true
-offset_transform_position = Vector2(-1.06, 1.645)
-offset_transform_scale = Vector2(1.22, 1)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cqbp4")
-
-[node name="GameInput2" type="Control" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager" unique_id=992473289]
-layout_mode = 2
-mouse_filter = 2
-mouse_default_cursor_shape = 6
-script = ExtResource("7_yf3y8")
-
-[node name="TextureButton" type="TextureButton" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2" unique_id=293115503]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -179.0
-offset_top = -23.0
-offset_right = -80.0
-offset_bottom = 23.0
-grow_horizontal = 0
-grow_vertical = 2
-texture_normal = ExtResource("8_fj64i")
-texture_pressed = ExtResource("9_8xq2b")
-texture_hover = ExtResource("10_11x1s")
-
-[node name="Area2D" type="Area2D" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2" unique_id=2045865330]
-script = ExtResource("11_sy0x2")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2/Area2D" unique_id=972523571]
-shape = SubResource("CircleShape2D_eofqg")
-
-[node name="Sprite2D" type="Sprite2D" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2/Area2D" unique_id=851268588]
-scale = Vector2(0.007, 0.007)
-texture = ExtResource("12_1twj4")
-
-[node name="CursorControl" type="Control" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2/Area2D" unique_id=2074144258]
-custom_minimum_size = Vector2(20, 20)
-custom_maximum_size = Vector2(20, 20)
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-mouse_default_cursor_shape = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2" unique_id=1584208606]
-custom_minimum_size = Vector2(10, 0)
-custom_maximum_size = Vector2(31, -1)
-layout_mode = 0
-offset_left = -45.0
-offset_top = -21.0
-offset_right = -14.0
-offset_bottom = 21.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cnf6d")
-
-[node name="Input" type="Label" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2/PanelContainer" unique_id=1373286715]
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "0"
-horizontal_alignment = 1
-
-[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2/PanelContainer" unique_id=1259365572]
-custom_minimum_size = Vector2(45.23, 5.25)
-custom_maximum_size = Vector2(41.995, 8.16)
-layout_mode = 2
-size_flags_vertical = 8
-offset_transform_enabled = true
-offset_transform_position = Vector2(-1.06, 1.645)
-offset_transform_scale = Vector2(1.22, 1)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cqbp4")
-
 [node name="GameOutputManager" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox" unique_id=1090849083]
 custom_minimum_size = Vector2(0, 400)
 custom_maximum_size = Vector2(-1, 400)
@@ -1768,10 +1586,6 @@ offset_bottom = 158.0
 mouse_filter = 1
 mouse_default_cursor_shape = 6
 theme_override_styles/panel = SubResource("StyleBoxFlat_2b7x4")
-
-[node name="FinalOutput" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameOutputManager" unique_id=704266001 instance=ExtResource("9_1ld10")]
-z_index = 1
-layout_mode = 2
 
 [node name="WireLayer" type="Node2D" parent="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox" unique_id=1908283756]
 position = Vector2(0, 1)
@@ -2595,12 +2409,6 @@ visible = false
 layout_mode = 1
 
 [connection signal="input_event" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/DragArea" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager" method="_on_drag_area_input_event"]
-[connection signal="button_up" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/TextureButton" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/Area2D" method="_on_texture_button_button_up"]
-[connection signal="mouse_entered" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/Area2D" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/Area2D" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/Area2D" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput/Area2D" method="_on_mouse_exited"]
-[connection signal="button_up" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2/TextureButton" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2/Area2D" method="_on_texture_button_button_up"]
-[connection signal="mouse_entered" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2/Area2D" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2/Area2D" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2/Area2D" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameInputManager/GameInput2/Area2D" method="_on_mouse_exited"]
 [connection signal="input_event" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameOutputManager/DragArea" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GameOutputManager" method="_on_drag_area_input_event"]
 [connection signal="child_entered_tree" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/GateLayer" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox" method="_on_gate_layer_child_entered_tree"]
 [connection signal="mouse_entered" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/CircuitCamera/Area2D" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox" method="_on_area_2d_mouse_entered"]
