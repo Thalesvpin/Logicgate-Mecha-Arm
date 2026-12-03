@@ -41,9 +41,9 @@ var rarity: Global.Rarity
 var is_corrupted: bool
 var is_consumable: bool = false
 var uses_amount: int
-
 var is_owned: bool = false
 var is_loaded: bool = false
+var run_once: bool = true
 
 func _ready() -> void:
 	is_loaded = true
@@ -54,8 +54,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if resource && resource._disabled:
 		disable()
+		run_once = true
 	else:
-		enable()
+		if run_once:
+			enable()
+			if !is_owned:
+				activator_btn.disable()
+				activator_btn_compact.disable()
+				activator_btn_small.disable()
+			run_once = false
 
 func load_resource() -> void:
 	type = resource.type
@@ -182,12 +189,14 @@ func activate() -> void:
 			Global.implant_manager.remove_bio_hack(resource)
 
 func disable() -> void:
+	print('implant disabled')
 	modulate = Color('#353535')
 	activator_btn.disable()
 	activator_btn_small.disable()
 	activator_btn_compact.disable()
 
 func enable() -> void:
+	print('implant enabled')
 	modulate = Color('#ffffff')
 	activator_btn.disable(false)
 	activator_btn_small.disable(false)

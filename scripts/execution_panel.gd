@@ -27,6 +27,10 @@ func _process(delta: float) -> void:
 	elif timer > 0:
 		timer -= delta
 	progress_shader.material.set_shader_parameter("progress", timer/hold_run_duration)
+	if Global.can_submit:
+		run_btn.disable(false)
+	else:
+		run_btn.disable()
 
 func submit() -> void:
 	print('submit')

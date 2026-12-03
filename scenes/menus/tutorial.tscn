@@ -76,9 +76,9 @@ shader_parameter/repulsion_swirl_angle = 2.0
 shader_parameter/repulsion_pinch_amount = -2.0
 shader_parameter/repulsion_wave_freq = 5.0
 shader_parameter/hole_punch_radius = 0.0
-shader_parameter/mouse_global_pos = Vector2(968.5094, 490.57007)
-shader_parameter/repulsion_click_sources_v4 = PackedVector4Array(-100000, 427.75452, 0, 0.37281382, 968.5094, 490.57007, 483.37137, 0.61670077, -100000, 203.74939, 0, 0.371158, -100000, 420.68066, 0, 0.3693584, -100000, 951.219, 0, 0.37281382, -100000, 432.47034, 0, 0.37222174, -100000, 408.89087, 0, 0.37205145, -100000, 423.03857, 0, 0.37270087)
-shader_parameter/active_click_repulsion_count = 1
+shader_parameter/mouse_global_pos = Vector2(-100000, -100000)
+shader_parameter/repulsion_click_sources_v4 = PackedVector4Array(-100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0)
+shader_parameter/active_click_repulsion_count = 0
 shader_parameter/use_ripple = true
 shader_parameter/ripple_ring_count = 1
 shader_parameter/ripple_ring_spacing = 20.0
@@ -88,8 +88,8 @@ shader_parameter/ripple_decay = 1.0
 shader_parameter/ripple_grid_distortion = 0.0
 shader_parameter/use_ripple_custom_color = true
 shader_parameter/ripple_custom_color = Color(0.3, 1, 0.96500003, 1)
-shader_parameter/ripple_sources_v4 = PackedVector4Array(-100000, 427.75452, 0, 0.30280182, 968.5094, 490.57007, 386.69904, 0.6792955, -100000, 203.74939, 0, 0.30172545, -100000, 420.68066, 0, 0.30376148, -100000, 951.219, 0, 0.30280182, -100000, 432.47034, 0, 0.30234376, -100000, 408.89087, 0, 0.30230632, -100000, 423.03857, 0, 0.3027284)
-shader_parameter/active_ripple_count = 1
+shader_parameter/ripple_sources_v4 = PackedVector4Array(-100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0)
+shader_parameter/active_ripple_count = 0
 shader_parameter/main_grid_style = 0
 shader_parameter/main_line_thickness = 0.5
 shader_parameter/main_dot_cross_size = 4.0
@@ -2779,8 +2779,8 @@ layout_mode = 1
 [connection signal="mouse_entered" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/CircuitCamera/Area2D" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox" method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/CircuitCamera/Area2D" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox" method="_on_area_2d_mouse_exited"]
 [connection signal="button_down" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" method="_on_button_down"]
-[connection signal="button_up" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="." method="_on_generic_button_button_up"]
 [connection signal="button_up" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="." method="_on_preview_button_up"]
+[connection signal="button_up" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="." method="_on_generic_button_button_up"]
 [connection signal="button_up" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" method="_on_button_up"]
 [connection signal="mouse_entered" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" method="_on_mouse_exited"]

@@ -534,17 +534,6 @@
 				"priority": 4.0
 			},
 			{
-				"text": "botão de \"executar\" tem que ficar \"disabled\" até as condições para executar o circuito serem atendidas",
-				"tags": [
-					"script",
-					"visual",
-					"combate",
-					"T1"
-				],
-				"timestamp": 1796178332.562,
-				"priority": 1.0
-			},
-			{
 				"text": "botão \"fechar jogo / sair para o desktop\" no menu de pausa e no menu principal",
 				"tags": [
 					"script",
@@ -631,28 +620,6 @@
 					"T1"
 				],
 				"timestamp": 1796259117.436,
-				"priority": 1.0
-			},
-			{
-				"text": "add btn de voltar passo no tutorial",
-				"tags": [
-					"script",
-					"tutorial",
-					"T1"
-				],
-				"timestamp": 1796259319.775,
-				"priority": 1.0
-			},
-			{
-				"text": "add texture rect na aba de cima do tutorial da porta NAND",
-				"tags": [
-					"script",
-					"visual",
-					"tutorial",
-					"T1",
-					"T2"
-				],
-				"timestamp": 1796262745.045,
 				"priority": 1.0
 			}
 		]

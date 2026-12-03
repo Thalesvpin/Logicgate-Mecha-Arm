@@ -24,7 +24,7 @@ func set_up() -> void:
 func set_implant() -> void:
 	implant_card.resource = implant
 	implant_card.load_resource()
-	#set_outline_color(self)
+	implant_card.disable()
 	set_outline_color(price_container)
 	set_gradient_color('gradient_texture', Color(LivePalette.RARITY[Global.Rarity.keys()[implant.rarity]]))
 	set_gradient_color('outline_gradient_texture', Color(LivePalette.RARITY[Global.Rarity.keys()[implant.rarity]]))

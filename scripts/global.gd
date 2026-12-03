@@ -51,6 +51,7 @@ var action_duration: float = 1.0
 var is_tutorial: bool = false
 var is_main_menu: bool = true
 var show_hint: bool = false
+var can_submit: bool = false
 #signal _null
 
 #region IMPLANT LISTS
@@ -212,6 +213,10 @@ func _input(event: InputEvent) -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
 		else:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+func _process(delta: float) -> void:
+	if circuit_editor:
+		can_submit = circuit_editor.sandbox.check_submit_requirements()
 
 func pause_game(value: bool = true) -> void:
 	if !Global.is_tutorial && !is_main_menu:
