@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://dq2cljq75mjg4" path="res://resources/implants/effects/disable_implant.tres" id="5_dvqth"]
 [ext_resource type="Script" uid="uid://ub337iqrvjxy" path="res://scripts/classes/implant_effects/copy_modifier.gd" id="6_qdlny"]
 [ext_resource type="Script" uid="uid://bljex6smxx3gr" path="res://scripts/classes/Implant.gd" id="7_0hfd6"]
+[ext_resource type="Texture2D" uid="uid://b6okv4o605ffy" path="res://assets/mod_icon.png" id="8_o66do"]
 
 [sub_resource type="Resource" id="Resource_a0c0t"]
 script = ExtResource("6_qdlny")
@@ -30,6 +31,7 @@ description_corrupted = "Ao mesmo tempo, um outro Bio Hack aleatório é escolhi
 
 > Atualmente desabilitando: ÍMPETO ASSASSINO"
 type = 1
+texture = ExtResource("8_o66do")
 rarity = 3
 corrupted = true
 config = Array[ExtResource("2_o66do")]([SubResource("Resource_6mlmt")])

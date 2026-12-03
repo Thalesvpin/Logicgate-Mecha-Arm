@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cvla25wgnutm8" path="res://scripts/classes/implant_conditions/none.gd" id="3_8tc3u"]
 [ext_resource type="Script" uid="uid://bljex6smxx3gr" path="res://scripts/classes/Implant.gd" id="4_8tc3u"]
 [ext_resource type="Script" uid="uid://bfbbwqg3h5ki8" path="res://scripts/classes/implant_effects/add_crit_damage_percent.gd" id="5_m8p8u"]
+[ext_resource type="Texture2D" uid="uid://b6okv4o605ffy" path="res://assets/mod_icon.png" id="7_01pqv"]
 
 [sub_resource type="Resource" id="Resource_5b6bj"]
 script = ExtResource("3_8tc3u")
@@ -43,6 +44,7 @@ script = ExtResource("4_8tc3u")
 id = 43
 name = "CALIBRAÇÃO FINA"
 description = "o próximo Acerto Crítico do jogador terá um bônus de +30% de bônus de dano. Pode ser ativado até 3 vezes (por padrão)"
+texture = ExtResource("7_01pqv")
 consumable = true
 uses_amount = 3
 config = Array[ExtResource("2_7fyh3")]([SubResource("Resource_gkpi0"), SubResource("Resource_iqd2h")])

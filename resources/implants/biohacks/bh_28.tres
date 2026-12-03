@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://chkj8op6nrwho" path="res://scripts/classes/implant_effects/heal.gd" id="5_l2f23"]
 [ext_resource type="Script" uid="uid://cnxgtur3oxys0" path="res://scripts/classes/implant_effects/self_destruct.gd" id="6_l2f23"]
 [ext_resource type="Script" uid="uid://b26rxx3b5pqoo" path="res://scripts/classes/implant_effects/heal_enemy.gd" id="7_x2fu6"]
+[ext_resource type="Texture2D" uid="uid://b6okv4o605ffy" path="res://assets/mod_icon.png" id="9_6w53x"]
 
 [sub_resource type="Resource" id="Resource_givfa"]
 script = ExtResource("3_3266a")
@@ -42,6 +43,7 @@ name = "EXPERIENTE EM QUASE-MORTE"
 description = "Ao levar um Dano que seria letal, ao invés de morrer, você é Curado em até 60% de sua Vida Máxima, e este Implante é destruído."
 description_corrupted = "Ao mesmo tempo, quem desferiu o ataque que teria sido letal também é Curado, em até 40% de sua Vida Máxima."
 type = 1
+texture = ExtResource("9_6w53x")
 corrupted = true
 config = Array[ExtResource("2_2yyhx")]([SubResource("Resource_em27s")])
 metadata/_custom_type_script = "uid://bljex6smxx3gr"
