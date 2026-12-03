@@ -14,7 +14,7 @@ multiplier = 2.0
 target = 3
 metadata/_custom_type_script = "uid://drkh7n0dptl6c"
 
-[sub_resource type="Resource" id="Resource_tub8o"]
+[sub_resource type="Resource" id="Resource_wxjpu"]
 script = ExtResource("3_2jotn")
 trigger = 4
 effect = Array[ExtResource("4_1t5m7")]([SubResource("Resource_x06xc")])
@@ -29,5 +29,5 @@ description = "toda vez que você leva Dano Próprio, dê o dobro do valor desse
 type = 1
 texture = ExtResource("7_54nxs")
 rarity = 1
-config = Array[ExtResource("3_2jotn")]([SubResource("Resource_tub8o")])
+config = Array[ExtResource("3_2jotn")]([SubResource("Resource_wxjpu")])
 metadata/_custom_type_script = "uid://bljex6smxx3gr"

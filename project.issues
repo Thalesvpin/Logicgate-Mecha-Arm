@@ -600,7 +600,7 @@
 					"T2"
 				],
 				"timestamp": 1796255578.24,
-				"priority": 2.0
+				"priority": 1.0
 			},
 			{
 				"text": "toda vez que entrar numa loja nova, garantir que a tela de upgrade de stats seja a tela ligada, nunca a lista de ações",
@@ -611,6 +611,49 @@
 				],
 				"timestamp": 1796255622.25,
 				"priority": 3.0
+			},
+			{
+				"text": "criar tutorial de batalha (nova cena)",
+				"tags": [
+					"script",
+					"visual",
+					"tutorial",
+					"T1",
+					"T2"
+				],
+				"timestamp": 1796259069.765,
+				"priority": 1.0
+			},
+			{
+				"text": "separar botões de tutorial no menu principal",
+				"tags": [
+					"script",
+					"T1"
+				],
+				"timestamp": 1796259117.436,
+				"priority": 1.0
+			},
+			{
+				"text": "add btn de voltar passo no tutorial",
+				"tags": [
+					"script",
+					"tutorial",
+					"T1"
+				],
+				"timestamp": 1796259319.775,
+				"priority": 1.0
+			},
+			{
+				"text": "add texture rect na aba de cima do tutorial da porta NAND",
+				"tags": [
+					"script",
+					"visual",
+					"tutorial",
+					"T1",
+					"T2"
+				],
+				"timestamp": 1796262745.045,
+				"priority": 1.0
 			}
 		]
 	}

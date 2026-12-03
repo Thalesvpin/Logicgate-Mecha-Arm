@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://46iveynfn7ok" path="res://assets/Circuit Wall/gear3.png" id="21_f1gpp"]
 [ext_resource type="Texture2D" uid="uid://bw17ulr3xtksd" path="res://assets/Circuit Wall/gear5.png" id="22_cnf6d"]
 [ext_resource type="Texture2D" uid="uid://bpiurdfwfej8q" path="res://assets/Circuit Wall/gratecountermask.png" id="23_xjlt6"]
+[ext_resource type="PackedScene" uid="uid://du5nn3tvuuxhx" path="res://scenes/generic_button.tscn" id="27_pe685"]
 [ext_resource type="PackedScene" uid="uid://e736fy4hsxec" path="res://scenes/menus/pause_menu.tscn" id="34_yf3y8"]
 
 [sub_resource type="Gradient" id="Gradient_psau8"]
@@ -74,9 +75,9 @@ shader_parameter/repulsion_swirl_angle = 2.0
 shader_parameter/repulsion_pinch_amount = -2.0
 shader_parameter/repulsion_wave_freq = 5.0
 shader_parameter/hole_punch_radius = 0.0
-shader_parameter/mouse_global_pos = Vector2(-100000, -100000)
-shader_parameter/repulsion_click_sources_v4 = PackedVector4Array(-100000, 0, 0, 0, -100000, 106, 0, 0.36836207, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0)
-shader_parameter/active_click_repulsion_count = 0
+shader_parameter/mouse_global_pos = Vector2(856.39636, 414.68268)
+shader_parameter/repulsion_click_sources_v4 = PackedVector4Array(-100000, 122.29712, 0, 0.3726245, -100000, 134.08691, 0, 0.37281382, -100000, 372.23962, 0, 0.36945495, -100000, 162.38226, 0, 0.37179846, -100000, 63.34845, 0, 0.37270087, 856.39636, 414.68268, 443.8117, 0.64158624, -100000, 136.44482, 0, 0.37241957, -100000, 124.65515, 0, 0.37263864)
+shader_parameter/active_click_repulsion_count = 1
 shader_parameter/use_ripple = true
 shader_parameter/ripple_ring_count = 1
 shader_parameter/ripple_ring_spacing = 20.0
@@ -86,8 +87,8 @@ shader_parameter/ripple_decay = 1.0
 shader_parameter/ripple_grid_distortion = 0.0
 shader_parameter/use_ripple_custom_color = true
 shader_parameter/ripple_custom_color = Color(0.3, 1, 0.96500003, 1)
-shader_parameter/ripple_sources_v4 = PackedVector4Array(-100000, 0, 0, 0, -100000, 106, 0, 0.30224562, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0, -100000, 0, 0, 0)
-shader_parameter/active_ripple_count = 0
+shader_parameter/ripple_sources_v4 = PackedVector4Array(-100000, 122.29712, 0, 0.3026788, -100000, 134.08691, 0, 0.30280182, -100000, 372.23962, 0, 0.30323404, -100000, 162.38226, 0, 0.30214185, -100000, 63.34845, 0, 0.3027284, 856.39636, 414.68268, 355.0514, 0.7011374, -100000, 136.44482, 0, 0.3024768, -100000, 124.65515, 0, 0.30255416)
+shader_parameter/active_ripple_count = 1
 shader_parameter/main_grid_style = 0
 shader_parameter/main_line_thickness = 0.5
 shader_parameter/main_dot_cross_size = 4.0
@@ -1434,6 +1435,9 @@ stacked_shadow_1/offset = Vector2(2, 2)
 stacked_shadow_1/color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 stacked_shadow_1/outline_size = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cqbp4"]
+bg_color = Color(0, 0, 0, 1)
+
 [node name="Tutorial" type="Control" unique_id=165978210]
 layout_mode = 3
 anchors_preset = 15
@@ -2101,14 +2105,19 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
-text = "Vamos começar com o básico! Essa é sua bancada para montar circuitos. Nela, podemos ver a Barra de Inputs à esquerda e a Barra de Outputs à direita.[br]Para submeter um circuito, todos os terminais da Barra de Inputs e da Barra de Outputs devem ter alguma conexão."
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ObjectiveLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer" unique_id=1607630335]
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer" unique_id=785255482]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer/HBoxContainer" unique_id=1192546528]
+layout_mode = 2
+
+[node name="ObjectiveLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1607630335]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_font_sizes/normal_font_size = 32
@@ -2118,6 +2127,26 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1058435434]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer/HBoxContainer" unique_id=1823782837]
+layout_mode = 2
+
+[node name="ObjectiveLabel2" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=63642992]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Concecte os terminais para seguir"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/ObjectivePanel/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1274209967]
+layout_mode = 2
 
 [node name="GateLogicPanel" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=733277650]
 custom_minimum_size = Vector2(0, 91.125)
@@ -2135,11 +2164,11 @@ offset_transform_visual_only = false
 theme_override_styles/panel = SubResource("StyleBoxFlat_073l1")
 
 [node name="GateLogicLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/GateLogicPanel" unique_id=920117434]
-custom_maximum_size = Vector2(1000, -1)
+custom_maximum_size = Vector2(1150, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/normal_font_size = 32
-text = "Esta é uma porta do tipo AND. Ela entrega saída 1 somente quando todas as suas entradas são 1. Se qualquer entrada for 0, a saída será 0."
+text = "Para conectar os inputs com os outputs, clique e segure em um dos terminais para pega-lo e arraste até o output desejado para criar uma conexão. Conecte todos os inputs e outputs para prosseguir."
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
@@ -2403,6 +2432,71 @@ text = "ATIVAR"
 label_settings = SubResource("LabelSettings_eoch2")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Wellcome" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=437726209]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 257.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cqbp4")
+
+[node name="WellcomeLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Wellcome" unique_id=341743009]
+custom_minimum_size = Vector2(275.805, 0)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Vamos começar com o básico! Essa é sua bancada para montar circuitos. Nela, podemos ver a Barra de Inputs à esquerda e a Barra de Outputs à direita.[br]Para submeter um circuito, todos os terminais da Barra de Inputs e da Barra de Outputs devem ter alguma conexão."
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Finish" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=14830571]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -126.5
+offset_right = 0.5
+offset_bottom = 126.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/Finish" unique_id=581482410]
+layout_mode = 2
+
+[node name="FinishLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Finish/VBoxContainer" unique_id=1682822096]
+custom_minimum_size = Vector2(275.805, 0)
+layout_mode = 2
+bbcode_enabled = true
+text = "PARABENS! Voltar para menu ou seguir para tutorial de batalha?"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control/Finish/VBoxContainer" unique_id=1246973596]
+layout_mode = 2
+theme_override_constants/separation = 141
+
+[node name="GenericButton" parent="SubViewportContainer/SubViewport/Control/Finish/VBoxContainer/HBoxContainer" unique_id=1797500818 instance=ExtResource("27_pe685")]
+custom_minimum_size = Vector2(140, 70)
+custom_maximum_size = Vector2(140, 70)
+layout_mode = 2
+
+[node name="GenericButton2" parent="SubViewportContainer/SubViewport/Control/Finish/VBoxContainer/HBoxContainer" unique_id=854789526 instance=ExtResource("27_pe685")]
+custom_minimum_size = Vector2(140, 70)
+custom_maximum_size = Vector2(140, 70)
+layout_mode = 2
 
 [node name="PauseMenu" parent="." unique_id=1725882964 instance=ExtResource("34_yf3y8")]
 visible = false
