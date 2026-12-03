@@ -367,7 +367,7 @@ shader_parameter/slope_light_intensity = 0.7030000333925
 shader_parameter/slope_light_corner_fade = 1.0
 shader_parameter/slope_light_tint = Color(1, 0.9166666, 0, 1)
 shader_parameter/enable_mouse_light = true
-shader_parameter/mouse_position = Vector2(258.1671, -88.19684)
+shader_parameter/mouse_position = Vector2(2072.4155, -576.05975)
 shader_parameter/inactive_mouse_light_color = Color(1, 0.85, 0, 1)
 shader_parameter/inactive_mouse_light_intensity = 0.13200000627
 shader_parameter/inactive_mouse_light_range = 350.00001615
@@ -384,19 +384,14 @@ shader_parameter/global_vibrance = 0.0
 shader_parameter/global_hue_shift = 0.0
 shader_parameter/light_bleed_overflow = 1.0
 
-[node name="MainMenu" type="CenterContainer" unique_id=771463273]
+[node name="MainMenu" type="PanelContainer" unique_id=251863263]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -33.0
-offset_top = -1.0
-offset_right = -33.0
-offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-use_top_left = true
 script = ExtResource("1_l6cm7")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1520924831]
@@ -440,11 +435,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Editar semente"
 
-[node name="Tutorial" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=196296836]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Tutorial"
-
 [node name="SeedContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=429592029]
 visible = false
 layout_mode = 2
@@ -458,6 +448,11 @@ theme_override_font_sizes/font_size = 32
 layout_mode = 2
 icon = ExtResource("2_ovrgc")
 
+[node name="Tutorial" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=196296836]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Tutorial"
+
 [node name="DebugColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1422442231]
 visible = false
 offset_left = 155.0
@@ -466,7 +461,8 @@ offset_right = 630.0
 offset_bottom = 428.0
 color = Color(0.20963871, 0.45288533, 0.3940587, 1)
 
-[node name="Button" type="Button" parent="CanvasLayer" unique_id=1160187860]
+[node name="BacklitButton Shader Test (DO NOT DELETE)" type="Button" parent="CanvasLayer" unique_id=1160187860]
+visible = false
 material = SubResource("ShaderMaterial_eetg5")
 offset_left = 234.0
 offset_top = 203.0
@@ -475,7 +471,7 @@ offset_bottom = 377.0
 script = ExtResource("4_6bivr")
 enable_interactive_mouse_light = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Button" unique_id=268755702]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/BacklitButton Shader Test (DO NOT DELETE)" unique_id=268755702]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -492,5 +488,5 @@ vertical_alignment = 1
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/AddSeed" to="." method="_on_add_seed_pressed"]
-[connection signal="button_up" from="CanvasLayer/VBoxContainer/Tutorial" to="." method="_on_tutorial_button_up"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/SeedContainer/SubmitSeed" to="." method="_on_submit_seed_pressed"]
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Tutorial" to="." method="_on_tutorial_button_up"]
