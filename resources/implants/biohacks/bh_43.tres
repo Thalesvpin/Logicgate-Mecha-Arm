@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cvla25wgnutm8" path="res://scripts/classes/implant_conditions/none.gd" id="2_evp36"]
 [ext_resource type="Script" uid="uid://bkcbldakg52tc" path="res://scripts/classes/ImplantExecutionConfig.gd" id="3_b7xv8"]
 [ext_resource type="Script" uid="uid://b5isfynyfgm5c" path="res://scripts/classes/implant_effects/effects_base.gd" id="4_hxh16"]
-[ext_resource type="Script" uid="uid://ql81w5bk35og" path="res://scripts/classes/implant_effects/add_damage_flat.gd" id="5_250ge"]
+[ext_resource type="Script" uid="uid://biswuy47k6e35" path="res://scripts/classes/implant_effects/add_damage_percent.gd" id="5_yrln5"]
 [ext_resource type="Script" uid="uid://bljex6smxx3gr" path="res://scripts/classes/Implant.gd" id="6_3l2qc"]
 [ext_resource type="Texture2D" uid="uid://b6okv4o605ffy" path="res://assets/mod_icon.png" id="7_7amj5"]
 
@@ -12,15 +12,15 @@
 script = ExtResource("2_evp36")
 metadata/_custom_type_script = "uid://cvla25wgnutm8"
 
-[sub_resource type="Resource" id="Resource_egofx"]
-script = ExtResource("5_250ge")
-amount = 50.0
-metadata/_custom_type_script = "uid://ql81w5bk35og"
+[sub_resource type="Resource" id="Resource_a7lv4"]
+script = ExtResource("5_yrln5")
+amount = 20.0
+metadata/_custom_type_script = "uid://biswuy47k6e35"
 
 [sub_resource type="Resource" id="Resource_4tkvt"]
 script = ExtResource("3_b7xv8")
 trigger = 13
-effect = Array[ExtResource("4_hxh16")]([SubResource("Resource_egofx")])
+effect = Array[ExtResource("4_hxh16")]([SubResource("Resource_a7lv4")])
 conditions = Array[ExtResource("1_vqq33")]([SubResource("Resource_3p6hg")])
 metadata/_custom_type_script = "uid://bkcbldakg52tc"
 
@@ -28,7 +28,9 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("6_3l2qc")
 id = 43
 name = "FIBRA MUSCULAR DENSA"
-description = "+50 de Dano Base."
+description = "Enquanto este Implante estiver em seu Inventário, seu Dano Base é aumentado em +20% de seu Valor.
+
+> Valor adicional atual: +30 Pontos de Dano Base."
 type = 1
 texture = ExtResource("7_7amj5")
 config = Array[ExtResource("3_b7xv8")]([SubResource("Resource_4tkvt")])

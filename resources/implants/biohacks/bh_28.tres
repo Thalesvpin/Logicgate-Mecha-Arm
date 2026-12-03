@@ -16,7 +16,6 @@ metadata/_custom_type_script = "uid://cvla25wgnutm8"
 [sub_resource type="Resource" id="Resource_jrcmg"]
 script = ExtResource("5_l2f23")
 amount = 60.0
-mode = 1
 metadata/_custom_type_script = "uid://chkj8op6nrwho"
 
 [sub_resource type="Resource" id="Resource_bl63h"]
@@ -40,8 +39,8 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("4_6n4lp")
 id = 28
 name = "EXPERIENTE EM QUASE-MORTE"
-description = "caso o jogador tenha este Modifier em seu Inventário no momento em que levar um Dano que seria letal, ao invés de morrer, o jogador é Curado em até 60% de sua Vida Máxima, e este Modifier é destruído"
-description_corrupted = "Ao mesmo tempo, quem desferiu o ataque que teria sido letal também é Curado, em até 40% de sua Vida Máxima"
+description = "Ao levar um Dano que seria letal, ao invés de morrer, você é Curado em até 60% de sua Vida Máxima, e este Implante é destruído."
+description_corrupted = "Ao mesmo tempo, quem desferiu o ataque que teria sido letal também é Curado, em até 40% de sua Vida Máxima."
 type = 1
 corrupted = true
 config = Array[ExtResource("2_2yyhx")]([SubResource("Resource_em27s")])
