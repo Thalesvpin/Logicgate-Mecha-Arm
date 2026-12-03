@@ -14,6 +14,7 @@ metadata/_custom_type_script = "uid://cvla25wgnutm8"
 
 [sub_resource type="Resource" id="Resource_l6bjy"]
 script = ExtResource("5_k6w22")
+amount = 30.0
 metadata/_custom_type_script = "uid://chkj8op6nrwho"
 
 [sub_resource type="Resource" id="Resource_hl8f5"]
@@ -26,10 +27,12 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("6_o2vu1")
 id = 7
 name = "PRIMEIROS SOCORROS"
-description = "quando ativado, este Modifier cura 20 pontos de Vida"
+description = "Quando ativado, este Implante Cura 30% da sua Vida, instantaneamente.
+
+> Valor atual: + 300 Pontos de Vida por ativação."
 type = 1
 texture = ExtResource("7_w6ext")
 consumable = true
-uses_amount = 2
+uses_amount = 3
 config = Array[ExtResource("3_ni68n")]([SubResource("Resource_hl8f5")])
 metadata/_custom_type_script = "uid://bljex6smxx3gr"

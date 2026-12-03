@@ -25,7 +25,9 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("6_cs722")
 id = 1
 name = "ESPELHO DE DOR"
-description = "toda vez que você leva Dano Próprio, dê o dobro do valor desse Dano em um inimigo vivo aleatório. O valor padrão da Ação de Dano Próprio é o mesmo do Dano do Ataque comum."
+description = "Toda vez que a ação de Dano Próprio é executada, o dobro do Valor desse Dano é aplicado a um Inimigo vivo aleatório.
+
+> O Valor do Dano Próprio é o mesmo Valor do seu Dano Base: 150"
 type = 1
 texture = ExtResource("7_54nxs")
 rarity = 1
