@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bljex6smxx3gr" path="res://scripts/classes/Implant.gd" id="4_1hrua"]
 [ext_resource type="Script" uid="uid://bih58ndmso5b6" path="res://scripts/classes/implant_conditions/times_can_happen.gd" id="4_nu3wg"]
 [ext_resource type="Script" uid="uid://cv8hcf7ki7b8t" path="res://scripts/classes/implant_effects/undone/skip_enemy_turn.gd" id="6_j05rw"]
+[ext_resource type="Texture2D" uid="uid://b6okv4o605ffy" path="res://assets/mod_icon.png" id="8_uiqim"]
 
 [sub_resource type="Resource" id="Resource_nu3wg"]
 script = ExtResource("3_btndn")
@@ -34,5 +35,6 @@ script = ExtResource("4_1hrua")
 id = 47
 name = "PULSO ELETROMAGNÉTICO"
 description = "quando o último Escudo do jogador quebra, todos os inimigos perdem seu próximo Turno, efetivamente “perdendo a vez”. Só acontece uma vez por Batalha"
+texture = ExtResource("8_uiqim")
 config = Array[ExtResource("2_btndn")]([SubResource("Resource_8e6ev")])
 metadata/_custom_type_script = "uid://bljex6smxx3gr"

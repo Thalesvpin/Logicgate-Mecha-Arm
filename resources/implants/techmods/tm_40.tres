@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dagde3p4bjbpd" path="res://scripts/classes/implant_conditions/player_turn.gd" id="3_nfrs8"]
 [ext_resource type="Script" uid="uid://bljex6smxx3gr" path="res://scripts/classes/Implant.gd" id="4_8xuaa"]
 [ext_resource type="Resource" uid="uid://bsxrkg20i5qmk" path="res://resources/implants/effects/charge_heavy_attack.tres" id="4_sxsx0"]
+[ext_resource type="Texture2D" uid="uid://b6okv4o605ffy" path="res://assets/mod_icon.png" id="7_umhab"]
 
 [sub_resource type="Resource" id="Resource_o0ouf"]
 script = ExtResource("3_nfrs8")
@@ -23,6 +24,7 @@ script = ExtResource("4_8xuaa")
 id = 40
 name = "CARREGAMENTO EM BACKGROUND"
 description = "a Carga do Ataque Carregado é passivamente carregada aos poucos, +25% a cada Turno, podendo chegar a 100% da Carga, fazendo com que o jogador não tenha que executar a Ação de Carregar o Ataque Carregado manualmente durante o combate"
+texture = ExtResource("7_umhab")
 rarity = 1
 config = Array[ExtResource("2_sxsx0")]([SubResource("Resource_dkfwg")])
 metadata/_custom_type_script = "uid://bljex6smxx3gr"
