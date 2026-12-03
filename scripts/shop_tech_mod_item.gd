@@ -15,6 +15,14 @@ var rarity: Global.Rarity
 func _ready() -> void:
 	set_up()
 
+func _process(delta: float) -> void:
+	if Global.run_stats.player_stats[Stats.List.CURRENT_MONEY] < price:
+		buy_btn.disable()
+	elif Global.implant_manager.active_tech_mods.size() >= 5:
+		buy_btn.disable()
+	else:
+		buy_btn.disable(false)
+
 func set_up() -> void:
 	show()
 	set_implant()

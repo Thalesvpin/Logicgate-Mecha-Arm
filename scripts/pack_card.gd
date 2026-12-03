@@ -6,6 +6,7 @@ class_name Pack
 @onready var name_label: RichTextLabel = $MarginContainer/VBoxContainer/Name
 @onready var background: PanelContainer = $Background
 @onready var icon_holder: PanelContainer = $MarginContainer/VBoxContainer/IconHolder
+@onready var buy_btn: Button = $MarginContainer/VBoxContainer/BuyBtn
 const PACK_BACKGROUND_TEMPLATE = "uid://baptggk6ejtp7"
 const PACK_ICON_TEMPLATE = "uid://0ysjvolv0vqk"
 @export var packs_price: Dictionary[Type, int]
@@ -26,11 +27,18 @@ var drawn: Array[Implant]
 var type: Type
 var bg_shader: ShaderMaterial
 var pack_info: Dictionary[String, Variant]
+var loaded: bool = false
 
 func _ready() -> void:
-	#bg_shader = background.material.duplicate() as ShaderMaterial
-	#background.material = bg_shader
-	pass
+	loaded = true
+
+func _process(delta: float) -> void:
+	if !loaded || !buy_btn:
+		return
+	if Global.run_stats.player_stats[Stats.List.CURRENT_MONEY] < price:
+		buy_btn.disable()
+	else:
+		buy_btn.disable(false)
 
 func reset_items() -> void:
 	drawn.clear()

@@ -40,3 +40,9 @@ func _on_tutorial_button_up() -> void:
 	Global.is_tutorial = true
 	Global.is_main_menu = false
 	get_tree().change_scene_to_file(TUTORIAL)
+
+func _on_tutorial_combat_button_up() -> void:
+	pass # Replace with function body.
+
+func _on_quit_game_button_up() -> void:
+	get_tree().quit()

@@ -5,16 +5,27 @@ extends PanelContainer
 @onready var implant_card: PanelContainer = $MarginContainer/VBoxContainer/ImplantCard
 @onready var implant_type_animated: PanelContainer = $MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/ImplantTypeAnimated
 @onready var implant_type_label: RichTextLabel = $MarginContainer/VBoxContainer/ImplantTypeLabel
+@onready var choose_btn: Button = $MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/ChooseBtn
 
 const ICON_MINI_BIOHACKS = preload("uid://byrpiwaihcjtv")
 const ICON_MINI_TECHMODS = preload("uid://s0uva87wtgws")
 
 var rarity: Global.Rarity
+var implant_local: Implant
 
 func _ready() -> void:
 	pass
 
+func _process(delta: float) -> void:
+	if implant_local.type == Implant.Type.TECH_MOD && Global.implant_manager.active_tech_mods.size() >= 5:
+		choose_btn.disable()
+	elif implant_local.type == Implant.Type.BIO_HACK && Global.implant_manager.active_bio_hacks.size() >= 5:
+		choose_btn.disable()
+	else:
+		choose_btn.disable(false)
+
 func load_implant(implant: Implant) -> void:
+	implant_local = implant
 	set_rarity(implant.rarity)
 	implant_card.resource = implant
 	implant_card.load_resource()

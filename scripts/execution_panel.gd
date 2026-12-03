@@ -91,9 +91,11 @@ func stop_timer() -> void:
 
 func lock_submit() -> void:
 	run_btn.disabled = true
+	run_btn.disable()
 
 func unlock_submit() -> void:
 	run_btn.disabled = false
+	run_btn.disable(false)
 
 func turn_on_light(idx: int) -> void:
 	light_1.find_child('LightOff').show()
@@ -116,7 +118,7 @@ func turn_on_light(idx: int) -> void:
 			pass
 
 func _on_run_btn_button_down() -> void:
-	if Global.circuit_editor.sandbox.check_submit_requirements():
+	if !run_btn.disabled && Global.circuit_editor.sandbox.check_submit_requirements():
 		start_timer()
 
 func _on_run_btn_button_up() -> void:

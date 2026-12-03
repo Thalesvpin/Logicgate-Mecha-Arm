@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://civgdkgas7cut" path="res://scripts/pause_menu.gd" id="1_7unhi"]
 [ext_resource type="PackedScene" uid="uid://du5nn3tvuuxhx" path="res://scenes/generic_button.tscn" id="2_2wrho"]
-[ext_resource type="Texture2D" uid="uid://bb84g5o4b08f3" path="res://assets/activator.png" id="2_gsnt3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a7lv4"]
 bg_color = Color(0, 0, 0, 0.5176471)
@@ -66,29 +65,10 @@ custom_minimum_size = Vector2(104, 37)
 custom_maximum_size = Vector2(104, 37)
 layout_mode = 2
 
-[node name="ContinueBtn2" type="TextureButton" parent="Background/VBoxContainer/VBoxContainer" unique_id=1505107572]
-visible = false
+[node name="QuitGame" parent="Background/VBoxContainer/VBoxContainer" unique_id=91473862 instance=ExtResource("2_2wrho")]
+custom_minimum_size = Vector2(104, 37)
+custom_maximum_size = Vector2(104, 37)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-tooltip_text = "Continar partida"
-texture_normal = ExtResource("2_gsnt3")
-
-[node name="CopySeed2" type="TextureButton" parent="Background/VBoxContainer/VBoxContainer" unique_id=1497742757]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-tooltip_text = "Copiar Semente da Partida"
-texture_normal = ExtResource("2_gsnt3")
-
-[node name="MainMenu2" type="TextureButton" parent="Background/VBoxContainer/VBoxContainer" unique_id=1363683987]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-tooltip_text = "Voltar para o Menu"
-texture_normal = ExtResource("2_gsnt3")
 
 [node name="ConfirmMainMenu" type="PanelContainer" parent="." unique_id=1848116988]
 visible = false
@@ -97,3 +77,4 @@ layout_mode = 2
 [connection signal="button_up" from="Background/VBoxContainer/VBoxContainer/ContinueBtn" to="." method="_on_continue_btn_button_up"]
 [connection signal="button_up" from="Background/VBoxContainer/VBoxContainer/CopySeed" to="." method="_on_copy_seed_button_up"]
 [connection signal="button_up" from="Background/VBoxContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_button_up"]
+[connection signal="button_up" from="Background/VBoxContainer/VBoxContainer/QuitGame" to="." method="_on_quit_game_button_up"]
