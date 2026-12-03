@@ -1,11 +1,13 @@
 extends PanelContainer
 
-@onready var name_label: RichTextLabel = $Name
-@onready var price: RichTextLabel = $Price
-@onready var options: RichTextLabel = $Options
-@onready var choices: RichTextLabel = $Choices
-@onready var content: RichTextLabel = $Content
-@onready var extra_tags: RichTextLabel = $ExtraTags
+@onready var name_label: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/Name
+@onready var price: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/Price
+@onready var options: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/Options
+@onready var choices: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/Choices
+@onready var content: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/Content
+@onready var extra_tags: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/ExtraTags
+
+
 
 var pack: Dictionary[String, Variant]
 var type: Pack.Type
