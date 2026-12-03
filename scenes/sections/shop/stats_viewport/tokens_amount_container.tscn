@@ -455,7 +455,7 @@ autowrap_mode = 2
 [node name="CurrentValue" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1186933452) index="0" unique_id=42870293]
 offset_transform_enabled = true
 theme_override_fonts/font = SubResource("FontVariation_a7lv4")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 28
 text = "20"
 
 [node name="ElementButton" parent="MarginContainer/HBoxContainer" index="1" unique_id=1237199004]
