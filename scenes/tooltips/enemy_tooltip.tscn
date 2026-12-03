@@ -1,58 +1,545 @@
 [gd_scene format=3 uid="uid://jta7nyk7ff3f"]
 
 [ext_resource type="Script" uid="uid://cjhrvpwfrymeu" path="res://scenes/tooltips/enemy_tooltip.gd" id="1_vmmby"]
+[ext_resource type="Shader" uid="uid://clugnodh13dv8" path="res://shaders/gradientRect_master_shader.gdshader" id="2_7byh2"]
+
+[sub_resource type="Gradient" id="Gradient_btdbl"]
+colors = PackedColorArray(0, 0, 0, 1, 0.27, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_albtw"]
+gradient = SubResource("Gradient_btdbl")
+
+[sub_resource type="Gradient" id="Gradient_b6m5p"]
+colors = PackedColorArray(0.51718444, 0.5171845, 0.51718444, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mnr6o"]
+gradient = SubResource("Gradient_b6m5p")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p6ndb"]
+shader = ExtResource("2_7byh2")
+shader_parameter/gradient_texture = SubResource("GradientTexture1D_albtw")
+shader_parameter/gradient_type = 0
+shader_parameter/square_corner_blend = 0.0
+shader_parameter/gradient_rotation_degrees = 0.0
+shader_parameter/gradient_scale = 1.0
+shader_parameter/gradient_smoothing = 0.5
+shader_parameter/gradient_offset = 0.0
+shader_parameter/repeat_gradient = false
+shader_parameter/enable_pulsation = false
+shader_parameter/animation_speed = 1.0
+shader_parameter/pulse_spatial_frequency = 0.0
+shader_parameter/pulse_min_offset = -0.5
+shader_parameter/pulse_max_offset = 0.5
+shader_parameter/distortion_strength = 0.0
+shader_parameter/distortion_speed = Vector2(0.1, 0.1)
+shader_parameter/base_color_steps = 0.0
+shader_parameter/base_color_brightness = 0.0
+shader_parameter/base_color_contrast = 1.0
+shader_parameter/base_color_saturation = 1.0
+shader_parameter/base_color_hue_shift_speed = 0.0
+shader_parameter/enable_overlay = false
+shader_parameter/overlay_blend_mode = 0
+shader_parameter/overlay_ignore_base_distortion = true
+shader_parameter/overlay_ignore_base_color_grading = false
+shader_parameter/overlay_gradient_type = 2
+shader_parameter/overlay_gradient_rotation_degrees = 0.0
+shader_parameter/overlay_gradient_scale = 1.0
+shader_parameter/overlay_gradient_smoothing = 0.5
+shader_parameter/overlay_gradient_offset = 0.0
+shader_parameter/overlay_repeat_gradient = false
+shader_parameter/overlay_enable_pulsation = false
+shader_parameter/overlay_animation_speed = 1.0
+shader_parameter/overlay_pulse_spatial_frequency = 0.0
+shader_parameter/overlay_pulse_min_offset = -0.5
+shader_parameter/overlay_pulse_max_offset = 0.5
+shader_parameter/enable_overlay_opacity = false
+shader_parameter/overlay_opacity_type = 2
+shader_parameter/overlay_opacity_rotation_degrees = 0.0
+shader_parameter/overlay_opacity_scale = 1.0
+shader_parameter/overlay_opacity_smoothing = 0.5
+shader_parameter/overlay_opacity_offset = 0.0
+shader_parameter/overlay_opacity_repeat = false
+shader_parameter/overlay_opacity_enable_pulsation = false
+shader_parameter/overlay_opacity_animation_speed = 1.0
+shader_parameter/overlay_opacity_pulse_spatial_frequency = 0.0
+shader_parameter/overlay_opacity_pulse_min_offset = -0.5
+shader_parameter/overlay_opacity_pulse_max_offset = 0.5
+shader_parameter/corner_radii = Vector4(0, 0, 0, 0)
+shader_parameter/use_beveled_corners = false
+shader_parameter/enable_independent_beveled_corners = false
+shader_parameter/independent_beveled_corners = 0
+shader_parameter/enable_outline = true
+shader_parameter/outline_ignore_base_distortion = true
+shader_parameter/outline_ignore_base_color_grading = true
+shader_parameter/outline_width = 3.0000001425
+shader_parameter/outline_blur = 0.0
+shader_parameter/outline_sharpness = 0.5
+shader_parameter/outline_path_seam_offset = 0.0
+shader_parameter/outline_gradient_texture = SubResource("GradientTexture1D_mnr6o")
+shader_parameter/outline_gradient_type = 1
+shader_parameter/outline_edge_corner_smoothing = 0.0
+shader_parameter/outline_gradient_rotation_degrees = 0.0
+shader_parameter/outline_gradient_scale = 1.0
+shader_parameter/outline_gradient_smoothing = 0.5
+shader_parameter/outline_gradient_offset = 0.0
+shader_parameter/outline_repeat_gradient = false
+shader_parameter/use_path_lut = false
+shader_parameter/enable_wobble = false
+shader_parameter/outline_wobble_amplitude = 0.0
+shader_parameter/outline_wobble_frequency = 10.0
+shader_parameter/outline_wobble_speed = 1.0
+shader_parameter/enable_dash = false
+shader_parameter/outline_dash_style = 0
+shader_parameter/outline_pattern = 0
+shader_parameter/outline_dash_count = 25.0000011875
+shader_parameter/outline_dash_speed = 0.5810005025975009
+shader_parameter/outline_fade_angle = 0.0
+shader_parameter/outline_fade_intensity = 0.0
+shader_parameter/outline_enable_pulsation = false
+shader_parameter/outline_animation_speed = 1.0
+shader_parameter/outline_pulse_spatial_frequency = 0.0
+shader_parameter/outline_pulse_min_offset = -0.5
+shader_parameter/outline_pulse_max_offset = 0.5
+shader_parameter/outline_enable_shine = false
+shader_parameter/outline_shine_style = 1
+shader_parameter/outline_shine_half_sweep = false
+shader_parameter/outline_shine_color = Color(1, 1, 1, 1)
+shader_parameter/outline_shine_intensity = 1.0
+shader_parameter/outline_shine_speed = 1.0
+shader_parameter/outline_shine_delay = 2.0
+shader_parameter/outline_shine_width = 0.15
+shader_parameter/outline_shine_softness = 0.5
+shader_parameter/outline_shine_angle = 45.0
+shader_parameter/outline_shine_reverse = false
+shader_parameter/outline_enable_shine_2 = false
+shader_parameter/outline_shine_2_style = 1
+shader_parameter/outline_shine_2_half_sweep = false
+shader_parameter/outline_shine_2_color = Color(1, 1, 1, 1)
+shader_parameter/outline_shine_2_intensity = 1.0
+shader_parameter/outline_shine_2_speed = 1.0
+shader_parameter/outline_shine_2_delay = 2.0
+shader_parameter/outline_shine_2_width = 0.15
+shader_parameter/outline_shine_2_softness = 0.5
+shader_parameter/outline_shine_2_angle = 135.0
+shader_parameter/outline_shine_2_reverse = false
+shader_parameter/outline_color_steps = 0.0
+shader_parameter/outline_color_brightness = 0.0
+shader_parameter/outline_color_contrast = 1.0
+shader_parameter/outline_color_saturation = 1.0
+shader_parameter/outline_color_hue_shift_speed = 0.0
+shader_parameter/enable_scanlines = false
+shader_parameter/scanline_base_only = false
+shader_parameter/scanline_blend_mode = 0
+shader_parameter/scanline_color = Color(0, 0, 0, 1)
+shader_parameter/scanline_density = 0.0
+shader_parameter/scanline_thickness = 0.5
+shader_parameter/scanline_softness = 1.0
+shader_parameter/scanline_rotation = 0.0
+shader_parameter/scanline_offset = 0.0
+shader_parameter/scanline_speed = 0.0
+shader_parameter/scanline_curvature = 0.0
+shader_parameter/scanline_flicker_speed = 0.0
+shader_parameter/scanline_flicker_intensity = 0.0
+shader_parameter/scanline_use_gradient = false
+shader_parameter/scanline_gradient_type = 0
+shader_parameter/scanline_gradient_rotation_degrees = 0.0
+shader_parameter/scanline_gradient_scale = 1.0
+shader_parameter/scanline_gradient_smoothing = 0.5
+shader_parameter/scanline_gradient_offset = 0.0
+shader_parameter/scanline_repeat_gradient = false
+shader_parameter/scanline_opacity = 0.0
+shader_parameter/scanline_enable_opacity_map = false
+shader_parameter/scanline_opacity_type = 2
+shader_parameter/scanline_opacity_rotation_degrees = 0.0
+shader_parameter/scanline_opacity_scale = 1.0
+shader_parameter/scanline_opacity_smoothing = 0.5
+shader_parameter/scanline_opacity_offset = 0.0
+shader_parameter/scanline_opacity_repeat = false
+shader_parameter/enable_liquid_stripes = false
+shader_parameter/liquid_stripes_base_only = false
+shader_parameter/liquid_stripes_blend_mode = 0
+shader_parameter/liquid_stripes_color = Color(0.59, 0.98, 0.69, 1)
+shader_parameter/liquid_stripes_bg_color = Color(0, 0, 0, 0)
+shader_parameter/liquid_stripes_rotation = 0.0
+shader_parameter/liquid_stripes_speed = 1.0
+shader_parameter/liquid_stripes_sway = 1.0
+shader_parameter/liquid_stripes_density = 4.82
+shader_parameter/liquid_stripes_thickness = 0.45
+shader_parameter/liquid_stripes_softness = 0.05
+shader_parameter/liquid_stripes_warp = 1.0
+shader_parameter/liquid_stripes_warp_origin = -0.5
+shader_parameter/liquid_stripes_warp_falloff = 0.0
+shader_parameter/liquid_stripes_warp_direction = 0.0
+shader_parameter/liquid_stripes_warp_frequency = 15.0
+shader_parameter/liquid_stripes_warp_flow = 2.0
+shader_parameter/liquid_stripes_use_gradient = false
+shader_parameter/liquid_stripes_gradient_type = 0
+shader_parameter/liquid_stripes_gradient_rotation_degrees = 0.0
+shader_parameter/liquid_stripes_gradient_scale = 1.0
+shader_parameter/liquid_stripes_gradient_smoothing = 0.5
+shader_parameter/liquid_stripes_gradient_offset = 0.0
+shader_parameter/liquid_stripes_repeat_gradient = false
+shader_parameter/liquid_stripes_opacity = 0.5
+shader_parameter/liquid_stripes_enable_opacity_map = false
+shader_parameter/liquid_stripes_opacity_type = 2
+shader_parameter/liquid_stripes_opacity_rotation_degrees = 0.0
+shader_parameter/liquid_stripes_opacity_scale = 1.0
+shader_parameter/liquid_stripes_opacity_smoothing = 0.5
+shader_parameter/liquid_stripes_opacity_offset = 0.0
+shader_parameter/liquid_stripes_opacity_repeat = false
+shader_parameter/gamma_correction = 1.0
+shader_parameter/enable_dithering = true
+
+[sub_resource type="Gradient" id="Gradient_7byh2"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0.19215687, 0.32941177, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a7lv4"]
+gradient = SubResource("Gradient_7byh2")
+
+[sub_resource type="Gradient" id="Gradient_albtw"]
+colors = PackedColorArray(0.48178947, 0.48178947, 0.48178947, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_b6m5p"]
+gradient = SubResource("Gradient_albtw")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a7lv4"]
+shader = ExtResource("2_7byh2")
+shader_parameter/gradient_texture = SubResource("GradientTexture1D_a7lv4")
+shader_parameter/gradient_type = 1
+shader_parameter/square_corner_blend = 0.0
+shader_parameter/gradient_rotation_degrees = 0.0
+shader_parameter/gradient_scale = 1.0
+shader_parameter/gradient_smoothing = 0.5
+shader_parameter/gradient_offset = 0.0
+shader_parameter/repeat_gradient = false
+shader_parameter/enable_pulsation = false
+shader_parameter/animation_speed = 1.0
+shader_parameter/pulse_spatial_frequency = 0.0
+shader_parameter/pulse_min_offset = -0.5
+shader_parameter/pulse_max_offset = 0.5
+shader_parameter/distortion_strength = 0.0
+shader_parameter/distortion_speed = Vector2(0.1, 0.1)
+shader_parameter/base_color_steps = 0.0
+shader_parameter/base_color_brightness = 0.0
+shader_parameter/base_color_contrast = 1.0
+shader_parameter/base_color_saturation = 1.0
+shader_parameter/base_color_hue_shift_speed = 0.0
+shader_parameter/enable_overlay = false
+shader_parameter/overlay_blend_mode = 0
+shader_parameter/overlay_ignore_base_distortion = true
+shader_parameter/overlay_ignore_base_color_grading = false
+shader_parameter/overlay_gradient_type = 2
+shader_parameter/overlay_gradient_rotation_degrees = 0.0
+shader_parameter/overlay_gradient_scale = 1.0
+shader_parameter/overlay_gradient_smoothing = 0.5
+shader_parameter/overlay_gradient_offset = 0.0
+shader_parameter/overlay_repeat_gradient = false
+shader_parameter/overlay_enable_pulsation = false
+shader_parameter/overlay_animation_speed = 1.0
+shader_parameter/overlay_pulse_spatial_frequency = 0.0
+shader_parameter/overlay_pulse_min_offset = -0.5
+shader_parameter/overlay_pulse_max_offset = 0.5
+shader_parameter/enable_overlay_opacity = false
+shader_parameter/overlay_opacity_type = 2
+shader_parameter/overlay_opacity_rotation_degrees = 0.0
+shader_parameter/overlay_opacity_scale = 1.0
+shader_parameter/overlay_opacity_smoothing = 0.5
+shader_parameter/overlay_opacity_offset = 0.0
+shader_parameter/overlay_opacity_repeat = false
+shader_parameter/overlay_opacity_enable_pulsation = false
+shader_parameter/overlay_opacity_animation_speed = 1.0
+shader_parameter/overlay_opacity_pulse_spatial_frequency = 0.0
+shader_parameter/overlay_opacity_pulse_min_offset = -0.5
+shader_parameter/overlay_opacity_pulse_max_offset = 0.5
+shader_parameter/corner_radii = Vector4(0, 0, 0, 0)
+shader_parameter/use_beveled_corners = false
+shader_parameter/enable_independent_beveled_corners = false
+shader_parameter/independent_beveled_corners = 0
+shader_parameter/enable_outline = true
+shader_parameter/outline_ignore_base_distortion = false
+shader_parameter/outline_ignore_base_color_grading = true
+shader_parameter/outline_width = 2.0
+shader_parameter/outline_blur = 0.0
+shader_parameter/outline_sharpness = 0.5
+shader_parameter/outline_path_seam_offset = 0.0
+shader_parameter/outline_gradient_texture = SubResource("GradientTexture1D_b6m5p")
+shader_parameter/outline_gradient_type = 0
+shader_parameter/outline_edge_corner_smoothing = 0.0
+shader_parameter/outline_gradient_rotation_degrees = 0.0
+shader_parameter/outline_gradient_scale = 1.0
+shader_parameter/outline_gradient_smoothing = 0.5
+shader_parameter/outline_gradient_offset = 0.0
+shader_parameter/outline_repeat_gradient = false
+shader_parameter/use_path_lut = false
+shader_parameter/enable_wobble = false
+shader_parameter/outline_wobble_amplitude = 0.0
+shader_parameter/outline_wobble_frequency = 10.0
+shader_parameter/outline_wobble_speed = 1.0
+shader_parameter/enable_dash = false
+shader_parameter/outline_dash_style = 1
+shader_parameter/outline_pattern = 0
+shader_parameter/outline_dash_count = 0.0
+shader_parameter/outline_dash_speed = 0.0
+shader_parameter/outline_fade_angle = 0.0
+shader_parameter/outline_fade_intensity = 0.0
+shader_parameter/outline_enable_pulsation = false
+shader_parameter/outline_animation_speed = 1.0
+shader_parameter/outline_pulse_spatial_frequency = 0.0
+shader_parameter/outline_pulse_min_offset = -0.5
+shader_parameter/outline_pulse_max_offset = 0.5
+shader_parameter/outline_enable_shine = false
+shader_parameter/outline_shine_style = 1
+shader_parameter/outline_shine_half_sweep = false
+shader_parameter/outline_shine_color = Color(1, 1, 1, 1)
+shader_parameter/outline_shine_intensity = 1.0
+shader_parameter/outline_shine_speed = 1.0
+shader_parameter/outline_shine_delay = 2.0
+shader_parameter/outline_shine_width = 0.15
+shader_parameter/outline_shine_softness = 0.5
+shader_parameter/outline_shine_angle = 45.0
+shader_parameter/outline_shine_reverse = false
+shader_parameter/outline_enable_shine_2 = false
+shader_parameter/outline_shine_2_style = 1
+shader_parameter/outline_shine_2_half_sweep = false
+shader_parameter/outline_shine_2_color = Color(1, 1, 1, 1)
+shader_parameter/outline_shine_2_intensity = 1.0
+shader_parameter/outline_shine_2_speed = 1.0
+shader_parameter/outline_shine_2_delay = 2.0
+shader_parameter/outline_shine_2_width = 0.15
+shader_parameter/outline_shine_2_softness = 0.5
+shader_parameter/outline_shine_2_angle = 135.0
+shader_parameter/outline_shine_2_reverse = false
+shader_parameter/outline_color_steps = 0.0
+shader_parameter/outline_color_brightness = 0.0
+shader_parameter/outline_color_contrast = 1.0
+shader_parameter/outline_color_saturation = 1.0
+shader_parameter/outline_color_hue_shift_speed = 0.0
+shader_parameter/enable_scanlines = false
+shader_parameter/scanline_base_only = false
+shader_parameter/scanline_blend_mode = 0
+shader_parameter/scanline_color = Color(0, 0, 0, 1)
+shader_parameter/scanline_density = 0.0
+shader_parameter/scanline_thickness = 0.5
+shader_parameter/scanline_softness = 1.0
+shader_parameter/scanline_rotation = 0.0
+shader_parameter/scanline_offset = 0.0
+shader_parameter/scanline_speed = 0.0
+shader_parameter/scanline_curvature = 0.0
+shader_parameter/scanline_flicker_speed = 0.0
+shader_parameter/scanline_flicker_intensity = 0.0
+shader_parameter/scanline_use_gradient = false
+shader_parameter/scanline_gradient_type = 0
+shader_parameter/scanline_gradient_rotation_degrees = 0.0
+shader_parameter/scanline_gradient_scale = 1.0
+shader_parameter/scanline_gradient_smoothing = 0.5
+shader_parameter/scanline_gradient_offset = 0.0
+shader_parameter/scanline_repeat_gradient = false
+shader_parameter/scanline_opacity = 0.0
+shader_parameter/scanline_enable_opacity_map = false
+shader_parameter/scanline_opacity_type = 2
+shader_parameter/scanline_opacity_rotation_degrees = 0.0
+shader_parameter/scanline_opacity_scale = 1.0
+shader_parameter/scanline_opacity_smoothing = 0.5
+shader_parameter/scanline_opacity_offset = 0.0
+shader_parameter/scanline_opacity_repeat = false
+shader_parameter/enable_liquid_stripes = false
+shader_parameter/liquid_stripes_base_only = false
+shader_parameter/liquid_stripes_blend_mode = 0
+shader_parameter/liquid_stripes_color = Color(0.59, 0.98, 0.69, 1)
+shader_parameter/liquid_stripes_bg_color = Color(0, 0, 0, 0)
+shader_parameter/liquid_stripes_rotation = 0.0
+shader_parameter/liquid_stripes_speed = 1.0
+shader_parameter/liquid_stripes_sway = 1.0
+shader_parameter/liquid_stripes_density = 4.82
+shader_parameter/liquid_stripes_thickness = 0.45
+shader_parameter/liquid_stripes_softness = 0.05
+shader_parameter/liquid_stripes_warp = 1.0
+shader_parameter/liquid_stripes_warp_origin = -0.5
+shader_parameter/liquid_stripes_warp_falloff = 0.0
+shader_parameter/liquid_stripes_warp_direction = 0.0
+shader_parameter/liquid_stripes_warp_frequency = 15.0
+shader_parameter/liquid_stripes_warp_flow = 2.0
+shader_parameter/liquid_stripes_use_gradient = false
+shader_parameter/liquid_stripes_gradient_type = 0
+shader_parameter/liquid_stripes_gradient_rotation_degrees = 0.0
+shader_parameter/liquid_stripes_gradient_scale = 1.0
+shader_parameter/liquid_stripes_gradient_smoothing = 0.5
+shader_parameter/liquid_stripes_gradient_offset = 0.0
+shader_parameter/liquid_stripes_repeat_gradient = false
+shader_parameter/liquid_stripes_opacity = 0.5
+shader_parameter/liquid_stripes_enable_opacity_map = false
+shader_parameter/liquid_stripes_opacity_type = 2
+shader_parameter/liquid_stripes_opacity_rotation_degrees = 0.0
+shader_parameter/liquid_stripes_opacity_scale = 1.0
+shader_parameter/liquid_stripes_opacity_smoothing = 0.5
+shader_parameter/liquid_stripes_opacity_offset = 0.0
+shader_parameter/liquid_stripes_opacity_repeat = false
+shader_parameter/gamma_correction = 1.0
+shader_parameter/enable_dithering = true
 
 [node name="EnemyTooltip" type="PanelContainer" unique_id=722202396]
-custom_minimum_size = Vector2(250, 100)
-custom_maximum_size = Vector2(250, 100)
+custom_minimum_size = Vector2(300, 250)
+custom_maximum_size = Vector2(400, 500)
 offset_right = 1.0
 mouse_filter = 2
 script = ExtResource("1_vmmby")
 
-[node name="Name" type="RichTextLabel" parent="." unique_id=1103364937]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=230348353]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Background" type="ColorRect" parent="MarginContainer" unique_id=1993305826]
+material = SubResource("ShaderMaterial_p6ndb")
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1170091347]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer" unique_id=518812497]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=313672626]
+layout_mode = 2
+
+[node name="Name" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=554877056]
 layout_mode = 2
 mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
+text = "Coronel Sargento Ciborgue Zumbi Mutante Espacial Sinistro"
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
 
-[node name="BossHabilities" type="RichTextLabel" parent="." unique_id=513023444]
+[node name="Separator" type="ColorRect" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=150426142]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="Faction" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1199999460]
 layout_mode = 2
 mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 19
 bbcode_enabled = true
+text = "Facção: Zumbis Ciborgues"
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
 
-[node name="Strenght" type="RichTextLabel" parent="." unique_id=104638444]
+[node name="Strenght" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=182109073]
 layout_mode = 2
 mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 19
 bbcode_enabled = true
+text = "Inimigo Forte"
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
 
-[node name="Health" type="RichTextLabel" parent="." unique_id=1531839634]
+[node name="Health" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=440289988]
 layout_mode = 2
 mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 19
 bbcode_enabled = true
+text = "Vida: 832 / 1000"
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
 
-[node name="Damage" type="RichTextLabel" parent="." unique_id=1537060752]
+[node name="Shield" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1157407031]
 layout_mode = 2
 mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 19
 bbcode_enabled = true
+text = "Escudo: 1 / 5"
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
 
-[node name="Actions" type="RichTextLabel" parent="." unique_id=335399413]
+[node name="Actions" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1102199126]
 layout_mode = 2
 mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 19
 bbcode_enabled = true
+text = "Ações: Atacar, Curar, Curar Aliados"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="Damage" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1954316866]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 19
+bbcode_enabled = true
+text = "Dano Base: 200"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="Heal" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=443277211]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 19
+bbcode_enabled = true
+text = "Fator de Cura: 100"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1857000615]
+layout_mode = 2
+
+[node name="SpecialAbilitiesBox" type="PanelContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=791003083]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="MarginContainer/MarginContainer/VBoxContainer/SpecialAbilitiesBox" unique_id=528741713]
+material = SubResource("ShaderMaterial_a7lv4")
+layout_mode = 2
+color = Color(0, 0.19250005, 0.33, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/SpecialAbilitiesBox" unique_id=1929676315]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/SpecialAbilitiesBox/MarginContainer" unique_id=232458397]
+layout_mode = 2
+
+[node name="BossHabilities" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/SpecialAbilitiesBox/MarginContainer/VBoxContainer" unique_id=1370149469]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 19
+bbcode_enabled = true
+text = "HABILIDADES ESPECIAIS"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="ActivationAbilities" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/SpecialAbilitiesBox/MarginContainer/VBoxContainer" unique_id=1013435568]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 19
+bbcode_enabled = true
+text = "Habilidade de Ativação: Curar Aliados."
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="PassiveAbilities" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/SpecialAbilitiesBox/MarginContainer/VBoxContainer" unique_id=1975329134]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 19
+bbcode_enabled = true
+text = "Habilidade Passiva: toda vez que você executa uma Ação de Cura, esse Chefe também recupera uma pequena quantidade de Vida."
 fit_content = true
 scroll_active = false
 autowrap_mode = 2

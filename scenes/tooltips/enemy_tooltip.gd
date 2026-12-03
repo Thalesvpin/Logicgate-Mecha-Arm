@@ -1,11 +1,19 @@
 extends PanelContainer
 
-@onready var name_label: RichTextLabel = $Name
-@onready var boss_habilities: RichTextLabel = $BossHabilities
-@onready var strenght: RichTextLabel = $Strenght
-@onready var health: RichTextLabel = $Health
-@onready var damage: RichTextLabel = $Damage
-@onready var actions: RichTextLabel = $Actions
+@onready var name_label: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/Name
+@onready var faction: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/Faction
+@onready var strenght: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/Strenght
+@onready var health: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/Health
+@onready var shield: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/Shield
+@onready var actions: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/Actions
+@onready var damage: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/Damage
+@onready var heal: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/Heal
+@onready var boss_habilities: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/SpecialAbilitiesBox/MarginContainer/VBoxContainer/BossHabilities
+@onready var activation_abilities: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/SpecialAbilitiesBox/MarginContainer/VBoxContainer/ActivationAbilities
+@onready var passive_abilities: RichTextLabel = $MarginContainer/MarginContainer/VBoxContainer/SpecialAbilitiesBox/MarginContainer/VBoxContainer/PassiveAbilities
+
+
+
 var _config: EnemyConfig
 var stats: Dictionary[Stats.List, Variant]
 
