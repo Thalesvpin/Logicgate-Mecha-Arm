@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("6_f2v3d")
 id = 41
-name = "bio hack 41"
+name = "CORAÇÃO DE TOURO"
 description = "+200 de Vida Máxima."
 type = 1
 texture = ExtResource("7_dusxr")

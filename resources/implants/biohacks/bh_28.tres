@@ -39,7 +39,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("4_6n4lp")
 id = 28
-name = "Experiência de[br]Quase Morte"
+name = "EXPERIENTE EM QUASE-MORTE"
 description = "caso o jogador tenha este Modifier em seu Inventário no momento em que levar um Dano que seria letal, ao invés de morrer, o jogador é Curado em até 60% de sua Vida Máxima, e este Modifier é destruído"
 description_corrupted = "Ao mesmo tempo, quem desferiu o ataque que teria sido letal também é Curado, em até 40% de sua Vida Máxima"
 type = 1

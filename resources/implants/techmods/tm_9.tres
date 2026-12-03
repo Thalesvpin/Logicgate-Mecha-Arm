@@ -40,7 +40,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("4_j36ua")
 id = 9
-name = "tech mod 9"
+name = "LOOP DE RESTAURAÇÃO"
 description = "cada Porta XNOR que o jogador adiciona ao Circuito aumenta os Pontos de Cura ganhos em +20% quando a Ação de Cura é executada neste Turno."
 texture = ExtResource("5_ioa6o")
 rarity = 1

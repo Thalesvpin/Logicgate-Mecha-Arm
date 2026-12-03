@@ -54,7 +54,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("3_c4bdw")
 id = 2
-name = "Gate Dmg"
+name = "ENGENHARIA PRECISA"
 description = "caso o seu Circuito tenha exatamente 5 Portas Lógicas, todo Dano infligido sobre os inimigos neste Turno é triplicado. Esse efeito só acontece uma única vez durante uma Batalha."
 texture = ExtResource("4_sgwbv")
 rarity = 2

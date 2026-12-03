@@ -39,7 +39,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("7_rp1cn")
 id = 42
-name = "bio hack 42"
+name = "PELE DE KEVLAR"
 description = "+1 de Durabilidade e +10% de Mitigação de Dano dos Escudos."
 type = 1
 texture = ExtResource("8_owhjj")

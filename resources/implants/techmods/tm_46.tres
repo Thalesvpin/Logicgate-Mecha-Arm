@@ -43,7 +43,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("4_hj6vh")
 id = 46
-name = "tech mod 46"
+name = "FOGO DE PALHA"
 description = "Todo Ataque que acontece no Primeiro Turno do Jogador de uma Batalha causa +35% de dano"
 description_corrupted = "Todos os Ataques seguintes dão -10% de Dano Base até o fim da Batalha"
 rarity = 1

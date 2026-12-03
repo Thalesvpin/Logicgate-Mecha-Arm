@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("6_3qsup")
 id = 9
-name = "bio hack 9"
+name = "REPARO DE EMERGÊNCIA"
 description = "quando ativado, este Modifier conserta 1 Escudo do jogador para o Máximo. Pode ser ativado até 3 vezes (por padrão)."
 type = 1
 texture = ExtResource("7_i8dcp")

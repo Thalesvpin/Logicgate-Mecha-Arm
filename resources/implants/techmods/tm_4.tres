@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("3_uyt0a")
 id = 4
-name = "tech mod 4"
+name = "OTIMIZAÇÃO DE CÓDIGO"
 description = "no começo de toda Batalha, duas Portas Lógicas aleatórias são sorteadas para custar -1 Token. Durante uma Batalha contra um Chefe, três Portas Lógicas aleatórias são sorteadas. Nenhuma Porta Lógica pode custar menos que 1 Token. Todas as Portas Lógicas voltam ao seu valor original assim que a Batalha acaba."
 texture = ExtResource("4_7vkyy")
 rarity = 1

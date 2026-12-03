@@ -70,7 +70,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("4_7kn33")
 id = 38
-name = "tech mod 38"
+name = "PÊNDULO DE TOC"
 description = "Em Turnos pares do Jogador, dê +10% de Dano"
 description_corrupted = "Em Turnos ímpares do Jogador, dê -10% de Dano"
 rarity = 2

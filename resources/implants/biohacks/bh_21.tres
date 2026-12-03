@@ -48,7 +48,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("9_rxr70")
 id = 21
-name = "bio hack 21"
+name = "MEDIDAS DESESPERADAS"
 description = "Quando ativado, este Bio Hack Cura a sua Vida até o Máximo, e conserta todos os Escudos"
 description_corrupted = "Diminui permanentemente  -10% pontos do seu Dano Base e -10% de Vida Máxima."
 type = 1

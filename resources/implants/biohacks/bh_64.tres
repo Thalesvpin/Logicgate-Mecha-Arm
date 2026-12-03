@@ -22,7 +22,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("7_0hfd6")
 id = 64
-name = "bio hack 64"
+name = "ROLETA GENÉTICA"
 description = "Um Bio Hack aleatório tem seu efeito dobrado por batalha. Este Bio Hack pode ser vendido a qualquer momento durante uma Batalha para remover os efeitos"
 description_corrupted = "Um outro Bio Hack aleatório é desabilitado por batalha"
 type = 1

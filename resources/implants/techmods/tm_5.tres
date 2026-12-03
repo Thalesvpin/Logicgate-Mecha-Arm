@@ -28,7 +28,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("3_wrern")
 id = 5
-name = "tech mod 5"
+name = "ATUALIZAÇÃO DE FIRMWARE"
 description = "quando este Tech Mod é ativado, uma Porta Lógica aleatória é sorteada para custar -1 Token permanentemente, com uma chance de que uma segunda Porta Lógica também seja sorteada para receber a mesma modificação permanente. Pode ser usado até 1 vez (por padrão)."
 texture = ExtResource("5_wrern")
 rarity = 3

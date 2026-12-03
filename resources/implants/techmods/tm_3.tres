@@ -28,7 +28,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("3_avt0q")
 id = 3
-name = "Bi-Binário"
+name = "BI-BINÁRIO"
 description = "toda vez que um Circuito é submetido, o Pulso de Input do segundo Valor Binário da Lista de Execução tem uma chance de acontecer duas vezes."
 texture = ExtResource("4_he5js")
 rarity = 3

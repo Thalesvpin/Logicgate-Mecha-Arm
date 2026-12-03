@@ -28,7 +28,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("6_ij547")
 id = 23
-name = "bio hack 23"
+name = "LAVAGEM DE DINHEIRO"
 description = "quando ativado, instantaneamente ganhe o dobro do seu Dinheiro (limitado a ganhar, no máximo, $400). Pode ser ativado até 1 vez (por padrão)."
 type = 1
 texture = ExtResource("7_aj127")

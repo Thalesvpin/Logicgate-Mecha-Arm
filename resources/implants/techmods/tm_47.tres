@@ -32,7 +32,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("4_1hrua")
 id = 47
-name = "tech mod 47"
+name = "PULSO ELETROMAGNÉTICO"
 description = "quando o último Escudo do jogador quebra, todos os inimigos perdem seu próximo Turno, efetivamente “perdendo a vez”. Só acontece uma vez por Batalha"
 config = Array[ExtResource("2_btndn")]([SubResource("Resource_8e6ev")])
 metadata/_custom_type_script = "uid://bljex6smxx3gr"

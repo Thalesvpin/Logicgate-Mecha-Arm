@@ -41,7 +41,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("4_8tc3u")
 id = 43
-name = "tech mod 43"
+name = "CALIBRAÇÃO FINA"
 description = "o próximo Acerto Crítico do jogador terá um bônus de +30% de bônus de dano. Pode ser ativado até 3 vezes (por padrão)"
 consumable = true
 uses_amount = 3

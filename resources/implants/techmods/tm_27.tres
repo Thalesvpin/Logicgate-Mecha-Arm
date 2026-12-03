@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("4_hvmgd")
 id = 27
-name = "tech mod 27"
+name = "INTERRUPÇÃO DE SISTEMA"
 description = "Sempre que um Inimigo é morto, pule o Turno dos outros e jogue novamente."
 texture = ExtResource("5_lakwm")
 rarity = 3

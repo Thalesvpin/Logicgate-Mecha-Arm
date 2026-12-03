@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 [resource]
 script = ExtResource("4_je1bc")
 id = 30
-name = "bio hack 30"
+name = "DANO COLATERAL"
 description = "toda vez que um inimigo morre, todos os outros inimigos tomam uma pequena quantidade de Dano."
 type = 1
 texture = ExtResource("7_je1bc")
