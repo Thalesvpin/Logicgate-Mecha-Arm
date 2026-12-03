@@ -1,7 +1,7 @@
 extends Control
 
-@onready var seed_container: HBoxContainer = $CanvasLayer/VBoxContainer/SeedContainer
-@onready var line_edit: LineEdit = $CanvasLayer/VBoxContainer/SeedContainer/LineEdit
+@onready var seed_container: HBoxContainer = $SubViewportContainer/SubViewport/VBoxContainer/SeedContainer
+@onready var line_edit: LineEdit = $SubViewportContainer/SubViewport/VBoxContainer/SeedContainer/LineEdit
 
 #const GAME_BOARD = preload("uid://btv7b87fvwj4y")
 
