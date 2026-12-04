@@ -23,8 +23,8 @@ const SHOP_V_OFFSETS: Array[int] = [0]
 
 func _ready() -> void:
 	Global.game_board = self
-	if Global._seed == 0:
-		Global.set_new_seed()
+	if Global.telemetry_bar:
+		Global.telemetry_bar.set_seed(Global._seed)
 	randomize_binaries()
 	connect_signals()
 	EventBus.turn_started.emit('player')

@@ -18,6 +18,9 @@ func _on_button_pressed() -> void:
 	#get_tree().change_scene_to_packed(GAME_BOARD)
 	var game: PackedScene = ResourceLoader.load_threaded_get(GAME_BOARD2)
 	Global.is_main_menu = false
+	if Global._seed == 0:
+		Global._seed = randi()
+		Global.random.set_seed(Global._seed)
 	get_tree().change_scene_to_packed(game)
 
 func _on_add_seed_pressed() -> void:
@@ -26,9 +29,10 @@ func _on_add_seed_pressed() -> void:
 func _on_submit_seed_pressed() -> void:
 	if line_edit.text != '':
 		if is_only_numbers(line_edit.text):
-			Global.seed = int(line_edit.text)
+			Global._seed = int(line_edit.text)
 		else:
-			Global.seed = line_edit.text.sha256_text().hex_to_int()
+			Global._seed = line_edit.text.sha256_text().hex_to_int()
+		Global.random.set_seed(Global._seed)
 	seed_container.hide()
 
 func is_only_numbers(text: String) -> bool:

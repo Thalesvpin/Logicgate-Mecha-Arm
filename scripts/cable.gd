@@ -150,20 +150,13 @@ func change_color(color: Color):
 func default_color():
 	custom_color = null
 
-func dragged_point_position(connector: Node2D):
+func dragged_point_position(connector: Node2D) -> Vector2:
 	var gate := DragManager.original_node as Node2D
 	var sandbox := get_tree().current_scene.find_child("Sandbox") as Node2D
-	
-	# offset do connector em relação ao gate (não muda durante o arrasto)
-	var connector_in_gate := gate.global_transform.affine_inverse() * connector.global_transform.origin
-	
-	var mouse_offset: Vector2 = gate.get_global_mouse_position() - gate.global_position
-	# onde o gate deveria estar: mouse no espaço do Sandbox
-	var gate_at_mouse := sandbox.get_global_mouse_position() - mouse_offset
-	var gate_xform := gate.global_transform
-	gate_xform.origin = gate_at_mouse
-	var connector_global := gate_xform * connector_in_gate
-	return to_local(connector_global)
+	var connector_in_gate := gate.global_transform.affine_inverse() * connector.global_position
+	var mouse_in_gate := gate.to_local(gate.get_global_mouse_position())
+	var gate_at_mouse := sandbox.get_global_mouse_position() - mouse_in_gate
+	return to_local(gate_at_mouse + connector_in_gate)
 
 func _update_curve() -> void:
 	var p0: Vector2
