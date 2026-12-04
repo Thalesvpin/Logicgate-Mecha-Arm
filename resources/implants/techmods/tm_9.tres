@@ -8,33 +8,38 @@
 [ext_resource type="Texture2D" uid="uid://b6okv4o605ffy" path="res://assets/mod_icon.png" id="5_ioa6o"]
 [ext_resource type="Script" uid="uid://dabm4854t5omc" path="res://scripts/classes/implant_effects/add_heal_percent.gd" id="5_j36ua"]
 
-[sub_resource type="Resource" id="Resource_j36ua"]
+[sub_resource type="Resource" id="Resource_cfuf2"]
 script = ExtResource("2_wu4fs")
 gate = 6
 metadata/_custom_type_script = "uid://pandlhx2qcv2"
 
-[sub_resource type="Resource" id="Resource_wvw2d"]
+[sub_resource type="Resource" id="Resource_xaw1q"]
 script = ExtResource("5_j36ua")
-amount = 20.0
+amount = 5.0
 metadata/_custom_type_script = "uid://dabm4854t5omc"
 
-[sub_resource type="Resource" id="Resource_lts4c"]
+[sub_resource type="Resource" id="Resource_f58x0"]
 script = ExtResource("2_ioa6o")
 trigger = 18
-effect = Array[ExtResource("3_wu4fs")]([SubResource("Resource_wvw2d")])
-conditions = Array[ExtResource("1_nbawj")]([SubResource("Resource_j36ua")])
+effect = Array[ExtResource("3_wu4fs")]([SubResource("Resource_xaw1q")])
+conditions = Array[ExtResource("1_nbawj")]([SubResource("Resource_cfuf2")])
 metadata/_custom_type_script = "uid://bkcbldakg52tc"
 
-[sub_resource type="Resource" id="Resource_a7lv4"]
+[sub_resource type="Resource" id="Resource_x22em"]
+script = ExtResource("2_wu4fs")
+gate = 6
+metadata/_custom_type_script = "uid://pandlhx2qcv2"
+
+[sub_resource type="Resource" id="Resource_0o8md"]
 script = ExtResource("5_j36ua")
-amount = -10.0
+amount = -5.0
 metadata/_custom_type_script = "uid://dabm4854t5omc"
 
-[sub_resource type="Resource" id="Resource_g5rry"]
+[sub_resource type="Resource" id="Resource_ttdoo"]
 script = ExtResource("2_ioa6o")
 trigger = 19
-effect = Array[ExtResource("3_wu4fs")]([SubResource("Resource_a7lv4")])
-conditions = Array[ExtResource("1_nbawj")]([SubResource("Resource_j36ua")])
+effect = Array[ExtResource("3_wu4fs")]([SubResource("Resource_0o8md")])
+conditions = Array[ExtResource("1_nbawj")]([SubResource("Resource_x22em")])
 metadata/_custom_type_script = "uid://bkcbldakg52tc"
 
 [resource]
@@ -44,5 +49,5 @@ name = "LOOP DE RESTAURAÇÃO"
 description = "Cada Porta XNOR utilizada em um Circuito submetido aumenta seu Poder de Cura em +5% neste mesmo Turno."
 texture = ExtResource("5_ioa6o")
 rarity = 1
-config = Array[ExtResource("2_ioa6o")]([SubResource("Resource_lts4c"), SubResource("Resource_g5rry")])
+config = Array[ExtResource("2_ioa6o")]([SubResource("Resource_f58x0"), SubResource("Resource_ttdoo")])
 metadata/_custom_type_script = "uid://bljex6smxx3gr"

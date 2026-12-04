@@ -621,17 +621,6 @@
 				],
 				"timestamp": 1796259117.436,
 				"priority": 1.0
-			},
-			{
-				"text": "Fazer enemy tooltips renderizarem em cima de todos os subviewports",
-				"tags": [
-					"script",
-					"visual",
-					"combate",
-					"T1"
-				],
-				"timestamp": 1796350323.225,
-				"priority": 3.0
 			}
 		]
 	}

@@ -14,6 +14,7 @@ metadata/_custom_type_script = "uid://cvla25wgnutm8"
 
 [sub_resource type="Resource" id="Resource_je1bc"]
 script = ExtResource("4_e0i7a")
+multiplier = 0.35
 target = 4
 metadata/_custom_type_script = "uid://drkh7n0dptl6c"
 
@@ -28,7 +29,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("4_je1bc")
 id = 30
 name = "DANO COLATERAL"
-description = "Quando um Inimigo morre, todos os outros Inimigos presentes recebem X% do Valor do Dano do ataque letal desferido."
+description = "Quando um Inimigo morre, todos os outros Inimigos presentes recebem 35% do Valor do seu Dano Base."
 type = 1
 texture = ExtResource("7_je1bc")
 config = Array[ExtResource("2_e0i7a")]([SubResource("Resource_57mdy")])

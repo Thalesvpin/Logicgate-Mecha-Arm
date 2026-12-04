@@ -8,47 +8,46 @@
 [ext_resource type="Texture2D" uid="uid://b6okv4o605ffy" path="res://assets/mod_icon.png" id="5_o7ebn"]
 [ext_resource type="Script" uid="uid://bfbbwqg3h5ki8" path="res://scripts/classes/implant_effects/add_crit_damage_percent.gd" id="5_xo2qt"]
 
-[sub_resource type="Resource" id="Resource_e4srk"]
+[sub_resource type="Resource" id="Resource_2ph8y"]
 script = ExtResource("2_o355x")
 gate = 5
 metadata/_custom_type_script = "uid://pandlhx2qcv2"
 
-[sub_resource type="Resource" id="Resource_gtatl"]
+[sub_resource type="Resource" id="Resource_yc68b"]
 script = ExtResource("5_xo2qt")
-amount = 15.0
+amount = 5.0
 metadata/_custom_type_script = "uid://bfbbwqg3h5ki8"
 
-[sub_resource type="Resource" id="Resource_a7lv4"]
+[sub_resource type="Resource" id="Resource_a6col"]
 script = ExtResource("2_o7ebn")
 trigger = 18
-effect = Array[ExtResource("3_o355x")]([SubResource("Resource_gtatl")])
-conditions = Array[ExtResource("1_0y504")]([SubResource("Resource_e4srk")])
+effect = Array[ExtResource("3_o355x")]([SubResource("Resource_yc68b")])
+conditions = Array[ExtResource("1_0y504")]([SubResource("Resource_2ph8y")])
 metadata/_custom_type_script = "uid://bkcbldakg52tc"
 
-[sub_resource type="Resource" id="Resource_efvl0"]
+[sub_resource type="Resource" id="Resource_xbscw"]
 script = ExtResource("2_o355x")
 gate = 2
 metadata/_custom_type_script = "uid://pandlhx2qcv2"
 
-[sub_resource type="Resource" id="Resource_stj4v"]
+[sub_resource type="Resource" id="Resource_ujvpy"]
 script = ExtResource("5_xo2qt")
 amount = -5.0
 metadata/_custom_type_script = "uid://bfbbwqg3h5ki8"
 
-[sub_resource type="Resource" id="Resource_bl63h"]
+[sub_resource type="Resource" id="Resource_lybbd"]
 script = ExtResource("2_o7ebn")
 trigger = 19
-effect = Array[ExtResource("3_o355x")]([SubResource("Resource_stj4v")])
-conditions = Array[ExtResource("1_0y504")]([SubResource("Resource_efvl0")])
+effect = Array[ExtResource("3_o355x")]([SubResource("Resource_ujvpy")])
+conditions = Array[ExtResource("1_0y504")]([SubResource("Resource_xbscw")])
 metadata/_custom_type_script = "uid://bkcbldakg52tc"
 
 [resource]
 script = ExtResource("4_xo2qt")
 id = 7
 name = "PROCESSAMENTO CRÍTICO"
-description = "cada Porta XOR que o jogador adiciona ao Circuito aumenta o Dano Crítico em +15% neste Turno.
-Cada Porta XOR utilizada em um Circuito submetido aumenta seu Multiplicador de Dano Crítico em +5% neste mesmo Turno."
+description = "Cada Porta XOR utilizada em um Circuito submetido aumenta seu Multiplicador de Dano Crítico em +5% neste mesmo Turno."
 texture = ExtResource("5_o7ebn")
 rarity = 1
-config = Array[ExtResource("2_o7ebn")]([SubResource("Resource_a7lv4"), SubResource("Resource_bl63h")])
+config = Array[ExtResource("2_o7ebn")]([SubResource("Resource_a6col"), SubResource("Resource_lybbd")])
 metadata/_custom_type_script = "uid://bljex6smxx3gr"
