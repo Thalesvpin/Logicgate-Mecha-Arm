@@ -1,7 +1,4 @@
 [gd_resource type="StyleBoxFlat" format=3 uid="uid://dlegihcropccf"]
 
 [resource]
-bg_color = Color(0.3647059, 0.3647059, 0.3647059, 1)
-metadata/_live_palette_bindings = {
-"bg_color": "gtatl"
-}
+bg_color = Color(0.20141369, 0.2531664, 0.28767735, 1)

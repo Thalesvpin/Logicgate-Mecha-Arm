@@ -12,7 +12,7 @@ entries = Array[Dictionary]([{
 "name": "COMMON"
 }, {
 "colors": {
-"Default": Color(0.105882354, 0.60784316, 0.81960785, 1)
+"Default": Color(0.105882354, 0.60784316, 0.8980392, 1)
 },
 "id": "rsjlv",
 "name": "RARE"

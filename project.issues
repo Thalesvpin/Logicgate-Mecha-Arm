@@ -602,15 +602,6 @@
 				],
 				"timestamp": 1796354816.007,
 				"priority": 1.0
-			},
-			{
-				"text": "trocar style box do panelcontainer dos icones dos implantes dependendo se for tech mod ou bio hack",
-				"tags": [
-					"script",
-					"T1"
-				],
-				"timestamp": 1796355339.248,
-				"priority": 0.0
 			}
 		]
 	}

@@ -162,7 +162,7 @@ class RARITY:
 	## The constants are the "Default" variant; switching variants at runtime goes
 	## through the LivePaletteRuntime autoload, which re-applies bound properties.
 	const COMMON := Color(0, 0.8627451, 0.05882353, 1)
-	const RARE := Color(0.105882354, 0.60784316, 0.81960785, 1)
+	const RARE := Color(0.105882354, 0.60784316, 0.8980392, 1)
 	const ULTRA_RARE := Color(0.84705883, 0, 1, 1)
 	const LEGENDARY := Color(1, 0.5019608, 0, 1)
 
@@ -179,7 +179,7 @@ class RARITY:
 	const VARIANTS := {
 		"Default": {
 			"COMMON": Color(0, 0.8627451, 0.05882353, 1),
-			"RARE": Color(0.105882354, 0.60784316, 0.81960785, 1),
+			"RARE": Color(0.105882354, 0.60784316, 0.8980392, 1),
 			"ULTRA_RARE": Color(0.84705883, 0, 1, 1),
 			"LEGENDARY": Color(1, 0.5019608, 0, 1),
 		},
