@@ -1,7 +1,8 @@
 extends PanelContainer
 
-@onready var modifier_texture: TextureRect = $MarginContainer/RarityOutline/MarginContainer/HBoxContainer/PanelContainer/ModifierTexture
-@onready var modifier_name_label: RichTextLabel = $MarginContainer/RarityOutline/MarginContainer/HBoxContainer/ExtendedVersions/Name
+@onready var implant_icon_border: PanelContainer = $MarginContainer/RarityOutline/MarginContainer/HBoxContainer/ImplantIconBorder
+@onready var implant_icon: TextureRect = $MarginContainer/RarityOutline/MarginContainer/HBoxContainer/ImplantIconBorder/ImplantIcon
+@onready var implant_name_label: RichTextLabel = $MarginContainer/RarityOutline/MarginContainer/HBoxContainer/ExtendedVersions/Name
 @onready var h_separator_2: HSeparator = $MarginContainer/RarityOutline/MarginContainer/HBoxContainer/ExtendedVersions/PanelContainer/HSeparator2
 @onready var rarity_texture: TextureRect = $MarginContainer/RarityOutline/MarginContainer/HBoxContainer/ExtendedVersions/PanelContainer2/HBoxContainer/RarityAndCorruptedHolder/RarityTexture
 @onready var corrupted_texture: TextureRect = $MarginContainer/RarityOutline/MarginContainer/HBoxContainer/ExtendedVersions/PanelContainer2/HBoxContainer/RarityAndCorruptedHolder/CorruptedTexture
@@ -31,6 +32,8 @@ const ACTIVATOR = preload("uid://bb84g5o4b08f3")
 const RARITY_PLACEHOLDER = preload("uid://b8l68f41218q5")
 const RADIAL_MENU = preload("uid://iopwhmejcr8b")
 enum Type {TECH_MOD, BIO_HACK}
+const TECH_MOD_FRAME = preload("uid://u20hyrhofi3b")
+const BIO_HACK_FRAME = preload("uid://cuey57m7cqofr")
 
 @export var tooltip := preload("uid://bus2twh8u8sjx")
 var resource: Implant
@@ -77,9 +80,10 @@ func load_resource() -> void:
 func apply_resource() -> void:
 	add_theme_stylebox_override("panel", BIOHACK_BG_STYLEBOX_FLAT if type else TECHMOD_BG_STYLEBOX_FLAT)
 	rarity_outline.add_theme_stylebox_override("panel", rarity_stylebox())
-	modifier_texture.texture = texture
-	modifier_name_label.text = modifier_name
-	modifier_name_label.add_theme_color_override('font_color', LivePalette.BIOHACK.MODTEXT if type else LivePalette.TECHMOD.MODTEXT)
+	implant_icon_border.add_theme_stylebox_override('panel', TECH_MOD_FRAME if type == Implant.Type.TECH_MOD else BIO_HACK_FRAME)
+	implant_icon.texture = texture
+	implant_name_label.text = modifier_name
+	implant_name_label.add_theme_color_override('font_color', LivePalette.BIOHACK.MODTEXT if type else LivePalette.TECHMOD.MODTEXT)
 	rarity_texture.texture = Global.rarity_textures[rarity as Global.Rarity]
 	rarity_texture_compact.texture = Global.rarity_textures[rarity as Global.Rarity]
 	tooltip_text = resource.description
