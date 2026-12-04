@@ -56,9 +56,8 @@ script = ExtResource("3_c4bdw")
 id = 2
 name = "ENGENHARIA PRECISA"
 description = "Caso o Circuito submetido utilize exatamente 5 Portas Lógicas, todo Dano infligido sobre os Inimigos neste mesmo Turno é triplicado.
-Esse efeito só acontece uma única vez durante cada Batalha.
-
-> Status: ativado."
+Esse efeito só acontece uma única vez durante cada Batalha."
+contextual_field = "> Status: ativado."
 texture = ExtResource("4_sgwbv")
 rarity = 2
 config = Array[ExtResource("4_uhuu7")]([SubResource("Resource_ssc3c"), SubResource("Resource_13s0i")])

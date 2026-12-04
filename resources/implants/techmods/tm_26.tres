@@ -25,9 +25,8 @@ script = ExtResource("4_6h528")
 id = 26
 name = "ACELERAÇÃO DE HARDWARE"
 description = "Seu Dano Base ganha progressivamente um bônus de +10% em seu Valor a cada Turno consecutivo em que você cause qualquer tipo de Dano.
-Este bônus é removido no fim de cada Batalha, ou caso você não cause nenhum tipo de Dano em um Turno.
-
-> Sequência de Turnos com Dano Consecutivos atual: 3 Turnos.
+Este bônus é removido no fim de cada Batalha, ou caso você não cause nenhum tipo de Dano em um Turno."
+contextual_field = "> Sequência de Turnos com Dano Consecutivos atual: 3 Turnos.
 > Adicional atualmente aplicado: +30% de Dano Base."
 texture = ExtResource("5_f086j")
 rarity = 1

@@ -30,9 +30,8 @@ script = ExtResource("3_wrern")
 id = 5
 name = "ATUALIZAÇÃO DE FIRMWARE"
 description = "Quando ativado, este Implante reduz o custo de uma Porta Lógica aleatória em -1 Token, permanentemente.
-Nenhuma Porta Lógica pode custar menos do que 1 Token.
-
-> Portas Lógicas atualmente disponíveis para receber o desconto: AND, NAND, XNOR."
+Nenhuma Porta Lógica pode custar menos do que 1 Token."
+contextual_field = "> Portas Lógicas atualmente disponíveis para receber o desconto: AND, NAND, XNOR."
 texture = ExtResource("5_wrern")
 rarity = 3
 consumable = true

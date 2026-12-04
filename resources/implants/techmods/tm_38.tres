@@ -94,15 +94,11 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("4_7kn33")
 id = 38
 name = "PÊNDULO DE TOC"
-description = "OLD:Em Turnos pares do Jogador, dê +10% de Dano
-Em Turnos pares, seu Dano Base é +25% maior.
-
-> Turno atual: par.
+description = "Em Turnos pares, seu Dano Base é +25% maior."
+description_corrupted = "Em Turnos ímpares, seu Dano Base é -30% menor."
+contextual_field = "> Turno atual: par.
 > Adicional atualmente aplicado: +35 Pontos de Dano Base."
-description_corrupted = "OLD:Em Turnos ímpares do Jogador, dê -10% de Dano
-Em Turnos ímpares, seu Dano Base é -30% menor.
-
-> Turno atual: ímpar.
+contextual_field_corrupted = "> Turno atual: ímpar.
 > Redução atualmente aplicada: -45 Pontos de Dano Base."
 texture = ExtResource("9_77qox")
 rarity = 2

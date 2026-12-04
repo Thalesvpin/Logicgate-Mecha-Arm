@@ -28,9 +28,8 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("6_f2v3d")
 id = 41
 name = "CORAÇÃO DE TOURO"
-description = "Enquanto este Implante estiver em seu Inventário, sua Vida Máxima é aumentada em +20% de seu Valor.
-
-> Valor adicional atual: +200 Pontos de Vida Máxima."
+description = "Enquanto este Implante estiver em seu Inventário, sua Vida Máxima é aumentada em +20% de seu Valor."
+contextual_field = "> Valor adicional atual: +200 Pontos de Vida Máxima."
 type = 1
 texture = ExtResource("7_dusxr")
 config = Array[ExtResource("3_m7rn8")]([SubResource("Resource_d33r2")])

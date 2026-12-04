@@ -24,12 +24,10 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("7_0hfd6")
 id = 64
 name = "ROLETA GENÉTICA"
-description = "Enquanto este Implante estiver em seu Inventário, um Bio Hack aleatório é escolhido no início de cada Batalha para ter seus efeitos dobrados.
-
-> Atualmente dobrando: ESPELHO DE DOR"
-description_corrupted = "Ao mesmo tempo, um outro Bio Hack aleatório é escolhido no início de cada Batalha para ser desabilitado.
-
-> Atualmente desabilitando: ÍMPETO ASSASSINO"
+description = "Enquanto este Implante estiver em seu Inventário, um Bio Hack aleatório é escolhido no início de cada Batalha para ter seus efeitos dobrados."
+description_corrupted = "Ao mesmo tempo, um outro Bio Hack aleatório é escolhido no início de cada Batalha para ser desabilitado."
+contextual_field = "> Atualmente dobrando: ESPELHO DE DOR"
+contextual_field_corrupted = "> Atualmente desabilitando: ÍMPETO ASSASSINO"
 type = 1
 texture = ExtResource("8_o66do")
 rarity = 3

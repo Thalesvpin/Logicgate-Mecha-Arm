@@ -43,9 +43,8 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("4_8tc3u")
 id = 43
 name = "CALIBRAÇÃO FINA"
-description = "Quando ativado, este Implante aumenta o Valor do Multiplicador de Dano Crítico de seu próximo Acerto Crítico em +30%.
-
-> Adicional atualmente aplicado no próximo Acerto Crítico: +30 de Multiplicador de Dano Crítico."
+description = "Quando ativado, este Implante aumenta o Valor do Multiplicador de Dano Crítico de seu próximo Acerto Crítico em +30%."
+contextual_field = "> Adicional atualmente aplicado no próximo Acerto Crítico: +30 de Multiplicador de Dano Crítico."
 texture = ExtResource("7_01pqv")
 consumable = true
 uses_amount = 3

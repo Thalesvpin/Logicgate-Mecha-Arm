@@ -28,9 +28,8 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("4_pgmkf")
 id = 16
 name = "MÁQUINA VIRTUAL"
-description = "Enquanto este Implante estiver em seu Inventário, um Tech Mod não-Consumível aleatório é escolhido no início de cada Turno para ter seus efeitos dobrados.
-
-> Atualmente dobrando: BI-BINÁRIO"
+description = "Enquanto este Implante estiver em seu Inventário, um Tech Mod não-Consumível aleatório é escolhido no início de cada Turno para ter seus efeitos dobrados."
+contextual_field = "> Atualmente dobrando: BI-BINÁRIO"
 texture = ExtResource("5_fihxu")
 rarity = 2
 config = Array[ExtResource("2_fihxu")]([SubResource("Resource_dgbts")])

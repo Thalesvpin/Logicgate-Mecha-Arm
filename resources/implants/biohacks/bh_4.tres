@@ -36,12 +36,10 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("7_weh3a")
 id = 4
 name = "MARCA DA BESTA"
-description = "No fim de cada Batalha, seu Dano Base aumenta em +10% do Valor atual, permanentemente.
-
-> No fim desta Batalha: +15 Pontos de Dano Base."
-description_corrupted = "No fim de cada Batalha, sua Vida Máxima diminui em -10% do Valor atual, permanentemente.
-
-> No fim desta Batalha: -20 Pontos de Vida Máxima."
+description = "No fim de cada Batalha, seu Dano Base aumenta em +10% do Valor atual, permanentemente."
+description_corrupted = "No fim de cada Batalha, sua Vida Máxima diminui em -10% do Valor atual, permanentemente."
+contextual_field = "> No fim desta Batalha: +15 Pontos de Dano Base."
+contextual_field_corrupted = "> No fim desta Batalha: -20 Pontos de Vida Máxima."
 type = 1
 texture = ExtResource("8_q6k1v")
 rarity = 2

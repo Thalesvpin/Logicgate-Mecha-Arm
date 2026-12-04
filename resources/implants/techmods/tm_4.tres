@@ -29,9 +29,8 @@ script = ExtResource("3_uyt0a")
 id = 4
 name = "OTIMIZAÇÃO DE CÓDIGO"
 description = "No começo de cada Batalha, duas Portas Lógicas aleatórias são escolhidas para ter seu custo reduzido em -1 Token, até o fim da Batalha.
-Nenhuma Porta Lógica pode custar menos do que 1 Token.
-
-> Desconto atualmente aplicado em: NAND e XOR."
+Nenhuma Porta Lógica pode custar menos do que 1 Token."
+contextual_field = "> Desconto atualmente aplicado em: NAND e XOR."
 texture = ExtResource("4_7vkyy")
 rarity = 1
 config = Array[ExtResource("3_tbppx")]([SubResource("Resource_0man8")])

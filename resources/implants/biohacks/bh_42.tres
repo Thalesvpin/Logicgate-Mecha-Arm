@@ -40,9 +40,8 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("7_rp1cn")
 id = 42
 name = "PELE DE KEVLAR"
-description = "Enquanto este Implante estiver em seu Inventário, todos os seus Escudos têm +1 Ponto de Durabilidade extra, e um bônus de +10% de Mitigação de Dano.
-
-> Adicional de Durabilidade: +1
+description = "Enquanto este Implante estiver em seu Inventário, todos os seus Escudos têm +1 Ponto de Durabilidade extra, e um bônus de +10% de Mitigação de Dano."
+contextual_field = "> Adicional de Durabilidade: +1
 > Adicional atual de Mitigação de Dano: +100"
 type = 1
 texture = ExtResource("8_owhjj")

@@ -28,9 +28,8 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("6_3qsup")
 id = 9
 name = "REPARO DE EMERGÊNCIA"
-description = "Quando ativado, este Implante Conserta 1 de seus Escudos para a Durabilidade Máxima.
-
-> Valor atual: +3 Pontos de Conserto de Durabilidade para o Escudo 2."
+description = "Quando ativado, este Implante Conserta 1 de seus Escudos para a Durabilidade Máxima."
+contextual_field = "> Valor atual: +3 Pontos de Conserto de Durabilidade para o Escudo 2."
 type = 1
 texture = ExtResource("7_i8dcp")
 consumable = true

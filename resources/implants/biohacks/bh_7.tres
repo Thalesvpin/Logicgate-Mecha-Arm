@@ -27,9 +27,8 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("6_o2vu1")
 id = 7
 name = "PRIMEIROS SOCORROS"
-description = "Quando ativado, este Implante Cura 30% da sua Vida, instantaneamente.
-
-> Valor atual: + 300 Pontos de Vida por ativação."
+description = "Quando ativado, este Implante Cura 30% da sua Vida, instantaneamente."
+contextual_field = "> Valor atual: + 300 Pontos de Vida por ativação."
 type = 1
 texture = ExtResource("7_w6ext")
 consumable = true

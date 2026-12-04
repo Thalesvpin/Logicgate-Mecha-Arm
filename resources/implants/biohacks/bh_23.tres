@@ -29,9 +29,8 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("6_ij547")
 id = 23
 name = "LAVAGEM DE DINHEIRO"
-description = "Quando ativado, este Implante duplica o Valor atual do seu Dinheiro (limitado a gerar, no máximo, até +$2000).
-
-> Valor atual: +$500 por ativação."
+description = "Quando ativado, este Implante duplica o Valor atual do seu Dinheiro (limitado a gerar, no máximo, até +$2000)."
+contextual_field = "> Valor atual: +$500 por ativação."
 type = 1
 texture = ExtResource("7_aj127")
 rarity = 1
