@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://cqg5fsucajwhn" path="res://scripts/turn_manager.gd" id="15_cac7a"]
 [ext_resource type="PackedScene" uid="uid://e736fy4hsxec" path="res://scenes/menus/pause_menu.tscn" id="16_hl2y5"]
 [ext_resource type="PackedScene" uid="uid://c1gmf20ahycwb" path="res://scenes/menus/info_menu.tscn" id="17_8auva"]
+[ext_resource type="PackedScene" uid="uid://m5juo81qtkhf" path="res://scenes/menus/gate_info_menu.tscn" id="18_hrnlr"]
 
 [node name="GameBoard" type="Control" unique_id=862493716]
 propagate_maximum_size = true
@@ -156,5 +157,9 @@ visible = false
 layout_mode = 1
 
 [node name="InfoMenu" parent="." unique_id=170968791 instance=ExtResource("17_8auva")]
+visible = false
+layout_mode = 1
+
+[node name="GateInfoMenu" parent="." unique_id=1784959219 instance=ExtResource("18_hrnlr")]
 visible = false
 layout_mode = 1

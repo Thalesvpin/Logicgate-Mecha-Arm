@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://m5juo81qtkhf"]
+
+[ext_resource type="Script" uid="uid://cr5iahkkbsn2s" path="res://scripts/gate_info_menu.gd" id="1_4s3op"]
+[ext_resource type="PackedScene" uid="uid://deujugitfluso" path="res://scenes/buttons/infoscreen_continue_btn.tscn" id="2_dqopm"]
+[ext_resource type="Texture2D" uid="uid://nik70hvnk4im" path="res://assets/look.png" id="2_wiwop"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wiwop"]
+bg_color = Color(0.12591082, 0.12591085, 0.12591076, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[node name="GateInfoMenu" type="PanelContainer" unique_id=1784959219]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_4s3op")
+
+[node name="Background" type="PanelContainer" parent="." unique_id=662044008]
+custom_minimum_size = Vector2(475, 520)
+custom_maximum_size = Vector2(475, 520)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_wiwop")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background" unique_id=1147392561]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer" unique_id=1201133406]
+layout_mode = 2
+
+[node name="Title" type="RichTextLabel" parent="Background/MarginContainer/VBoxContainer" unique_id=1961701287]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+text = "Info"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=916262478]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.68
+
+[node name="Explanation" type="RichTextLabel" parent="Background/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1972641845]
+layout_mode = 2
+text = "LOOK!"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Background/MarginContainer/VBoxContainer/VBoxContainer" unique_id=345525833]
+layout_mode = 2
+texture = ExtResource("2_wiwop")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="CloseBtn" parent="Background/MarginContainer/VBoxContainer" unique_id=1579689076 instance=ExtResource("2_dqopm")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[connection signal="button_up" from="Background/MarginContainer/VBoxContainer/CloseBtn" to="." method="_on_close_btn_button_up"]

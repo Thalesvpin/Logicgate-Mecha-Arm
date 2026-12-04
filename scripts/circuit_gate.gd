@@ -343,7 +343,7 @@ func handle_radial_menu_selection(id: String, position: Vector2):
 		'idx_0':	#Clear wiring
 			disconnect_wires()
 		'idx_1':	#Info/Help
-			pass
+			Global.gate_info_menu.config(type)
 		'idx_2':	#Sell gate
 			delete_gate()
 		'idx_3':	#Cancel

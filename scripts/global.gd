@@ -35,6 +35,7 @@ var shop
 var actions_panel_sandbox
 var telemetry_bar
 var pause_menu: PanelContainer
+var gate_info_menu
 #endregion
 
 #control variables

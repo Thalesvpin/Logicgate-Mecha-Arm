@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://jta7nyk7ff3f"]
 
-[ext_resource type="Script" uid="uid://cjhrvpwfrymeu" path="res://scenes/tooltips/enemy_tooltip.gd" id="1_vmmby"]
+[ext_resource type="Script" uid="uid://cjhrvpwfrymeu" path="res://scripts/enemy_tooltip.gd" id="1_vmmby"]
 [ext_resource type="Shader" uid="uid://clugnodh13dv8" path="res://shaders/gradientRect_master_shader.gdshader" id="2_7byh2"]
 
 [sub_resource type="Gradient" id="Gradient_btdbl"]

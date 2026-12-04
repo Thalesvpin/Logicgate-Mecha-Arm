@@ -123,11 +123,10 @@
 				"priority": 3.0
 			},
 			{
-				"text": "melhorar pacing do turno:\na cada input da lista de execução, fazer nessa ordem, com um delay entre cada ação:\n- acender a luz do input\n- trocar o indicador de inputs na barra de teste\n- acender o circuito em roxo / mostrar o output\n- piscar o output correspondente na caixa de output preview + piscar a ação correspondente\n- aplicar o efeito da ação",
+				"text": "CONFIGURAR EM GameBoard/TurnManager\n\nmelhorar pacing do turno:\na cada input da lista de execução, fazer nessa ordem, com um delay entre cada ação:\n- acender a luz do input\n- trocar o indicador de inputs na barra de teste\n- acender o circuito em roxo / mostrar o output\n- piscar o output correspondente na caixa de output preview + piscar a ação correspondente\n- aplicar o efeito da ação",
 				"tags": [
 					"script",
 					"combate",
-					"T1",
 					"T2"
 				],
 				"timestamp": 1796169515.484,
@@ -235,7 +234,6 @@
 					"script",
 					"visual",
 					"combate",
-					"T1",
 					"T2"
 				],
 				"timestamp": 1796175378.896,
