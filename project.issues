@@ -218,7 +218,7 @@
 					"T1"
 				],
 				"timestamp": 1796174899.686,
-				"priority": 1.0
+				"priority": 0.0
 			},
 			{
 				"text": "visuais do menu principal",
@@ -612,7 +612,7 @@
 					"T1"
 				],
 				"timestamp": 1796355339.248,
-				"priority": 1.0
+				"priority": 0.0
 			}
 		]
 	}
