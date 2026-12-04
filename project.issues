@@ -57,18 +57,6 @@
 				"priority": 2.0
 			},
 			{
-				"text": "Colocar Tooltips nos pacotes\n- Nome\n- Preço\n- Quantidade de Opções\n- Quantidade de Escolhas\n- Conteúdo (tech mods, bio hacks, tech mods e bio hacks)\n- Tags extra (corrompido: apenas itens corrompidos)",
-				"tags": [
-					"script",
-					"visual",
-					"loja",
-					"T2",
-					"T1"
-				],
-				"timestamp": 1796168969.173,
-				"priority": 1.0
-			},
-			{
 				"text": "BUG: FAZER UM LOOP NOS CIRCUITOS MATA O FPS - TESTAR NUMA BUILD EXPORTADA",
 				"tags": [
 					"bug",
@@ -124,18 +112,6 @@
 				"priority": 2.0
 			},
 			{
-				"text": "tooltip nos inimigos\n- Nome\n- Fraco/Médio/Forte/Boss\n- Se for boss, listar aqui as habilidades especiais do boss\n- Facção\n- Vida 834/1000\n- Dano\n- Ações",
-				"tags": [
-					"script",
-					"visual",
-					"combate",
-					"T2",
-					"T1"
-				],
-				"timestamp": 1796169394.99,
-				"priority": 1.0
-			},
-			{
 				"text": "criar botões e contadores de implantes consumíveis (diferenciar botões dos tech mods e dos bio hacks)",
 				"tags": [
 					"script",
@@ -155,7 +131,7 @@
 					"T2"
 				],
 				"timestamp": 1796169515.484,
-				"priority": 1.0
+				"priority": 0.0
 			},
 			{
 				"text": "printar ações dos inimigos na batalha (wall)",
@@ -167,7 +143,7 @@
 					"T1"
 				],
 				"timestamp": 1796169542.148,
-				"priority": 1.0
+				"priority": 2.0
 			},
 			{
 				"text": "janela de \"info\":\n- controles\n- regras para liberar a execução\n- ",
@@ -176,16 +152,6 @@
 					"T2"
 				],
 				"timestamp": 1796169563.345,
-				"priority": 1.0
-			},
-			{
-				"text": "ajustar barras de vida/escudo/etc do jogador",
-				"tags": [
-					"visual",
-					"combate",
-					"T2"
-				],
-				"timestamp": 1796169609.782,
 				"priority": 1.0
 			},
 			{
@@ -516,15 +482,6 @@
 				"priority": 10.0
 			},
 			{
-				"text": "nomear todos os implantes",
-				"tags": [
-					"visual",
-					"T2"
-				],
-				"timestamp": 1796177893.019,
-				"priority": 1.0
-			},
-			{
 				"text": "diferenciar ícones de mini packs e big packs",
 				"tags": [
 					"visual",
@@ -538,7 +495,6 @@
 				"tags": [
 					"script",
 					"visual",
-					"T1",
 					"T2"
 				],
 				"timestamp": 1796178471.377,
@@ -550,6 +506,7 @@
 					"script",
 					"visual",
 					"bug",
+					"T2",
 					"T1"
 				],
 				"timestamp": 1796178657.328,
@@ -565,19 +522,6 @@
 				],
 				"timestamp": 1796178749.295,
 				"priority": 10.0
-			},
-			{
-				"text": "terminar battle tutorial",
-				"tags": [
-					"script",
-					"visual",
-					"tutorial",
-					"testar",
-					"T1",
-					"T2"
-				],
-				"timestamp": 1796244885.289,
-				"priority": 1.0
 			},
 			{
 				"text": "reroll icon overlay em cima dos itens que são de fato ressorteados, quando o jogador passar o mouse por cima do botão de reroll",
@@ -611,15 +555,6 @@
 					"T2"
 				],
 				"timestamp": 1796259069.765,
-				"priority": 1.0
-			},
-			{
-				"text": "separar botões de tutorial no menu principal",
-				"tags": [
-					"script",
-					"T1"
-				],
-				"timestamp": 1796259117.436,
 				"priority": 1.0
 			},
 			{
@@ -668,6 +603,15 @@
 					"T1"
 				],
 				"timestamp": 1796354816.007,
+				"priority": 1.0
+			},
+			{
+				"text": "trocar style box do panelcontainer dos icones dos implantes dependendo se for tech mod ou bio hack",
+				"tags": [
+					"script",
+					"T1"
+				],
+				"timestamp": 1796355339.248,
 				"priority": 1.0
 			}
 		]

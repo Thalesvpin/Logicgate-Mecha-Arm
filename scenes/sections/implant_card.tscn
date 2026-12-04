@@ -3,6 +3,7 @@
 [ext_resource type="StyleBox" uid="uid://dm33npd24kf11" path="res://resources/style_boxes/biohack_bg_stylebox_flat.tres" id="1_530ae"]
 [ext_resource type="Script" uid="uid://dx218n1ue8ida" path="res://scripts/implant_card.gd" id="2_530ae"]
 [ext_resource type="Texture2D" uid="uid://b6okv4o605ffy" path="res://assets/mod_icon.png" id="3_5wyd8"]
+[ext_resource type="StyleBox" uid="uid://cuey57m7cqofr" path="res://StyleBoxes/bio_hack_frame.tres" id="3_kqo0f"]
 [ext_resource type="Texture2D" uid="uid://b8l68f41218q5" path="res://assets/rarity_placeholder.png" id="4_0ih7b"]
 [ext_resource type="FontFile" uid="uid://dpg6g0sfuslpi" path="res://fonts/VileR Oldschool Fonts/windows_command_prompt.ttf" id="4_fb24f"]
 [ext_resource type="Texture2D" uid="uid://cmge5yrejrvvy" path="res://assets/TCC_icon_rarity_corrupted.png" id="5_5wyd8"]
@@ -20,8 +21,6 @@ border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 border_color = Color(1, 0.5019608, 0, 1)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a7lv4"]
 
 [sub_resource type="FontVariation" id="FontVariation_bv6uq"]
 base_font = ExtResource("4_fb24f")
@@ -88,7 +87,7 @@ custom_maximum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxEmpty_a7lv4")
+theme_override_styles/panel = ExtResource("3_kqo0f")
 
 [node name="ModifierTexture" type="TextureRect" parent="MarginContainer/RarityOutline/MarginContainer/HBoxContainer/PanelContainer" unique_id=2099639790]
 layout_mode = 2
