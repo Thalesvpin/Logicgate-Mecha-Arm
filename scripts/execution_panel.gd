@@ -13,6 +13,7 @@ extends PanelContainer
 @export_custom(PROPERTY_HINT_NONE, "suffix: s") var hold_run_duration: float = 2.0
 var timer: float = 0.0
 var holding_run: bool = false
+var locked: bool = false
 
 func _ready() -> void:
 	EventBus.turn_started.connect(start_turn)
@@ -27,9 +28,9 @@ func _process(delta: float) -> void:
 	elif timer > 0:
 		timer -= delta
 	progress_shader.material.set_shader_parameter("progress", timer/hold_run_duration)
-	if Global.can_submit:
+	if !locked && Global.can_submit:
 		run_btn.disable(false)
-	else:
+	elif !run_btn.disabled:
 		run_btn.disable()
 
 func submit() -> void:
@@ -85,16 +86,13 @@ func stop_timer() -> void:
 	if holding_run:
 		timer = 0.0
 	var shader = progress_shader.material as ShaderMaterial
-	#var tween = create_tween()
-	#tween.tween_property(shader, "shader_parameter/progress", 0, 1.0)
-	#progress_shader.material.set_shader_parameter("progress", 1)
 
 func lock_submit() -> void:
-	run_btn.disabled = true
+	locked = true
 	run_btn.disable()
 
 func unlock_submit() -> void:
-	run_btn.disabled = false
+	locked = false
 	run_btn.disable(false)
 
 func turn_on_light(idx: int) -> void:

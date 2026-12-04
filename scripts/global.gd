@@ -380,7 +380,9 @@ func get_random_implant(exclude: Array = [], type: Implant.Type = -1, attempts: 
 		list = all_legendary if type == -1 else tm_legendary if type == Implant.Type.TECH_MOD else bh_legendary
 	
 	if list.is_empty():
-		return result
+		if attempts > 20:
+			return null
+		return get_random_implant(exclude, type, attempts + 1)
 	chance  = Global.random.next() % list.size()
 	if exclude.has(list[chance]):
 		if attempts > 10:
@@ -388,6 +390,8 @@ func get_random_implant(exclude: Array = [], type: Implant.Type = -1, attempts: 
 		result = get_random_implant(exclude, type, attempts+1)
 	else:
 		result = list[chance]
+	
+	
 	return result
 
 func get_random_corrupted_implant(exclude: Array = [], attempt: int = 0) -> Implant:

@@ -189,15 +189,13 @@ func activate() -> void:
 			Global.implant_manager.remove_bio_hack(resource)
 
 func disable() -> void:
-	print('implant disabled')
-	modulate = Color('#353535')
+	#modulate = Color('#353535')
 	activator_btn.disable()
 	activator_btn_small.disable()
 	activator_btn_compact.disable()
 
 func enable() -> void:
-	print('implant enabled')
-	modulate = Color('#ffffff')
+	#modulate = Color('#ffffff')
 	activator_btn.disable(false)
 	activator_btn_small.disable(false)
 	activator_btn_compact.disable(false)

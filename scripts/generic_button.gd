@@ -9,9 +9,12 @@ func _ready() -> void:
 	disable(disabled)
 
 func disable(value: bool = true):
+	if value == disabled:
+		return
 	disabled = value
 	if value: 
 		_disabled.show()
+		print('sim!')
 	else:
 		_disabled.hide()
 
