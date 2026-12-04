@@ -70,3 +70,9 @@ func _on_top_tab_2_pressed() -> void:
 
 func _on_top_tab_3_pressed() -> void:
 	change_page(3)
+
+
+
+func _on_visibility_changed() -> void:
+	if visible: 
+		change_page(1)
