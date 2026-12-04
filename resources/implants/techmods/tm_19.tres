@@ -29,7 +29,9 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("4_h8tj2")
 id = 19
 name = "INTEGRAÇÃO ORGÂNICA"
-description = "Ganhe +10% de Dano Crítico para cada raridade diferente de Bio Hack presente no Inventário."
+description = "Seu Multiplicador de Dano Crítico ganha um bônus de +10% em seu Valor para cada raridade diferente de Bio Hack presente no seu Inventário.
+
+> Adicional atualmente aplicado: +40% de Multiplicador de Dano Crítico."
 texture = ExtResource("5_mjf3q")
 rarity = 1
 config = Array[ExtResource("2_mjf3q")]([SubResource("Resource_epeqv")])

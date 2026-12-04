@@ -24,7 +24,11 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("4_6h528")
 id = 26
 name = "ACELERAÇÃO DE HARDWARE"
-description = "Sempre que o jogador causar Dano em Turnos consecutivos, o Dano aumenta progressivamente. Este bônus de Dano é removido assim que a Batalha acaba, ou caso o jogador jogue um Turno sem efetuar nenhum ataque."
+description = "Seu Dano Base ganha progressivamente um bônus de +10% em seu Valor a cada Turno consecutivo em que você cause qualquer tipo de Dano.
+Este bônus é removido no fim de cada Batalha, ou caso você não cause nenhum tipo de Dano em um Turno.
+
+> Sequência de Turnos com Dano Consecutivos atual: 3 Turnos.
+> Adicional atualmente aplicado: +30% de Dano Base."
 texture = ExtResource("5_f086j")
 rarity = 1
 config = Array[ExtResource("2_f086j")]([SubResource("Resource_7x6ty")])

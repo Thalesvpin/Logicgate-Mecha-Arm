@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://cvla25wgnutm8"
 
 [sub_resource type="Resource" id="Resource_tpfce"]
 script = ExtResource("4_ehhxo")
-amount = 3
+amount = 5
 metadata/_custom_type_script = "uid://b0v8s4w71fv8r"
 
 [sub_resource type="Resource" id="Resource_40heo"]
@@ -28,7 +28,7 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("3_o4lil")
 id = 1
 name = "EXPANSÃO DE MEMÓRIA"
-description = "Em cada Batalha em que este Tech Mod estiver no Inventário do jogador, +3 Tokens de Circuito adicionais estarão disponíveis no Inventário de Portas. Os Tokens extra são garantidos no começo da Batalha, e permanecem no Inventário de Portas do jogador até o fim da Batalha, mesmo que este Tech Mod seja vendido no meio de uma Batalha."
+description = "Enquanto este Implante estiver no seu Inventário, você tem um adicional de +5 Tokens de Portas Lógicas em cada Batalha."
 texture = ExtResource("4_6mqew")
 config = Array[ExtResource("3_5rn06")]([SubResource("Resource_40heo")])
 metadata/_custom_type_script = "uid://bljex6smxx3gr"

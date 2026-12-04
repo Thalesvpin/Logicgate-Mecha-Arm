@@ -48,13 +48,11 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("9_rxr70")
 id = 21
 name = "MEDIDAS DESESPERADAS"
-description = "Quando ativado, este Bio Hack Cura a sua Vida até o Máximo, e conserta todos os Escudos
-Quando ativado, este Implante Cura 100% de sua Vida, e Conserta 100% todos os seus Escudos.
+description = "Quando ativado, este Implante Cura 100% de sua Vida, e Conserta 100% todos os seus Escudos.
 
 > Cura de Vida: +900
 > Conserto de Escudos: +9"
-description_corrupted = "Diminui permanentemente  -10% pontos do seu Dano Base e -10% de Vida Máxima.
-Quando ativado, este Implante diminui seu Dano Base em -20%, e sua Vida Máxima em -30%, permanentemente.
+description_corrupted = "Quando ativado, este Implante diminui seu Dano Base em -20%, e sua Vida Máxima em -30%, permanentemente.
 
 > Redução do Dano Base: -30
 > Redução de Vida Máxima: -300"

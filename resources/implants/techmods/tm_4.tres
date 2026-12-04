@@ -28,7 +28,10 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("3_uyt0a")
 id = 4
 name = "OTIMIZAÇÃO DE CÓDIGO"
-description = "no começo de toda Batalha, duas Portas Lógicas aleatórias são sorteadas para custar -1 Token. Durante uma Batalha contra um Chefe, três Portas Lógicas aleatórias são sorteadas. Nenhuma Porta Lógica pode custar menos que 1 Token. Todas as Portas Lógicas voltam ao seu valor original assim que a Batalha acaba."
+description = "No começo de cada Batalha, duas Portas Lógicas aleatórias são escolhidas para ter seu custo reduzido em -1 Token, até o fim da Batalha.
+Nenhuma Porta Lógica pode custar menos do que 1 Token.
+
+> Desconto atualmente aplicado em: NAND e XOR."
 texture = ExtResource("4_7vkyy")
 rarity = 1
 config = Array[ExtResource("3_tbppx")]([SubResource("Resource_0man8")])

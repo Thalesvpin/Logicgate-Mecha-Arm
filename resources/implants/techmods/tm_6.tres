@@ -42,7 +42,8 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("3_df7q6")
 id = 6
 name = "AMPLIFICADOR DE SINAL"
-description = "cada Porta NAND que o jogador adiciona ao Circuito aumenta o Dano Base em +15% neste Turno."
+description = "cada Porta NAND que o jogador adiciona ao Circuito aumenta o Dano Base em +15% neste Turno.
+Cada Porta NAND utilizada em um Circuito submetido aumenta seu Dano Base em +5% neste mesmo Turno."
 texture = ExtResource("4_bqmeu")
 rarity = 1
 uses_amount = 3

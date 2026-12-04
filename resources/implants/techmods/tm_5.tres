@@ -29,7 +29,10 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("3_wrern")
 id = 5
 name = "ATUALIZAÇÃO DE FIRMWARE"
-description = "quando este Tech Mod é ativado, uma Porta Lógica aleatória é sorteada para custar -1 Token permanentemente, com uma chance de que uma segunda Porta Lógica também seja sorteada para receber a mesma modificação permanente. Pode ser usado até 1 vez (por padrão)."
+description = "Quando ativado, este Implante reduz o custo de uma Porta Lógica aleatória em -1 Token, permanentemente.
+Nenhuma Porta Lógica pode custar menos do que 1 Token.
+
+> Portas Lógicas atualmente disponíveis para receber o desconto: AND, NAND, XNOR."
 texture = ExtResource("5_wrern")
 rarity = 3
 consumable = true

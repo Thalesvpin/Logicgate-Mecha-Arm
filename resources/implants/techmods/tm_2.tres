@@ -55,7 +55,10 @@ metadata/_custom_type_script = "uid://bkcbldakg52tc"
 script = ExtResource("3_c4bdw")
 id = 2
 name = "ENGENHARIA PRECISA"
-description = "caso o seu Circuito tenha exatamente 5 Portas Lógicas, todo Dano infligido sobre os inimigos neste Turno é triplicado. Esse efeito só acontece uma única vez durante uma Batalha."
+description = "Caso o Circuito submetido utilize exatamente 5 Portas Lógicas, todo Dano infligido sobre os Inimigos neste mesmo Turno é triplicado.
+Esse efeito só acontece uma única vez durante cada Batalha.
+
+> Status: ativado."
 texture = ExtResource("4_sgwbv")
 rarity = 2
 config = Array[ExtResource("4_uhuu7")]([SubResource("Resource_ssc3c"), SubResource("Resource_13s0i")])
