@@ -62,6 +62,8 @@ shader_parameter/overlay_opacity_pulse_min_offset = -0.5
 shader_parameter/overlay_opacity_pulse_max_offset = 0.5
 shader_parameter/corner_radii = Vector4(0, 0, 0, 0)
 shader_parameter/use_beveled_corners = false
+shader_parameter/enable_independent_beveled_corners = false
+shader_parameter/independent_beveled_corners = 0
 shader_parameter/enable_outline = false
 shader_parameter/outline_ignore_base_distortion = false
 shader_parameter/outline_ignore_base_color_grading = true
@@ -285,7 +287,7 @@ custom_minimum_size = Vector2(0, 5)
 custom_maximum_size = Vector2(-1, 5)
 layout_mode = 2
 
-[node name="StatValue" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1765964338]
+[node name="ContextualField" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1765964338]
 visible = false
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
@@ -297,7 +299,7 @@ fit_content = true
 autowrap_mode = 2
 horizontal_alignment = 2
 
-[node name="StatValueCorrupted" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1748026678]
+[node name="ContextualFieldCorrupted" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1748026678]
 visible = false
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
