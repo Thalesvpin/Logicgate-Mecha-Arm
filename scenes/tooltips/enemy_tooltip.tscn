@@ -640,6 +640,7 @@ scroll_active = false
 autowrap_mode = 2
 
 [node name="Shield" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1157407031]
+visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 19
@@ -680,9 +681,11 @@ scroll_active = false
 autowrap_mode = 2
 
 [node name="Spacer" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1857000615]
+visible = false
 layout_mode = 2
 
 [node name="SpecialAbilitiesBox" type="PanelContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=791003083]
+visible = false
 layout_mode = 2
 
 [node name="SpecialAbilitiesBackground" type="ColorRect" parent="MarginContainer/MarginContainer/VBoxContainer/SpecialAbilitiesBox" unique_id=528741713]

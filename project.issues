@@ -621,6 +621,54 @@
 				],
 				"timestamp": 1796259117.436,
 				"priority": 1.0
+			},
+			{
+				"text": "ajustar valores e formatação da tooltip dos inimigos seguindo o modelo",
+				"tags": [
+					"script",
+					"combate",
+					"T1"
+				],
+				"timestamp": 1796354342.403,
+				"priority": 1.0
+			},
+			{
+				"text": "Nomear Pack Name Tooltips",
+				"tags": [
+					"visual",
+					"loja",
+					"T2"
+				],
+				"timestamp": 1796354731.932,
+				"priority": 1.0
+			},
+			{
+				"text": "Colocar condição nova nos implantes consumíveis, que impede alguns implantes consumíveis de serem ativados na loja (ou seja, fora das batalhas). Tem que ser um toggle, determinado caso a caso.",
+				"tags": [
+					"script",
+					"T1"
+				],
+				"timestamp": 1796354768.18,
+				"priority": 4.0
+			},
+			{
+				"text": "Colocar condição nova nos implantes consumíveis, que impede TODOS os implantes consumíveis de serem ativados durante o turno de inimigos.",
+				"tags": [
+					"script",
+					"T1"
+				],
+				"timestamp": 1796354794.665,
+				"priority": 4.0
+			},
+			{
+				"text": "ajustar valores e formatação da tooltip dos pacotes seguindo o modelo",
+				"tags": [
+					"script",
+					"loja",
+					"T1"
+				],
+				"timestamp": 1796354816.007,
+				"priority": 1.0
 			}
 		]
 	}

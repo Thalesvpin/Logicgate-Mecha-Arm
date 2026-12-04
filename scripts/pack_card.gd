@@ -14,6 +14,7 @@ const PACK_ICON_TEMPLATE = "uid://0ysjvolv0vqk"
 @export var choices_amount: Dictionary[Type, int]
 @export var pack_title: Dictionary[Type, String]
 @export var pack_name: Dictionary[Type, String]
+@export var pack_name_tooltip: Dictionary[Type, String]
 @export var pack_icon: Dictionary[Type, PackedScene]
 @export var pack_background: Dictionary[Type, PackedScene]
 const PACK_TOOLTIP = preload("uid://bdt2hwoeoc70r")
