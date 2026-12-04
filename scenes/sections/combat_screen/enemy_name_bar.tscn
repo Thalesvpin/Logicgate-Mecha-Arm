@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://drjmtsanjhavq" path="res://scripts/enemy_name_bar.gd" id="1_epf03"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a7lv4"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dvq6j"]
 bg_color = Color(0.20392157, 0.20392157, 0.20392157, 1)
 border_width_left = 4
@@ -46,33 +48,38 @@ metadata/_live_palette_bindings = {
 "bg_color": "7cls6"
 }
 
-[node name="EnemyNameBar" type="Control" unique_id=1251090961]
-layout_mode = 3
-anchors_preset = 0
-size_flags_horizontal = 0
-size_flags_vertical = 0
-script = ExtResource("1_epf03")
-
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1098457730]
-custom_maximum_size = Vector2(500, 40)
-layout_mode = 1
+[node name="EnemyNameBar" type="PanelContainer" unique_id=2096325135]
+custom_minimum_size = Vector2(280, 40)
+custom_maximum_size = Vector2(408, 40)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -203.9425
+offset_left = -204.0
 offset_top = -20.0
-offset_right = 203.9425
+offset_right = 204.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(194, 77)
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxEmpty_a7lv4")
+script = ExtResource("1_epf03")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1098457730]
+custom_maximum_size = Vector2(500, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 46)
+offset_transform_visual_only = false
 theme_override_styles/panel = SubResource("StyleBoxFlat_dvq6j")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1679601628]
+[node name="HBoxContainer" type="MarginContainer" parent="PanelContainer" unique_id=1994894964]
 layout_mode = 2
-alignment = 1
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_right = 6
 
 [node name="Target" type="RichTextLabel" parent="PanelContainer/HBoxContainer" unique_id=395796793]
 propagate_maximum_size = true
@@ -86,12 +93,7 @@ vertical_alignment = 1
 
 [node name="TurnIndex" type="PanelContainer" parent="." unique_id=756270696]
 visible = false
-layout_mode = 1
-offset_left = -176.0
-offset_top = -21.0
-offset_right = -132.0
-offset_bottom = 23.0
-pivot_offset = Vector2(225, 79)
+layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_epf03")
 
 [node name="TurnIndexLabel" type="Label" parent="TurnIndex" unique_id=1562276354]
@@ -102,12 +104,7 @@ horizontal_alignment = 1
 
 [node name="ActionsCounter" type="PanelContainer" parent="." unique_id=1735449272]
 visible = false
-layout_mode = 1
-offset_left = 136.0
-offset_top = -22.0
-offset_right = 180.0
-offset_bottom = 22.0
-pivot_offset = Vector2(-92, 79)
+layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xhhfw")
 
 [node name="ActionsCounterLabel" type="Label" parent="ActionsCounter" unique_id=67488422]

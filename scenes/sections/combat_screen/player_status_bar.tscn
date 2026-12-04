@@ -1016,8 +1016,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_vvvff")
 script = ExtResource("1_bsxa0")
 
 [node name="Background" type="PanelContainer" parent="." unique_id=674051279]
-custom_minimum_size = Vector2(693, 154)
-custom_maximum_size = Vector2(693, 154)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_a7lv4")
 
@@ -1202,16 +1200,9 @@ layout_mode = 2
 [node name="PanelContainer" type="PanelContainer" parent="Name" unique_id=1422679739]
 custom_minimum_size = Vector2(325, 40)
 custom_maximum_size = Vector2(325, 40)
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -162.5
-offset_top = -42.0
-offset_right = 162.5
-offset_bottom = -2.0
+layout_mode = 0
+offset_right = 693.0
+offset_bottom = 154.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_tjqua")

@@ -533,6 +533,7 @@ size_flags_stretch_ratio = 0.3
 
 [node name="MidBottomPanels" type="VBoxContainer" parent="SubViewportContainer/SubViewport/PanelContainer" unique_id=845414275]
 z_index = 1
+custom_minimum_size = Vector2(695, 215)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
@@ -540,8 +541,9 @@ theme_override_constants/separation = 21
 
 [node name="EnemyNameBar" parent="SubViewportContainer/SubViewport/PanelContainer/MidBottomPanels" unique_id=1251090961 instance=ExtResource("6_rn7nk")]
 layout_mode = 2
-size_flags_horizontal = 4
-offset_transform_enabled = true
+size_flags_vertical = 0
+offset_transform_position = Vector2(0, 88)
+offset_transform_visual_only = false
 
 [node name="PlayerStatusBar" parent="SubViewportContainer/SubViewport/PanelContainer/MidBottomPanels" unique_id=1684298736 instance=ExtResource("3_n1e1p")]
 layout_mode = 2
