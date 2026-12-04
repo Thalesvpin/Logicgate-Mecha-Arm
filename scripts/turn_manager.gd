@@ -1,5 +1,28 @@
 extends Node
 
+@export_group('Pacing')
+@export_subgroup('Delays')
+##Delay happens BEFORE the respective event
+@export var execution_sequence_light_delay: float
+##Delay happens BEFORE the respective event
+@export var input_bar_value_insertion_delay: float
+##purple circuit[br]Delay happens BEFORE the respective event
+@export var verify_output_delay: float
+##light up matched action in action bar[br]Delay happens BEFORE the respective event
+@export var confirm_output_delay: float
+##Delay happens BEFORE the respective event
+@export var execute_action_delay: float
+##Delay happens BEFORE the respective event
+@export var enemy_turn_start_delay: float
+##Delay happens BEFORE the respective event
+@export var enemy_action_delay: float
+@export_subgroup('Durations')
+##purple circuit
+@export var verify_output_duration: float
+#lit up matched action in action bar
+@export var confirm_output_duration: float
+@export var pulse_repeat_blink_duration: float
+
 var turn_sequence: Array = ['player']
 var turn_idx: int = 0
 var turn_token: int = 0

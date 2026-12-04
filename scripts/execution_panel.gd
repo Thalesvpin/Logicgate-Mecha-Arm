@@ -36,24 +36,25 @@ func _process(delta: float) -> void:
 func submit() -> void:
 	print('submit')
 	EventBus.submit_circuit.emit()
-	await run_pulse(0, 4.0)
-	await run_pulse(1, 4.0)
-	await run_pulse(2, 2.0)
+	await run_pulse(0)
+	await run_pulse(1)
+	await run_pulse(2)
 	turn_on_light(-1)
 
-func run_pulse(idx: int, wait: float) -> void:
+func run_pulse(idx: int) -> void:
+	await get_tree().create_timer(Global.turn_manager.execution_sequence_light_delay).timeout
 	turn_on_light(idx)
 	var repeat = wants_repeat(idx)
 	EventBus.pulse.emit(idx)
-	await get_tree().create_timer(wait).timeout
-	if not repeat:
+	#await get_tree().create_timer(wait).timeout
+	if !repeat:
 		return
 	EventBus.pulse_replay = true
 	turn_on_light(-1)
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(Global.turn_manager.pulse_repeat_blink_duration).timeout
 	turn_on_light(idx)
 	EventBus.pulse.emit(idx)
-	await get_tree().create_timer(wait).timeout
+	#await get_tree().create_timer(wait).timeout
 	EventBus.pulse_replay = false
 
 func wants_repeat(idx: int) -> bool:
@@ -62,7 +63,7 @@ func wants_repeat(idx: int) -> bool:
 			continue
 		for module in implant.config:
 			for ef in module.effect:
-				if ef is DuplicatePulseEffect and ef.pulse_index - 1 == idx and ef.take_chance():
+				if ef is DuplicatePulseEffect && ef.pulse_index - 1 == idx && ef.take_chance():
 					return true
 	return false
 

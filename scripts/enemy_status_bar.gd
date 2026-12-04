@@ -61,10 +61,6 @@ func _ready() -> void:
 	#update()
 	setup()
 
-#func _input(event: InputEvent) -> void:
-	#if event.is_action_pressed("test"):
-		#subtract_from_shield(10)
-
 func setup() -> void:
 	health_bar_placeholder.value = 100
 	health_counter.text = str(config.health)
@@ -76,9 +72,6 @@ func update(animate: bool = false) -> void:
 	set_health_value(stats[Stats.List.CURRENT_HEALTH], animate)
 	set_shield_value(stats[Stats.List.CURRENT_SHIELD])
 	set_turn_idx()
-	
-	#set_afflicted_element(stats[Stats.List.CURRENT_AFFLICTED_ELEMENT], enemy['afflicted_count'])
-	#set_elemental(stats[Stats.List.CURRENT_ELEMENTALS], enemy['elemental_lvl'])
 
 func update_turn(_arg = null) -> void:
 	await get_tree().create_timer(1).timeout
@@ -90,21 +83,8 @@ func enemy_swap() -> void:
 	tween.set_parallel(false)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, 'position', Vector2(position.x, original_position.y-size.y), swap_bar_tween_duration)
-	
 	tween.tween_callback(update)
-	
 	tween.tween_property(self, 'position', Vector2(position.x, original_position.y), swap_bar_tween_duration)
-
-#func check_elemental_counters() -> void:
-	#if afflicted_counter < 10:
-		#afflicted_number_bg.position.x = 32
-		#afflicted_number_bg.size.x = 10
-	#elif afflicted_counter < 100:
-		#afflicted_number_bg.position.x = 23
-		#afflicted_number_bg.size.x = 19
-	#elif afflicted_counter < 1000:
-		#afflicted_number_bg.position.x = 14
-		#afflicted_number_bg.size.x = 28
 
 func progress_bar_animation(bar: Node, new_value: int, callback = null) -> void:
 	var tween = create_tween()
@@ -127,8 +107,6 @@ func set_health_value(value: float, animate: bool = false) -> void:
 	else:
 		health_bar_placeholder.value = percentage
 		alive_check()
-	
-	#health_bar_placeholder.value = percentage
 
 func alive_check():
 	if health_aux <= 0:

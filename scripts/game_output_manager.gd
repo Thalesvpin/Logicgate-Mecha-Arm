@@ -44,12 +44,12 @@ func get_output() -> Variant:
 	return result
 
 func submit(queue_idx: int) -> void:
+	await get_tree().create_timer(Global.turn_manager.verify_output_delay).timeout
 	output = get_output()
 	print('output: ', output)
 	Global.change_wires_color(Color('purple'))
-	await get_tree().create_timer(Global.action_duration).timeout
 	Global.circuit_editor.compare_output(output)
-	await get_tree().create_timer(Global.action_duration).timeout
+	await get_tree().create_timer(Global.turn_manager.verify_output_duration).timeout
 	Global.reset_wires_color()
 	EventBus.tick.emit()
 	if queue_idx == 2:

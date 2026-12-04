@@ -25,7 +25,9 @@ func setup_signals() -> void:
 
 func attack() -> void:
 	print('Light Attack')
+	await delay(Global.turn_manager.confirm_output_delay)
 	Global.actions_panel_sandbox.light_up_attack()
+	await delay(Global.turn_manager.execute_action_delay)
 	var effect = DealDamageEffect.new()
 	effect.amount = 0
 	effect.apply()
@@ -33,19 +35,25 @@ func attack() -> void:
 
 func heavy_attack() -> void:
 	print('Heavy Attack')
+	await delay(Global.turn_manager.confirm_output_delay)
 	Global.actions_panel_sandbox.light_up_heavy_attack()
+	await delay(Global.turn_manager.execute_action_delay)
 	var effect = HeavyAttackEffect.new()
 	effect.apply()
 
 func charge_attack() -> void:
 	print('Heavy Attack Charged')
+	await delay(Global.turn_manager.confirm_output_delay)
 	Global.actions_panel_sandbox.light_up_charge_heavy_attack()
+	await delay(Global.turn_manager.execute_action_delay)
 	var effect = ChargeHeavyAttackEffect.new()
 	effect.apply()
 
 func self_dmg(value: int = 0) -> void:
 	print('Self Damage ')
+	await delay(Global.turn_manager.confirm_output_delay)
 	Global.actions_panel_sandbox.light_up_self_damage()
+	await delay(Global.turn_manager.execute_action_delay)
 	var effect = SelfDamageEffect.new()
 	if value == 0:
 		var base_dmg = Global.run_stats.player_stats[Stats.List.BASE_ATTACK_DAMAGE]
@@ -58,14 +66,18 @@ func self_dmg(value: int = 0) -> void:
 
 func heal() -> void:
 	print('Heal')
+	await delay(Global.turn_manager.confirm_output_delay)
 	Global.actions_panel_sandbox.light_up_heal()
+	await delay(Global.turn_manager.execute_action_delay)
 	var effect = HealEffect.new()
 	effect.amount = 0
 	effect.apply()
 
 func repair_shield() -> void:
 	print('Repair Shield')
+	await delay(Global.turn_manager.confirm_output_delay)
 	Global.actions_panel_sandbox.light_up_shield_regen()
+	await delay(Global.turn_manager.execute_action_delay)
 	var effect = RepairShieldEffect.new()
 	effect.amount = Global.run_stats.player_stats[Stats.List.BASE_SHIELD_REPAIR]
 	effect.apply()
@@ -77,3 +89,6 @@ func take_damage(context) -> void:
 	var effect = TakeDamageEffect.new()
 	effect.amount = context["damage"]
 	effect.apply(context)
+
+func delay(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout

@@ -39,6 +39,7 @@ func reset_inputs() -> void:
 	
 
 func submit(queue_idx: int) -> void:
+	await get_tree().create_timer(Global.turn_manager.input_bar_value_insertion_delay).timeout
 	var value: int = Global.dec_to_bin(Global.circuit_editor.execution_sequence[queue_idx])
 	var str = '%04d' % value
 	var aux
@@ -51,7 +52,6 @@ func submit(queue_idx: int) -> void:
 		aux = int(str[i])
 		children[i].set_value(bool(aux))
 	
-	await get_tree().create_timer(0.1).timeout
 	Global.output_manager.submit(queue_idx)
 
 func prevent_click(value: bool):

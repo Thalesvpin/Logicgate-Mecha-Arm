@@ -15,10 +15,7 @@ var critic_mult: float
 var mitigation_percent: float
 var current_elemental: Variant
 @export var movement_tween_duration: float = 0.8
-##Applied as the turn begins
-@export var turn_start_delay: float = 2
 ##Applied after an action is executed. Does not wait for the action animation to begin!
-@export var between_actions_delay: float = 2
 var type: Enemy.Type
 
 var stats: Dictionary[Stats.List, Variant] = {
@@ -91,7 +88,7 @@ func heal() -> void:
 	stats[Stats.List.CURRENT_HEALTH] += stats[Stats.List.BASE_HEAL]
 
 func repair_shield() -> void:
-	stats[Stats.List.CURRENT_SHIELD] += int()
+	stats[Stats.List.CURRENT_SHIELD] += int(stats[Stats.List.BASE_SHIELD_REPAIR])
 
 func attack() -> void:
 	shake_anim()
@@ -156,8 +153,8 @@ func link_to_status_bar() -> void:
 func turn_start(who):
 	if typeof(who) == typeof(Object) && who == self:
 		var token = Global.turn_manager.turn_token
+		await get_tree().create_timer(Global.turn_manager.enemy_turn_start_delay).timeout
 		turn_indicator.show()
-		await get_tree().create_timer(turn_start_delay).timeout
 		if token != Global.turn_manager.turn_token:
 			turn_indicator.hide()
 			return
@@ -167,6 +164,7 @@ func turn_start(who):
 				turn_indicator.hide()
 				return
 			action = actions_list[random_action()]
+			await get_tree().create_timer(Global.turn_manager.enemy_action_delay).timeout
 			match action:
 				Enemy.Actions.ATTACK:
 					attack()
@@ -176,7 +174,6 @@ func turn_start(who):
 					heal()
 				Enemy.Actions.REPAIR_SHIELD:
 					repair_shield()
-			await get_tree().create_timer(between_actions_delay).timeout
 		turn_indicator.hide()
 		if token != Global.turn_manager.turn_token:
 			return
