@@ -11,6 +11,11 @@ colors = PackedColorArray(0, 0, 0, 1, 0.25565878, 0.25565878, 0.25565878, 1)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_pae1i"]
 gradient = SubResource("Gradient_26ilv")
 
+[sub_resource type="Gradient" id="Gradient_ay5pv"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a7lv4"]
+gradient = SubResource("Gradient_ay5pv")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bv6uq"]
 shader = ExtResource("2_ay5pv")
 shader_parameter/gradient_texture = SubResource("GradientTexture1D_pae1i")
@@ -64,14 +69,15 @@ shader_parameter/corner_radii = Vector4(0, 0, 0, 0)
 shader_parameter/use_beveled_corners = false
 shader_parameter/enable_independent_beveled_corners = false
 shader_parameter/independent_beveled_corners = 0
-shader_parameter/enable_outline = false
+shader_parameter/enable_outline = true
 shader_parameter/outline_ignore_base_distortion = false
 shader_parameter/outline_ignore_base_color_grading = true
-shader_parameter/outline_width = 2.0
+shader_parameter/outline_width = 5.0000002375
 shader_parameter/outline_blur = 0.0
 shader_parameter/outline_sharpness = 0.5
 shader_parameter/outline_path_seam_offset = 0.0
-shader_parameter/outline_gradient_type = 1
+shader_parameter/outline_gradient_texture = SubResource("GradientTexture1D_a7lv4")
+shader_parameter/outline_gradient_type = 4
 shader_parameter/outline_edge_corner_smoothing = 0.0
 shader_parameter/outline_gradient_rotation_degrees = 0.0
 shader_parameter/outline_gradient_scale = 1.0
@@ -187,82 +193,127 @@ shader_parameter/enable_dithering = true
 
 [node name="ImplantTooltip" type="PanelContainer" unique_id=1433298017]
 custom_minimum_size = Vector2(432, 0)
-custom_maximum_size = Vector2(432, -1)
-offset_right = 432.0
-offset_bottom = 386.0
+custom_maximum_size = Vector2(540, -1)
+offset_right = 540.0
+offset_bottom = 401.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_gtatl")
 script = ExtResource("1_ay5pv")
 
-[node name="Background" type="ColorRect" parent="." unique_id=2002982610]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1424396181]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Background" type="ColorRect" parent="MarginContainer" unique_id=2002982610]
 material = SubResource("ShaderMaterial_bv6uq")
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1424396181]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=2091408786]
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=665959974]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer" unique_id=665959974]
 layout_mode = 2
+size_flags_vertical = 0
 
-[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=612437842]
+[node name="Header" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=612437842]
 layout_mode = 2
+size_flags_vertical = 0
 
-[node name="Name" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Header" unique_id=1244816609]
+[node name="Name" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/Header" unique_id=1244816609]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
 theme_override_font_sizes/normal_font_size = 30
 text = "NOME"
 fit_content = true
-autowrap_mode = 0
+scroll_active = false
+autowrap_mode = 2
 
-[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/Header" unique_id=1366241198]
+[node name="Spacer" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer/Header" unique_id=1366241198]
+visible = false
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
+size_flags_vertical = 0
 
-[node name="Type" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Header" unique_id=1922625675]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=605367339]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Consumable" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=125982548]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/normal_font_size = 30
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 22
+text = "NÃO-CONSUMÍVEL"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Spacer2" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2073161495]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Type" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1381721767]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 22
 text = "TYPE"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1104187818]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1104187818]
 layout_mode = 2
+size_flags_vertical = 0
 
-[node name="Context" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1151764291]
+[node name="Context" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1151764291]
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 20
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 21
 text = "CONTEXT"
 fit_content = true
 autowrap_mode = 0
 
-[node name="Spacer2" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1340119341]
+[node name="Spacer2" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1340119341]
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
+size_flags_vertical = 0
 
-[node name="Power" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=707020156]
+[node name="Power" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=707020156]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/normal_font_size = 20
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 21
 text = "POWER"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer" unique_id=941320722]
+[node name="Spacer" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=941320722]
 custom_minimum_size = Vector2(0, 5)
 custom_maximum_size = Vector2(-1, 5)
 layout_mode = 2
+size_flags_vertical = 0
 
-[node name="Description" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1088379712]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=432126044]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1088379712]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_vertical = 0
@@ -271,8 +322,7 @@ text = "	Texto para ver como fica com texto um pouco maior. efeito dobrado repet
 fit_content = true
 autowrap_mode = 2
 
-[node name="DescriptionCorrupted" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=301002370]
-visible = false
+[node name="DescriptionCorrupted" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=301002370]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_vertical = 0
@@ -282,34 +332,34 @@ text = "	Texto para ver como fica com texto um pouco maior. efeito dobrado repet
 fit_content = true
 autowrap_mode = 2
 
-[node name="Spacer2" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1518954253]
+[node name="Spacer2" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1518954253]
 custom_minimum_size = Vector2(0, 5)
 custom_maximum_size = Vector2(-1, 5)
 layout_mode = 2
+size_flags_vertical = 0
 
-[node name="ContextualField" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1765964338]
-visible = false
+[node name="ContextualField" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1765964338]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/default_color = Color(1, 0.83137256, 0, 1)
 theme_override_font_sizes/normal_font_size = 20
-text = "Valor Atual: +50%"
+text = "Contextual: +50%"
 fit_content = true
 autowrap_mode = 2
 horizontal_alignment = 2
 
-[node name="ContextualFieldCorrupted" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1748026678]
-visible = false
+[node name="ContextualFieldCorrupted" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1748026678]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/default_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 20
-text = "Valor Atual: -50%"
+text = "Contextual Corrompido: -50%"
 fit_content = true
 autowrap_mode = 2
 horizontal_alignment = 2
 
 [node name="Spacer" type="Control" parent="MarginContainer" unique_id=1839080058]
+visible = false
 layout_mode = 2

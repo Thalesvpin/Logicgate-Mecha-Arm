@@ -250,14 +250,6 @@
 				"priority": 2.0
 			},
 			{
-				"text": "backup dos vídeos de playtest",
-				"tags": [
-					"T2"
-				],
-				"timestamp": 1796175559.869,
-				"priority": 4.0
-			},
-			{
 				"text": "ajustar visuais do output preview panel",
 				"tags": [
 					"visual",
@@ -566,16 +558,6 @@
 				"priority": 1.0
 			},
 			{
-				"text": "Nomear Pack Name Tooltips",
-				"tags": [
-					"visual",
-					"loja",
-					"T2"
-				],
-				"timestamp": 1796354731.932,
-				"priority": 1.0
-			},
-			{
 				"text": "Colocar condição nova nos implantes consumíveis, que impede alguns implantes consumíveis de serem ativados na loja (ou seja, fora das batalhas). Tem que ser um toggle, determinado caso a caso.",
 				"tags": [
 					"script",
@@ -601,6 +583,38 @@
 					"T1"
 				],
 				"timestamp": 1796354816.007,
+				"priority": 1.0
+			},
+			{
+				"text": "Fazer os Pack Name Tooltips de fato aparecerem nas tooltips in-game",
+				"tags": [
+					"script",
+					"loja",
+					"T1"
+				],
+				"timestamp": 1796426466.944,
+				"priority": 1.0
+			},
+			{
+				"text": "Implant Tooltips aparecem errado APENAS em implantes na loja, mas agora estão perfeitas nos implantes no inventário. Tem algum problema de offset na loja",
+				"tags": [
+					"script",
+					"visual",
+					"loja",
+					"bug",
+					"T1"
+				],
+				"timestamp": 1796429806.692,
+				"priority": 0.0
+			},
+			{
+				"text": "Implant Tooltips agora têm um field que identifica se são consumíveis ou não, faça isso ser atualizado por código",
+				"tags": [
+					"script",
+					"visual",
+					"T1"
+				],
+				"timestamp": 1796429866.959,
 				"priority": 1.0
 			}
 		]

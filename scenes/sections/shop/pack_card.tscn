@@ -118,13 +118,13 @@ pack_name = Dictionary[int, String]({
 6: "bio_megapack[br].zip"
 })
 pack_name_tooltip = Dictionary[int, String]({
-0: "",
-1: "",
-2: "",
-3: "",
-4: "",
-5: "",
-6: ""
+0: "Pacote Misto",
+1: "Pacotão Misto",
+2: "Pacote Corrompido",
+3: "Pacote de Tech Mods",
+4: "Pacotão de Tech Mods",
+5: "Pacote de Bio Hacks",
+6: "Pacotão de Bio Hacks"
 })
 pack_icon = Dictionary[int, PackedScene]({
 0: ExtResource("10_2mo74"),
