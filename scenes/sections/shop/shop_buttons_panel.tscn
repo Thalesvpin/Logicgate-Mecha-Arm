@@ -47,12 +47,12 @@ metadata/_live_palette_bindings = {
 "bg_color": "7cls6"
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_d5c0u"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hy6od"]
 shader = ExtResource("5_hy6od")
 shader_parameter/invert_colors = false
 shader_parameter/invert_before_grading = false
-shader_parameter/use_vibrance = false
-shader_parameter/vibrance = 0.0
+shader_parameter/use_vibrance = true
+shader_parameter/vibrance = -0.7999999905
 shader_parameter/hue = 0.0
 shader_parameter/saturation = 1.0
 shader_parameter/brightness = 1.200000057
@@ -140,9 +140,9 @@ offset_top = 58.0
 offset_right = 459.0
 offset_bottom = 105.0
 
-[node name="ColorRect" type="ColorRect" parent="Control/PauseBtn" unique_id=785043463]
+[node name="ColorRect" type="ColorRect" parent="Control/PauseBtn" unique_id=1580206135]
 z_index = 2
-material = SubResource("ShaderMaterial_d5c0u")
+material = SubResource("ShaderMaterial_hy6od")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

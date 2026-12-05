@@ -989,12 +989,86 @@ shader_parameter/terminator_size_px = 6.0
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gtatl"]
 bg_color = Color(0, 0, 0, 0.39215687)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oup28"]
+shader = ExtResource("8_oup28")
+shader_parameter/invert_colors = false
+shader_parameter/invert_before_grading = false
+shader_parameter/use_vibrance = true
+shader_parameter/vibrance = 1.250000106875
+shader_parameter/hue = 0.0
+shader_parameter/saturation = 1.0
+shader_parameter/brightness = 1.200000057
+shader_parameter/contrast = 1.0
+shader_parameter/exposure = 0.0
+shader_parameter/color_temp = 0.0
+shader_parameter/use_sin_city_isolation = false
+shader_parameter/sin_city_target_hue = 0.0
+shader_parameter/sin_city_tolerance = 0.1
+shader_parameter/use_dual_tone = true
+shader_parameter/dual_tone_shadows = Color(0.1, 0.1, 0.2, 1)
+shader_parameter/dual_tone_highlights = Color(0.93, 0.78678006, 0.21390001, 1)
+shader_parameter/dual_tone_intensity = 1.0
+shader_parameter/use_gradient_map = false
+shader_parameter/grad_before_tonemapping = true
+shader_parameter/grad_mix = 1.0
+shader_parameter/grad_blend_mode = 0
+shader_parameter/grad_gamma = 1.0
+shader_parameter/grad_min_lum = 0.0
+shader_parameter/grad_max_lum = 1.0
+shader_parameter/grad_invert = false
+shader_parameter/use_spatial_grad_mix = false
+shader_parameter/lock_spatial_aspect_ratio = false
+shader_parameter/spatial_grad_type = 0
+shader_parameter/grad_mix_scale = 1.0
+shader_parameter/grad_mix_rotation = 0.0
+shader_parameter/grad_mix_center = Vector2(0.5, 0.5)
+shader_parameter/grad_mix_smoothness = 1.0
+shader_parameter/grad_mix_scroll_speed = 0.0
+shader_parameter/grad_mix_invert = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m18i2"]
+shader = ExtResource("8_oup28")
+shader_parameter/invert_colors = false
+shader_parameter/invert_before_grading = false
+shader_parameter/use_vibrance = true
+shader_parameter/vibrance = 0.23900005885250009
+shader_parameter/hue = 0.0
+shader_parameter/saturation = 1.0
+shader_parameter/brightness = 1.200000057
+shader_parameter/contrast = 1.0
+shader_parameter/exposure = 0.0
+shader_parameter/color_temp = 0.0
+shader_parameter/use_sin_city_isolation = false
+shader_parameter/sin_city_target_hue = 0.0
+shader_parameter/sin_city_tolerance = 0.1
+shader_parameter/use_dual_tone = true
+shader_parameter/dual_tone_shadows = Color(0.1, 0.1, 0.2, 1)
+shader_parameter/dual_tone_highlights = Color(0.93, 0.46453503, 0.21390001, 1)
+shader_parameter/dual_tone_intensity = 1.0
+shader_parameter/use_gradient_map = false
+shader_parameter/grad_before_tonemapping = true
+shader_parameter/grad_mix = 1.0
+shader_parameter/grad_blend_mode = 0
+shader_parameter/grad_gamma = 1.0
+shader_parameter/grad_min_lum = 0.0
+shader_parameter/grad_max_lum = 1.0
+shader_parameter/grad_invert = false
+shader_parameter/use_spatial_grad_mix = false
+shader_parameter/lock_spatial_aspect_ratio = false
+shader_parameter/spatial_grad_type = 0
+shader_parameter/grad_mix_scale = 1.0
+shader_parameter/grad_mix_rotation = 0.0
+shader_parameter/grad_mix_center = Vector2(0.5, 0.5)
+shader_parameter/grad_mix_smoothness = 1.0
+shader_parameter/grad_mix_scroll_speed = 0.0
+shader_parameter/grad_mix_invert = false
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m4wdr"]
 shader = ExtResource("8_oup28")
 shader_parameter/invert_colors = false
 shader_parameter/invert_before_grading = false
-shader_parameter/use_vibrance = false
-shader_parameter/vibrance = 0.0
+shader_parameter/use_vibrance = true
+shader_parameter/vibrance = -0.7999999905
 shader_parameter/hue = 0.0
 shader_parameter/saturation = 1.0
 shader_parameter/brightness = 1.200000057
@@ -1407,13 +1481,35 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_gtatl")
 [node name="RunBtn" parent="MarginContainer/VBoxContainer/Control/BtnsGroup/VBoxContainer/ProgressShader" unique_id=1465875356 instance=ExtResource("4_b3avc")]
 layout_mode = 2
 
+[node name="TEMPButtonRecolor" type="ColorRect" parent="MarginContainer/VBoxContainer/Control/BtnsGroup/VBoxContainer/ProgressShader/RunBtn" unique_id=2060461521]
+z_index = 2
+material = SubResource("ShaderMaterial_oup28")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="InfoBtn" parent="MarginContainer/VBoxContainer/Control/BtnsGroup/VBoxContainer" unique_id=160565505 instance=ExtResource("5_e6qwf")]
 layout_mode = 2
+
+[node name="ButtonRecolor" type="ColorRect" parent="MarginContainer/VBoxContainer/Control/BtnsGroup/VBoxContainer/InfoBtn" unique_id=1130767681]
+z_index = 2
+material = SubResource("ShaderMaterial_m18i2")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="PauseBtn" parent="MarginContainer/VBoxContainer/Control/BtnsGroup/VBoxContainer" unique_id=2039448951 instance=ExtResource("6_b3avc")]
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/Control/BtnsGroup/VBoxContainer/PauseBtn" unique_id=2132552429]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/Control/BtnsGroup/VBoxContainer/PauseBtn" unique_id=497476056]
 z_index = 2
 material = SubResource("ShaderMaterial_m4wdr")
 layout_mode = 1
