@@ -17,7 +17,7 @@
 [ext_resource type="Shader" uid="uid://bp1bhku15or35" path="res://shaders/basic_color_overlay.gdshader" id="14_fj64i"]
 [ext_resource type="Shader" uid="uid://b26lv7m1ofwld" path="res://shaders/checkboardedges.gdshader" id="14_n15vk"]
 [ext_resource type="Texture2D" uid="uid://dsglhlwiij2cb" path="res://assets/Circuit Wall/bolt.png" id="15_8xq2b"]
-[ext_resource type="FontFile" uid="uid://dpg6g0sfuslpi" path="res://fonts/VileR Oldschool Fonts/windows_command_prompt.ttf" id="15_f1gpp"]
+[ext_resource type="FontFile" uid="uid://dpg6g0sfuslpi" path="res://fonts/WindowsCommandPrompt-Like/windows_command_prompt.ttf" id="15_f1gpp"]
 [ext_resource type="Texture2D" uid="uid://ctfnmpw3ue2x1" path="res://assets/Circuit Wall/gratemask.png" id="16_11x1s"]
 [ext_resource type="Texture2D" uid="uid://b60ue7ypupwfx" path="res://assets/Circuit Wall/backlayer.png" id="17_sy0x2"]
 [ext_resource type="Texture2D" uid="uid://rrjx4hlebp7w" path="res://assets/Circuit Wall/gear4.png" id="18_1twj4"]
@@ -1543,7 +1543,7 @@ shader_parameter/outline_pulse_curve = SubResource("CurveTexture_a7lv4")
 shader_parameter/outline_animation_speed = 0.07200000342
 shader_parameter/outline_pulse_spatial_frequency = 0.0
 shader_parameter/outline_pulse_min_offset = 2.0
-shader_parameter/outline_pulse_max_offset = -0.9999999525000001
+shader_parameter/outline_pulse_max_offset = -0.9999999525
 shader_parameter/outline_enable_shine = false
 shader_parameter/outline_shine_style = 1
 shader_parameter/outline_shine_half_sweep = false
@@ -3700,8 +3700,8 @@ layout_mode = 1
 [connection signal="mouse_entered" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/CircuitCamera/Area2D" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox" method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox/CircuitCamera/Area2D" to="SubViewportContainer/SubViewport/Control/CircuitEditor/SubViewportContainer/SubViewport/Sandbox" method="_on_area_2d_mouse_exited"]
 [connection signal="button_down" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" method="_on_button_down"]
-[connection signal="button_up" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="." method="_on_preview_button_up"]
 [connection signal="button_up" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="." method="_on_generic_button_button_up"]
+[connection signal="button_up" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="." method="_on_preview_button_up"]
 [connection signal="button_up" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" method="_on_button_up"]
 [connection signal="mouse_entered" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" to="SubViewportContainer/SubViewport/Control/ObjectivePanel/Preview" method="_on_mouse_exited"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://du5nn3tvuuxhx"]
 
 [ext_resource type="Script" uid="uid://dj7rummrj4f2e" path="res://scripts/generic_button.gd" id="1_048u1"]
-[ext_resource type="FontFile" uid="uid://dpg6g0sfuslpi" path="res://fonts/VileR Oldschool Fonts/windows_command_prompt.ttf" id="2_ndln2"]
+[ext_resource type="FontFile" uid="uid://dpg6g0sfuslpi" path="res://fonts/WindowsCommandPrompt-Like/windows_command_prompt.ttf" id="2_ndln2"]
 [ext_resource type="Shader" uid="uid://b26lv7m1ofwld" path="res://shaders/checkboardedges.gdshader" id="4_eoch2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mjyp6"]
@@ -149,7 +149,6 @@ stacked_shadow_1/color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 stacked_shadow_1/outline_size = 8
 
 [node name="GenericButton" type="Button" unique_id=1797500818]
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -1819.0

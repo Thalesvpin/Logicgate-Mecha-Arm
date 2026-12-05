@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://civgdkgas7cut" path="res://scripts/pause_menu.gd" id="1_7unhi"]
 [ext_resource type="PackedScene" uid="uid://du5nn3tvuuxhx" path="res://scenes/generic_button.tscn" id="2_2wrho"]
+[ext_resource type="PackedScene" uid="uid://ebj3u5k46fi3" path="res://scenes/buttons/pause_menu_continue_btn.tscn" id="2_gsnt3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a7lv4"]
 bg_color = Color(0, 0, 0, 0.5176471)
@@ -50,9 +51,9 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ContinueBtn" parent="Background/VBoxContainer/VBoxContainer" unique_id=1797500818 instance=ExtResource("2_2wrho")]
-custom_minimum_size = Vector2(104, 37)
-custom_maximum_size = Vector2(104, 37)
+[node name="ContinueBtn" parent="Background/VBoxContainer/VBoxContainer" unique_id=830056373 instance=ExtResource("2_gsnt3")]
+custom_minimum_size = Vector2(155, 47)
+custom_maximum_size = Vector2(155, 47)
 layout_mode = 2
 
 [node name="CopySeed" parent="Background/VBoxContainer/VBoxContainer" unique_id=1480534752 instance=ExtResource("2_2wrho")]

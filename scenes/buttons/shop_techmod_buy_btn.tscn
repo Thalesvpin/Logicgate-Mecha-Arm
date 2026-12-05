@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dj7rummrj4f2e" path="res://scripts/generic_button.gd" id="1_6jdf5"]
 [ext_resource type="Shader" uid="uid://b26lv7m1ofwld" path="res://shaders/checkboardedges.gdshader" id="2_shgl2"]
-[ext_resource type="FontFile" uid="uid://dpg6g0sfuslpi" path="res://fonts/VileR Oldschool Fonts/windows_command_prompt.ttf" id="3_e2dw4"]
+[ext_resource type="FontFile" uid="uid://xwaqp1d6xgpw" path="res://fonts/WindowsCommandPrompt-Like/windows_command_prompt_accents.ttf" id="3_6jdf5"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mjyp6"]
 
@@ -60,7 +60,7 @@ shader_parameter/edge_right = 3.0
 shader_parameter/cutout_color = Color(0, 0, 0, 0)
 
 [sub_resource type="FontVariation" id="FontVariation_a7lv4"]
-base_font = ExtResource("3_e2dw4")
+base_font = ExtResource("3_6jdf5")
 variation_transform = Transform2D(1.06, 0, 0, 1.06, 0, 0)
 spacing_glyph = 1
 

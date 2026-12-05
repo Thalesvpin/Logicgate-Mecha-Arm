@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://b6okv4o605ffy" path="res://assets/mod_icon.png" id="3_5wyd8"]
 [ext_resource type="StyleBox" uid="uid://u20hyrhofi3b" path="res://StyleBoxes/tech_mod_frame.tres" id="3_kqo0f"]
 [ext_resource type="Texture2D" uid="uid://b8l68f41218q5" path="res://assets/rarity_placeholder.png" id="4_0ih7b"]
-[ext_resource type="FontFile" uid="uid://dpg6g0sfuslpi" path="res://fonts/VileR Oldschool Fonts/windows_command_prompt.ttf" id="4_fb24f"]
 [ext_resource type="Texture2D" uid="uid://cmge5yrejrvvy" path="res://assets/TCC_icon_rarity_corrupted.png" id="5_5wyd8"]
+[ext_resource type="FontFile" uid="uid://xwaqp1d6xgpw" path="res://fonts/WindowsCommandPrompt-Like/windows_command_prompt_accents.ttf" id="5_kqo0f"]
 [ext_resource type="Texture2D" uid="uid://bb84g5o4b08f3" path="res://assets/activator.png" id="5_mt2m6"]
 [ext_resource type="Texture2D" uid="uid://3dcqftonh2pd" path="res://assets/info.png" id="7_0ih7b"]
 [ext_resource type="PackedScene" uid="uid://bkieiiiyeeupx" path="res://scenes/buttons/activator_btn_small_TM.tscn" id="7_c3wqw"]
@@ -23,7 +23,7 @@ border_width_bottom = 3
 border_color = Color(1, 0.5019608, 0, 1)
 
 [sub_resource type="FontVariation" id="FontVariation_bv6uq"]
-base_font = ExtResource("4_fb24f")
+base_font = ExtResource("5_kqo0f")
 spacing_glyph = 1
 spacing_space = 3
 baseline_offset = 0.1
@@ -111,7 +111,7 @@ mouse_filter = 2
 theme_override_fonts/normal_font = SubResource("FontVariation_bv6uq")
 theme_override_font_sizes/normal_font_size = 26
 bbcode_enabled = true
-text = "GIRO MORTAL MALIGNO REVERSO"
+text = "GIRÔ MORTÃL MALIGNO REVERÇÓ"
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
