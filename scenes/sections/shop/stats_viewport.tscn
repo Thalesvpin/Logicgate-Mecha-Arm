@@ -226,44 +226,6 @@ shader_parameter/enable_dithering = true
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cqbp4"]
 draw_center = false
 
-[sub_resource type="Gradient" id="Gradient_5rky6"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0.89411765, 0.84705883, 0.31764707, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_mdhfq"]
-gradient = SubResource("Gradient_5rky6")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2hatb"]
-shader = ExtResource("22_l102y")
-shader_parameter/effect_enabled = true
-shader_parameter/ignore_alpha = false
-shader_parameter/source_color_val = Color(0.20392, 0.95294, 1, 1)
-shader_parameter/use_color_range = false
-shader_parameter/source_color_max = Color(1, 1, 1, 1)
-shader_parameter/invert_match = false
-shader_parameter/match_red = true
-shader_parameter/match_green = true
-shader_parameter/match_blue = true
-shader_parameter/use_hsv_matching = false
-shader_parameter/hue_only_matching = false
-shader_parameter/hsv_tolerance = Vector3(1, 1, 1)
-shader_parameter/use_local_space = false
-shader_parameter/gradient_texture = SubResource("GradientTexture1D_mdhfq")
-shader_parameter/gradient_type = 0
-shader_parameter/clamp_gradient = false
-shader_parameter/linear_angle = 0.0
-shader_parameter/radial_center = Vector2(0.5, 0.5)
-shader_parameter/correct_aspect_ratio = false
-shader_parameter/gradient_scale = 1.0
-shader_parameter/gradient_offset = 0.0
-shader_parameter/animate_offset = false
-shader_parameter/offset_animation_speed = 1.0
-shader_parameter/animate_opacity = false
-shader_parameter/opacity_animation_speed = 1.0
-shader_parameter/opacity = 1.0
-shader_parameter/tolerance = 0.5
-shader_parameter/gradient_smoothing = 0.05
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e4srk"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
@@ -5852,30 +5814,12 @@ preset_prices = Array[int]([250])
 after_preset_value = 250
 
 [node name="ShieldStrengthContainer" parent="SubViewportContainer/SubViewport/Page1/HBoxContainer/PanelContainer2/Control" unique_id=566576391 instance=ExtResource("6_pqe0e")]
+z_index = 1
 layout_mode = 0
 offset_left = -230.0
 offset_top = 70.0
 offset_right = 269.0
 offset_bottom = 200.0
-
-[node name="Arraibmag" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Page1/HBoxContainer/PanelContainer2/Control/ShieldStrengthContainer" unique_id=1626578917]
-layout_mode = 2
-mouse_filter = 2
-alignment = 2
-
-[node name="ColorRect2" type="ColorRect" parent="SubViewportContainer/SubViewport/Page1/HBoxContainer/PanelContainer2/Control/ShieldStrengthContainer/Arraibmag" unique_id=168428391]
-material = SubResource("ShaderMaterial_2hatb")
-custom_minimum_size = Vector2(60, 63)
-custom_maximum_size = Vector2(60, 63)
-layout_mode = 2
-size_flags_vertical = 8
-mouse_filter = 2
-
-[node name="Spacer" type="Control" parent="SubViewportContainer/SubViewport/Page1/HBoxContainer/PanelContainer2/Control/ShieldStrengthContainer/Arraibmag" unique_id=2051671426]
-custom_minimum_size = Vector2(326, 0)
-custom_maximum_size = Vector2(326, -1)
-layout_mode = 2
-mouse_filter = 2
 
 [node name="Page2" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1794970679]
 visible = false
@@ -6095,6 +6039,7 @@ layout_mode = 2
 mouse_filter = 1
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="SubViewportContainer/SubViewport" unique_id=70675939]
+z_index = 1
 copy_mode = 2
 
 [node name="ColorToGradientRemapper" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=1367994825]
