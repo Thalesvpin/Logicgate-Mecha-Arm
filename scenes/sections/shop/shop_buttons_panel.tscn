@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://c48vtxigrm1i8"]
 
-[ext_resource type="Texture2D" uid="uid://bb84g5o4b08f3" path="res://assets/activator.png" id="1_a7046"]
 [ext_resource type="Script" uid="uid://cslyi5amaspr2" path="res://scripts/shop_buttons_panel.gd" id="1_ipg35"]
 [ext_resource type="PackedScene" uid="uid://c50wi134ugf4" path="res://scenes/buttons/info_btn.tscn" id="2_25nks"]
 [ext_resource type="PackedScene" uid="uid://nh10q0f8nh47" path="res://scenes/buttons/next_battle_btn.tscn" id="3_hy6od"]
 [ext_resource type="PackedScene" uid="uid://dq48paf0larlj" path="res://scenes/buttons/pause_btn.tscn" id="4_hy6od"]
+[ext_resource type="Shader" uid="uid://2lbsmdljuiwj" path="res://shaders/color-PP-adj-LITE.gdshader" id="5_hy6od"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ipg35"]
 content_margin_left = 0.0
@@ -47,6 +47,43 @@ metadata/_live_palette_bindings = {
 "bg_color": "7cls6"
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d5c0u"]
+shader = ExtResource("5_hy6od")
+shader_parameter/invert_colors = false
+shader_parameter/invert_before_grading = false
+shader_parameter/use_vibrance = false
+shader_parameter/vibrance = 0.0
+shader_parameter/hue = 0.0
+shader_parameter/saturation = 1.0
+shader_parameter/brightness = 1.200000057
+shader_parameter/contrast = 1.0
+shader_parameter/exposure = 0.0
+shader_parameter/color_temp = 0.0
+shader_parameter/use_sin_city_isolation = false
+shader_parameter/sin_city_target_hue = 0.0
+shader_parameter/sin_city_tolerance = 0.1
+shader_parameter/use_dual_tone = true
+shader_parameter/dual_tone_shadows = Color(0.1, 0.1, 0.2, 1)
+shader_parameter/dual_tone_highlights = Color(0.21390001, 0.750975, 0.93, 1)
+shader_parameter/dual_tone_intensity = 1.0
+shader_parameter/use_gradient_map = false
+shader_parameter/grad_before_tonemapping = true
+shader_parameter/grad_mix = 1.0
+shader_parameter/grad_blend_mode = 0
+shader_parameter/grad_gamma = 1.0
+shader_parameter/grad_min_lum = 0.0
+shader_parameter/grad_max_lum = 1.0
+shader_parameter/grad_invert = false
+shader_parameter/use_spatial_grad_mix = false
+shader_parameter/lock_spatial_aspect_ratio = false
+shader_parameter/spatial_grad_type = 0
+shader_parameter/grad_mix_scale = 1.0
+shader_parameter/grad_mix_rotation = 0.0
+shader_parameter/grad_mix_center = Vector2(0.5, 0.5)
+shader_parameter/grad_mix_smoothness = 1.0
+shader_parameter/grad_mix_scroll_speed = 0.0
+shader_parameter/grad_mix_invert = false
+
 [node name="ShopButtonsPanel" type="PanelContainer" unique_id=789120704]
 custom_minimum_size = Vector2(480, 120)
 custom_maximum_size = Vector2(480, 120)
@@ -76,13 +113,13 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="InfoBtn" parent="Control" unique_id=160565505 instance=ExtResource("2_25nks")]
-custom_minimum_size = Vector2(101, 41)
-custom_maximum_size = Vector2(101, 41)
+custom_minimum_size = Vector2(101, 47)
+custom_maximum_size = Vector2(101, 47)
 layout_mode = 0
 offset_left = 19.0
-offset_top = 62.0
+offset_top = 58.0
 offset_right = 120.0
-offset_bottom = 103.0
+offset_bottom = 105.0
 
 [node name="NextBattleBtn" parent="Control" unique_id=736487776 instance=ExtResource("3_hy6od")]
 layout_mode = 1
@@ -95,40 +132,24 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PauseBtn" parent="Control" unique_id=1069609369 instance=ExtResource("4_hy6od")]
-custom_minimum_size = Vector2(101, 41)
-custom_maximum_size = Vector2(101, 41)
+custom_minimum_size = Vector2(101, 47)
+custom_maximum_size = Vector2(101, 47)
 layout_mode = 0
 offset_left = 358.0
-offset_top = 62.0
+offset_top = 58.0
 offset_right = 459.0
-offset_bottom = 103.0
+offset_bottom = 105.0
 
-[node name="InfoBtn2" type="TextureButton" parent="Control" unique_id=1206417515]
-visible = false
-layout_mode = 0
-offset_left = 30.0
-offset_top = 62.0
-offset_right = 114.0
-offset_bottom = 99.0
-texture_normal = ExtResource("1_a7046")
-
-[node name="NextBattleBtn2" type="TextureButton" parent="Control" unique_id=1765641669]
-visible = false
-layout_mode = 0
-offset_left = 198.0
-offset_top = 50.0
-offset_right = 282.0
-offset_bottom = 87.0
-texture_normal = ExtResource("1_a7046")
-
-[node name="PauseBtn2" type="TextureButton" parent="Control" unique_id=938866839]
-visible = false
-layout_mode = 0
-offset_left = 369.0
-offset_top = 65.0
-offset_right = 453.0
-offset_bottom = 102.0
-texture_normal = ExtResource("1_a7046")
+[node name="ColorRect" type="ColorRect" parent="Control/PauseBtn" unique_id=785043463]
+z_index = 2
+material = SubResource("ShaderMaterial_d5c0u")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [connection signal="button_up" from="Control/InfoBtn" to="." method="_on_info_btn_button_up"]
 [connection signal="button_up" from="Control/NextBattleBtn" to="." method="_on_next_battle_btn_button_up"]

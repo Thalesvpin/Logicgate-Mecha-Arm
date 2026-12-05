@@ -7,6 +7,7 @@
 [ext_resource type="Shader" uid="uid://ddtcjrx2hj74g" path="res://shaders/texture_progress.gdshader" id="4_tosqn"]
 [ext_resource type="PackedScene" uid="uid://c50wi134ugf4" path="res://scenes/buttons/info_btn.tscn" id="5_e6qwf"]
 [ext_resource type="PackedScene" uid="uid://dq48paf0larlj" path="res://scenes/buttons/pause_btn.tscn" id="6_b3avc"]
+[ext_resource type="Shader" uid="uid://2lbsmdljuiwj" path="res://shaders/color-PP-adj-LITE.gdshader" id="8_oup28"]
 
 [sub_resource type="Gradient" id="Gradient_7ogem"]
 offsets = PackedFloat32Array(0.8415493, 1)
@@ -988,6 +989,43 @@ shader_parameter/terminator_size_px = 6.0
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gtatl"]
 bg_color = Color(0, 0, 0, 0.39215687)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m4wdr"]
+shader = ExtResource("8_oup28")
+shader_parameter/invert_colors = false
+shader_parameter/invert_before_grading = false
+shader_parameter/use_vibrance = false
+shader_parameter/vibrance = 0.0
+shader_parameter/hue = 0.0
+shader_parameter/saturation = 1.0
+shader_parameter/brightness = 1.200000057
+shader_parameter/contrast = 1.0
+shader_parameter/exposure = 0.0
+shader_parameter/color_temp = 0.0
+shader_parameter/use_sin_city_isolation = false
+shader_parameter/sin_city_target_hue = 0.0
+shader_parameter/sin_city_tolerance = 0.1
+shader_parameter/use_dual_tone = true
+shader_parameter/dual_tone_shadows = Color(0.1, 0.1, 0.2, 1)
+shader_parameter/dual_tone_highlights = Color(0.21390001, 0.750975, 0.93, 1)
+shader_parameter/dual_tone_intensity = 1.0
+shader_parameter/use_gradient_map = false
+shader_parameter/grad_before_tonemapping = true
+shader_parameter/grad_mix = 1.0
+shader_parameter/grad_blend_mode = 0
+shader_parameter/grad_gamma = 1.0
+shader_parameter/grad_min_lum = 0.0
+shader_parameter/grad_max_lum = 1.0
+shader_parameter/grad_invert = false
+shader_parameter/use_spatial_grad_mix = false
+shader_parameter/lock_spatial_aspect_ratio = false
+shader_parameter/spatial_grad_type = 0
+shader_parameter/grad_mix_scale = 1.0
+shader_parameter/grad_mix_rotation = 0.0
+shader_parameter/grad_mix_center = Vector2(0.5, 0.5)
+shader_parameter/grad_mix_smoothness = 1.0
+shader_parameter/grad_mix_scroll_speed = 0.0
+shader_parameter/grad_mix_invert = false
+
 [node name="ExecutionPanel" type="PanelContainer" unique_id=1689072548]
 clip_contents = true
 anchors_preset = 15
@@ -1374,6 +1412,20 @@ layout_mode = 2
 
 [node name="PauseBtn" parent="MarginContainer/VBoxContainer/Control/BtnsGroup/VBoxContainer" unique_id=2039448951 instance=ExtResource("6_b3avc")]
 layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/Control/BtnsGroup/VBoxContainer/PauseBtn" unique_id=2132552429]
+z_index = 2
+material = SubResource("ShaderMaterial_m4wdr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=873619017]
+copy_mode = 2
 
 [connection signal="button_down" from="MarginContainer/VBoxContainer/Control/BtnsGroup/VBoxContainer/ProgressShader/RunBtn" to="." method="_on_run_btn_button_down"]
 [connection signal="button_up" from="MarginContainer/VBoxContainer/Control/BtnsGroup/VBoxContainer/ProgressShader/RunBtn" to="." method="_on_run_btn_button_up"]
