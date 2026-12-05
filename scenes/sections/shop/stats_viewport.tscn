@@ -5995,6 +5995,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="Tabs" type="PanelContainer" parent="SubViewportContainer/SubViewport" unique_id=1985233292]
+z_index = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 41.0
