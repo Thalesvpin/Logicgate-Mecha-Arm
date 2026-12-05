@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cvynq1ns00bvd" path="res://scenes/buttons/pause_menu_copy_seed.tscn" id="3_2wrho"]
 [ext_resource type="PackedScene" uid="uid://dy4jidn1w6ap2" path="res://scenes/buttons/pause_menu_exit_to_main.tscn" id="4_gh0u6"]
 [ext_resource type="PackedScene" uid="uid://dowjee41urbgm" path="res://scenes/buttons/pause_menu_quit_game.tscn" id="5_gh0u6"]
-[ext_resource type="Shader" uid="uid://cmehagb3xita0" path="res://shaders/color-postprocess-adjustments.gdshader" id="5_gqhbq"]
+[ext_resource type="Shader" uid="uid://2lbsmdljuiwj" path="res://shaders/color-PP-adj-LITE.gdshader" id="9_dgi6y"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a7lv4"]
 bg_color = Color(0, 0, 0, 0.6666667)
@@ -205,65 +205,24 @@ shader_parameter/enable_dithering = true
 [sub_resource type="FontVariation" id="FontVariation_a7lv4"]
 base_font = ExtResource("2_eyfc8")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bv6uq"]
-shader = ExtResource("5_gqhbq")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pae1i"]
+shader = ExtResource("9_dgi6y")
 shader_parameter/invert_colors = false
 shader_parameter/invert_before_grading = false
-shader_parameter/use_pixel_art_snap = false
-shader_parameter/use_resolution_downscale = false
-shader_parameter/downscale_factor = 4.0
-shader_parameter/use_frosted_glass = false
-shader_parameter/frosted_glass_intensity = 0.01
-shader_parameter/lock_spatial_aspect_ratio = false
-shader_parameter/use_packed_spatial_masks = false
-shader_parameter/use_channel_mixer = false
-shader_parameter/channel_mixer_r = Vector3(1, 0, 0)
-shader_parameter/channel_mixer_g = Vector3(0, 1, 0)
-shader_parameter/channel_mixer_b = Vector3(0, 0, 1)
-shader_parameter/use_levels_and_cdl = false
-shader_parameter/black_point = 0.0
-shader_parameter/white_point = 1.0
-shader_parameter/lift = Vector3(0, 0, 0)
-shader_parameter/gamma = Vector3(1, 1, 1)
-shader_parameter/gain = Vector3(1, 1, 1)
 shader_parameter/use_vibrance = false
 shader_parameter/vibrance = 0.0
 shader_parameter/hue = 0.0
-shader_parameter/hue_spatial_enable = false
-shader_parameter/hue_spatial_scroll_speed = 0.0
-shader_parameter/hue_spatial_rotation = 0.0
-shader_parameter/hue_spatial_invert = false
 shader_parameter/saturation = 1.0
-shader_parameter/saturation_spatial_enable = false
-shader_parameter/saturation_spatial_scroll_speed = 0.0
-shader_parameter/saturation_spatial_rotation = 0.0
-shader_parameter/saturation_spatial_invert = false
 shader_parameter/brightness = 1.0
-shader_parameter/brightness_spatial_enable = false
-shader_parameter/brightness_spatial_scroll_speed = 0.0
-shader_parameter/brightness_spatial_rotation = 0.0
-shader_parameter/brightness_spatial_invert = false
 shader_parameter/contrast = 1.0
-shader_parameter/contrast_spatial_enable = false
-shader_parameter/contrast_spatial_scroll_speed = 0.0
-shader_parameter/contrast_spatial_rotation = 0.0
-shader_parameter/contrast_spatial_invert = false
 shader_parameter/exposure = 0.0
-shader_parameter/exposure_spatial_enable = false
-shader_parameter/exposure_spatial_scroll_speed = 0.0
-shader_parameter/exposure_spatial_rotation = 0.0
-shader_parameter/exposure_spatial_invert = false
 shader_parameter/color_temp = 0.0
-shader_parameter/color_temp_spatial_enable = false
-shader_parameter/color_temp_spatial_scroll_speed = 0.0
-shader_parameter/color_temp_spatial_rotation = 0.0
-shader_parameter/color_temp_spatial_invert = false
 shader_parameter/use_sin_city_isolation = false
 shader_parameter/sin_city_target_hue = 0.0
 shader_parameter/sin_city_tolerance = 0.1
 shader_parameter/use_dual_tone = true
 shader_parameter/dual_tone_shadows = Color(0.1, 0.1, 0.2, 1)
-shader_parameter/dual_tone_highlights = Color(0.54560554, 0.8285368, 0.92480564, 1)
+shader_parameter/dual_tone_highlights = Color(0.54509807, 0.827451, 0.9254902, 1)
 shader_parameter/dual_tone_intensity = 1.0
 shader_parameter/use_gradient_map = false
 shader_parameter/grad_before_tonemapping = true
@@ -274,6 +233,7 @@ shader_parameter/grad_min_lum = 0.0
 shader_parameter/grad_max_lum = 1.0
 shader_parameter/grad_invert = false
 shader_parameter/use_spatial_grad_mix = false
+shader_parameter/lock_spatial_aspect_ratio = false
 shader_parameter/spatial_grad_type = 0
 shader_parameter/grad_mix_scale = 1.0
 shader_parameter/grad_mix_rotation = 0.0
@@ -281,73 +241,6 @@ shader_parameter/grad_mix_center = Vector2(0.5, 0.5)
 shader_parameter/grad_mix_smoothness = 1.0
 shader_parameter/grad_mix_scroll_speed = 0.0
 shader_parameter/grad_mix_invert = false
-shader_parameter/color_blindness_mode = 0
-shader_parameter/blur_mask_scroll_speed = 0.0
-shader_parameter/blur_mask_rotation = 0.0
-shader_parameter/blur_mask_invert = false
-shader_parameter/use_gaussian_blur = false
-shader_parameter/gaussian_blur_intensity = 0.0
-shader_parameter/blur_samples = 8
-shader_parameter/use_blur_smoothing = false
-shader_parameter/blur_smoothing_mode = 0
-shader_parameter/blur_smoothing_intensity = 0.5
-shader_parameter/use_radial_blur = false
-shader_parameter/radial_blur_intensity = 0.05
-shader_parameter/radial_blur_center = Vector2(0.5, 0.5)
-shader_parameter/use_directional_blur = false
-shader_parameter/dir_blur_intensity = 0.0
-shader_parameter/dir_blur_angle = 0.0
-shader_parameter/use_anamorphic_flare = false
-shader_parameter/anamorphic_intensity = 1.0
-shader_parameter/anamorphic_threshold = 0.8
-shader_parameter/anamorphic_spread = 0.02
-shader_parameter/anamorphic_color = Color(0.2, 0.5, 1, 1)
-shader_parameter/anamorphic_samples = 16
-shader_parameter/use_chromatic_aberration = false
-shader_parameter/ca_type = 0
-shader_parameter/chromatic_aberration = 0.02
-shader_parameter/ca_angle = 0.0
-shader_parameter/ca_center = Vector2(0.5, 0.5)
-shader_parameter/use_5tap_ca = false
-shader_parameter/ca_color_1 = Color(1, 0, 0, 1)
-shader_parameter/ca_color_inter_1 = Color(0.5, 0.5, 0, 1)
-shader_parameter/ca_color_2 = Color(0, 1, 0, 1)
-shader_parameter/ca_color_inter_2 = Color(0, 0.5, 0.5, 1)
-shader_parameter/ca_color_3 = Color(0, 0, 1, 1)
-shader_parameter/ca_mask_scroll_speed = 0.0
-shader_parameter/ca_mask_rotation = 0.0
-shader_parameter/ca_mask_invert = false
-shader_parameter/use_vignette = false
-shader_parameter/vignette_blend_mode = 0
-shader_parameter/vignette_scale = 1.0
-shader_parameter/vignette_master_opacity = 1.0
-shader_parameter/use_color_quantization = false
-shader_parameter/color_quantization_steps = 8.0
-shader_parameter/use_halftone = false
-shader_parameter/halftone_size = 4.0
-shader_parameter/halftone_angle = 45.0
-shader_parameter/halftone_smoothness = 0.1
-shader_parameter/halftone_dot_color = Color(0, 0, 0, 1)
-shader_parameter/halftone_bg_color = Color(1, 1, 1, 1)
-shader_parameter/halftone_opacity = 1.0
-shader_parameter/use_dithering = false
-shader_parameter/dither_size = 1.0
-shader_parameter/dither_color_1 = Color(0, 0, 0, 1)
-shader_parameter/dither_color_2 = Color(1, 1, 1, 1)
-shader_parameter/dither_opacity = 1.0
-shader_parameter/use_film_grain = false
-shader_parameter/film_grain_intensity = 0.0
-shader_parameter/film_grain_size = 1.0
-shader_parameter/film_grain_speed = 24.0
-shader_parameter/film_grain_colored = false
-shader_parameter/use_lens_dirt = false
-shader_parameter/lens_dirt_intensity = 0.0
-shader_parameter/lens_dirt_threshold = 0.5
-shader_parameter/split_screen_preview = false
-shader_parameter/split_screen_x = 0.5
-shader_parameter/mask_debug_mode = 0
-shader_parameter/show_luminance_heatmap = false
-shader_parameter/channel_isolation = 0
 
 [node name="PauseMenu" type="PanelContainer" unique_id=1725882964]
 z_index = 10
@@ -408,7 +301,7 @@ size_flags_horizontal = 4
 
 [node name="ColorRect" type="ColorRect" parent="Background/VBoxContainer/VBoxContainer/ContinueBtn" unique_id=802515429]
 z_index = 2
-material = SubResource("ShaderMaterial_bv6uq")
+material = SubResource("ShaderMaterial_pae1i")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -423,7 +316,7 @@ size_flags_horizontal = 4
 
 [node name="ColorRect" type="ColorRect" parent="Background/VBoxContainer/VBoxContainer/CopySeed" unique_id=302469]
 z_index = 2
-material = SubResource("ShaderMaterial_bv6uq")
+material = SubResource("ShaderMaterial_pae1i")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -438,7 +331,7 @@ size_flags_horizontal = 4
 
 [node name="ColorRect" type="ColorRect" parent="Background/VBoxContainer/VBoxContainer/MainMenu" unique_id=1879869446]
 z_index = 2
-material = SubResource("ShaderMaterial_bv6uq")
+material = SubResource("ShaderMaterial_pae1i")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -453,7 +346,7 @@ size_flags_horizontal = 4
 
 [node name="ColorRect" type="ColorRect" parent="Background/VBoxContainer/VBoxContainer/QuitGame" unique_id=934849648]
 z_index = 2
-material = SubResource("ShaderMaterial_bv6uq")
+material = SubResource("ShaderMaterial_pae1i")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
